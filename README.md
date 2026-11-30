@@ -1,117 +1,138 @@
 # fragtrust
 
-Experiments for a study of trustworthy file fragment classification (ICECC 2027, Special Session 7):
-how honest the confidence of FFT-75 classifiers is, what accuracy an examiner can be guaranteed when
-the model may abstain, what the models do with encrypted or random data they never saw, and whether
-the guarantees survive on a realistic exhibit (a quick-formatted FAT32 USB image).
+**Can a forensic examiner trust a file-fragment classifier?**
 
-| ID | Model | Size |
-|---|---|---|
-| M1 | 256-bin byte histogram + 6 block statistics → LightGBM | – |
-| M2 | 1D CNN over byte embeddings, three widths (`cnn_s`, `cnn_m`, `cnn_l`) | 0.10M / 0.58M / 3.1M params |
-| M3 | Byte transformer, 16-byte patches, 4 layers, d=128 | 0.91M params |
+After deletion or a quick format, a disk is millions of anonymous 4096-byte blocks. Neural networks
+can guess the file type of each block (JPEG, PDF, ZIP, …), but a guess is not evidence. This project
+measures **how honest their confidence is** and turns it into **guarantees an examiner can rely on**,
+on the FFT-75 benchmark and on a quick-formatted FAT32 image.
 
-The trust analysis runs on saved logits (CPU only): temperature scaling; ECE, NLL, Brier;
-risk–coverage, AURC and accuracy-targeted abstention thresholds with a Learn-then-Test guarantee;
-conformal prediction sets (LAC, APS, RAPS); out-of-distribution probes (AES-CTR ciphertext and random
-bytes); accuracy by block entropy; exact-duplicate blocks between the official train and test splits.
-On top of that: TreeSHAP attributions of the LightGBM model, CPU throughput with ONNX Runtime, and the
-case study (every cluster of a formatted FAT32 image classified, against a header-signature carver,
-with and without recalibration on part of the image).
+Code for a paper submitted to ICECC 2027 (Special Session 7, AI-Enhanced Digital Forensics).
 
-## Layout
+---
 
-```
-configs/data/        dataset build configs (FFT-75 subset, synthetic smoke data, class groups)
-configs/models/      paper models
-configs/smoke/       tiny models and paper config for the smoke run
-configs/case_study/  FAT32 image build config
-configs/paper.yaml   which runs go into which figure and table
-scripts/             server setup, download, base plan, case study, smoke run, sync
-src/fragtrust/
-  data/              streaming .npz reader, subset builder, duplicate check, OOD probes, synthetic data
-  features.py        hand-crafted block features (LightGBM)
-  models/            CNN, transformer, LightGBM
-  training/          GPU batching, training loop with resumable checkpoints
-  trust/             calibration, selective prediction, conformal sets, OOD scores, per-run analysis
-  case_study/        FAT32 reader, image builder, ground truth, signature carver, scan, evaluation
-  report/            paper figures and tables, number tags for the draft
-  experiment.py      tune / train / ensemble
-  explain.py         TreeSHAP for LightGBM
-  benchmark.py       CPU throughput
-  summarize.py       tables over all runs
-data/case_study/     evidence files and images (README: what to collect and how to build)
-tests/               pytest: unit tests, end-to-end pipeline, resume, case study, report
-NOTES.md             methodological decisions and their reasons
+## The idea in one picture
+
+```mermaid
+flowchart LR
+    B["4096-byte block<br/>from the disk"] --> M["Classifier<br/>LightGBM · CNN · Transformer"]
+    M --> C["Calibrated<br/>probabilities"]
+    C --> D{"Confident enough?<br/>(threshold with a<br/>Learn-then-Test guarantee)"}
+    D -- yes --> A["✅ Label it<br/>accuracy ≥ 99 %, guaranteed"]
+    D -- no --> S["📋 Short list of candidate types<br/>contains the true type 95 % of the time"]
+    S --> H["👤 Examiner"]
 ```
 
-## 1. Check the code (laptop, synthetic data)
+What we check, for every model:
 
-The scripts put `src/` on `PYTHONPATH`, so nothing has to be installed if the dependencies in
-`pyproject.toml` are present.
+| Question | How |
+|---|---|
+| 🎯 Is the confidence honest? | calibration error (ECE, NLL, Brier) before and after temperature scaling |
+| 🛡️ How much can be labelled automatically **with a guarantee**? | abstention threshold with a Learn-then-Test guarantee at 95 % and 99 % target accuracy |
+| 📋 What if the model is unsure? | conformal prediction sets (LAC, APS, RAPS) with 90 % / 95 % coverage |
+| 🔒 What happens on data it never saw? | AES-CTR ciphertext and random bytes |
+| 🧬 Is the benchmark leaking? | exact duplicates between the official FFT-75 train and test splits |
+| 💾 Does it hold on a real medium? | every cluster of a quick-formatted FAT32 image, vs. a header-signature carver |
+
+---
+
+## First results
+
+FFT-75 scenario 1, 4096-byte blocks, 75 file types, official test split (768,000 blocks).
+Models are trained on 1.5M blocks (20,000 per type). Runs still in progress are not shown.
+
+| Model | Params | Accuracy | ECE → after scaling | Labelled at **99 %** guarantee | Conformal set size (95 %) |
+|---|---|---|---|---|---|
+| LightGBM (262 byte features) | – | 72.2 % | 0.011 → 0.011 | 59.1 % of blocks | 6.9 types |
+| CNN-M (2 seeds) | 0.58 M | 78.7 % | 0.010–0.030 → 0.005 | 68.9 % | 4.4–4.6 |
+| **Transformer** | 0.91 M | **79.6 %** | 0.025 → **0.002** | **70.6 %** | **4.1** |
+
+- The 99 % guarantee holds on the test set for every model. The plain "pick the threshold on
+  validation" rule does not: in simulations it breaks the target in about half of the repetitions.
+- Ciphertext is never in training; at the 99 % threshold the models abstain on 99.8–100 % of it.
+- 2.1 % of the official test blocks also appear in train, but they change accuracy by only 0.1 pp.
+
+<p align="center">
+  <img src="paper/figures/risk_coverage.png" width="48%" alt="Risk–coverage curve">
+  <img src="paper/figures/reliability.png" width="48%" alt="Reliability diagram">
+</p>
+<p align="center"><sub>Left: error rate vs. share of blocks labelled automatically. Right: confidence vs. actual accuracy.</sub></p>
+
+Full tables: [`paper/tables/`](paper/tables) · methods and decisions: [`NOTES.md`](NOTES.md)
+
+---
+
+## Models
+
+| | Model | Input | Size |
+|---|---|---|---|
+| M1 | LightGBM | 256-bin byte histogram + 6 block statistics | – |
+| M2 | 1D CNN over byte embeddings, three widths (`cnn_s`, `cnn_m`, `cnn_l`) | raw bytes | 0.10 M / 0.58 M / 3.1 M |
+| M3 | Byte transformer: 16-byte patches, 4 layers, d = 128 | raw bytes | 0.91 M |
+
+Seeds: 5 × LightGBM, 3 × CNN-M (+ deep ensemble), 3 × transformer, 1 × CNN-S / CNN-L.
+
+---
+
+## Pipeline
+
+```mermaid
+flowchart TB
+    subgraph data ["1 · Data"]
+        R["FFT-75 train / val / test<br/>(IEEE DataPort)"] --> P["prepare<br/>subset · duplicates · OOD probes"]
+    end
+    subgraph train ["2 · Training (GPU + CPU)"]
+        P --> T["tune / train<br/>LightGBM · CNN · Transformer"]
+    end
+    subgraph trust ["3 · Trust analysis (CPU, on saved logits)"]
+        T --> A["analyze<br/>calibration · guarantees · conformal · OOD"]
+    end
+    subgraph case ["4 · Case study"]
+        F["FAT32 image<br/>quick-formatted"] --> CS["case-scan / case-eval"]
+        T --> CS
+    end
+    A --> REP["report<br/>figures + tables"]
+    CS --> REP
+```
+
+---
+
+## Quick start
+
+### 1 · Check the code on a laptop (≈ 2 min, synthetic data)
 
 ```bash
 bash scripts/smoke.sh
 ```
 
-`smoke.sh` runs every step on a 7-class synthetic dataset and writes to `results_smoke/`: training,
-trust analysis, SHAP, the case study on a simulated image, the CPU benchmark (ONNX Runtime if
-installed, otherwise PyTorch) and all paper figures and tables in `results_smoke/paper/`. Rerunning
-skips finished steps; delete `results_smoke/` for a clean run.
+Runs every step on a 7-class synthetic dataset and writes figures and tables to `results_smoke/paper/`.
 
 ```bash
 python -m pytest -rs
 ```
 
-On macOS two tests are skipped: building a FAT32 image needs dosfstools and mtools (Linux), and the
-ONNX export test needs the `bench` extra (`pip install -e ".[bench]"`).
+### 2 · Full run on a GPU server
 
-## 2. Full run on the GPU server
+You need Linux, one GPU with ≥ 16 GB, ≥ 16 CPU cores, ≥ 64 GB RAM and about 100 GB of disk.
 
-Needs Linux, one GPU with ≥ 16 GB, ≥ 16 CPU cores, ≥ 64 GB RAM, about 100 GB of disk,
-Python ≥ 3.10 and a CUDA build of PyTorch (a RunPod PyTorch image has one).
+| Step | Command | Time on A100 |
+|---|---|---|
+| ① Set up `.venv`, packages, tests | `bash scripts/setup_server.sh` | 2–5 min |
+| ② Smoke test on the GPU | `bash scripts/smoke.sh` | 1 min |
+| ③ Download FFT-75 ([how](#get-the-data)) | `bash scripts/download_fft75.sh "<train>" "<val>" "<test>"` | ~10 min |
+| ④ Everything else, inside `tmux new -s fft` | `bash scripts/run_base_plan.sh` | ~10–12 h |
 
-Set up the environment: system packages (dosfstools, mtools, tmux, wget, as root), a `.venv` that
-reuses the image's PyTorch, the package with the `dev` and `bench` extras, the tests (none should be
-skipped here) and the hardware record. Safe to rerun.
-
-```bash
-bash scripts/setup_server.sh
-```
-
-Run the smoke pipeline once on the GPU (exercises bf16 training, GPU-resident data and GPU scanning):
+If the server has no system PyTorch, pick the wheel for its driver in step ①:
 
 ```bash
-bash scripts/smoke.sh
+TORCH_INDEX_URL=https://download.pytorch.org/whl/cu124 bash scripts/setup_server.sh
 ```
 
-Download FFT-75 scenario 1, 4096-byte blocks. Log in at IEEE DataPort, copy the signed link of
-`4k_1.tar.gz` and pass it in quotes. The link expires; if the transfer stops, rerun with a fresh link
-and `wget` resumes.
+> **Crash-safe.** Every step skips finished work and resumes unfinished runs from their last epoch.
+> After a crash or a restart, run the same script again.
 
-```bash
-bash scripts/download_fft75.sh "PASTE_SIGNED_URL_HERE"
-```
-
-Start the base plan inside tmux so it survives a dropped SSH session:
-
-```bash
-tmux new -s fft
-```
-
-```bash
-bash scripts/run_base_plan.sh
-```
-
-The base plan checks the GPU, the extras and the free disk first, then builds the subset, trains
-LightGBM (5 seeds, on the CPUs in the background) and the networks (CNN-M ×3, CNN-S, CNN-L,
-transformer ×3, on the GPU), builds the CNN-M ensemble, runs the trust analysis, SHAP and the CPU
-benchmark, and writes the paper figures and tables. Its output also goes to
-`results/logs/base_plan.log`. Detach with `Ctrl-b d`, reattach with `tmux attach -t fft`. Every step
-skips finished work and resumes unfinished runs from their last epoch, so after a crash or a pod
-restart run the same script again.
-
-### Watching progress
+<details>
+<summary><b>Watching progress</b></summary>
 
 ```bash
 python -m fragtrust.cli status
@@ -129,136 +150,138 @@ tail -f results/logs/lgbm.out
 nvidia-smi
 ```
 
-### Copying results to Google Drive
+Detach from tmux with `Ctrl-b d`, come back with `tmux attach -t fft`.
+Copy results to Google Drive (rclone remote `gdrive`): `bash scripts/sync_results.sh`.
+</details>
 
-Configure an rclone remote named `gdrive` once (`rclone config`), then:
+### 3 · Case study
 
-```bash
-bash scripts/sync_results.sh
-```
-
-## 3. Case study
-
-Collect the evidence files as described in [data/case_study/README.md](data/case_study/README.md)
-(any OS), copy them to `data/case_study/files/` on the server, and after the base plan run:
+Collect the evidence files as described in [`data/case_study/README.md`](data/case_study/README.md),
+copy them to `data/case_study/files/` on the server, then:
 
 ```bash
 bash scripts/run_case_study.sh
 ```
 
-It builds the formatted FAT32 image if it does not exist yet (Linux only; the build verifies every
-file by sha256 and that the format changed no evidence cluster), scans every cluster with LightGBM,
-CNN-M and the transformer, evaluates them and rebuilds the paper assets. Output goes to
-`results/case_study/fat32_1g/`, the log to `results/logs/case_study.log`.
+It builds the formatted image (Linux, dosfstools + mtools) and checks every file by sha256, then
+scans every cluster with each model, evaluates them and rebuilds the paper assets.
 
-## 4. Paper assets and numbers
+### 4 · Paper figures and tables
 
 ```bash
 python -m fragtrust.cli report
 ```
 
-reads `configs/paper.yaml` and writes every figure whose inputs exist to `paper/figures/` (SVG and
-600-dpi PNG, 122 mm wide for LNCS), every table to `paper/tables/` (Markdown and CSV), and
-`paper/assets.json` with the result files each asset was built from. Missing inputs skip an asset
-with a log line; nothing else fails. If benchmarks from several hosts exist, set `benchmark_host`
-in `configs/paper.yaml`.
+Writes `paper/figures/` (SVG + 600-dpi PNG, 122 mm wide for LNCS), `paper/tables/` (Markdown + CSV)
+and `paper/assets.json` (which result files each asset came from).
 
-Numbers in the draft are written as tags and resolved from the result files:
+---
 
-```
-accuracy {{results/summary/by_model.csv:cnn_m/accuracy|pct1}}%,
-ECE {{results/runs/cnn_m_s0/analysis/trust.json:calibration/temperature_scaled/ece|.3f}}
-```
+## Get the data
 
-```bash
-python -m fragtrust.cli numbers paper/draft.md
-```
+FFT-75 is free but needs an IEEE account. DataPort serves `train.npz`, `val.npz` and `test.npz`
+separately, through signed links that live for one hour.
 
-writes `paper/draft.rendered.md`, fails on any tag that does not resolve and lists numbers typed by
-hand outside tags. `.Nf` and `pctN` round half up, exactly like the tables.
+1. Log in at [ieee-dataport.org](https://ieee-dataport.org/open-access/file-fragment-type-fft-75-dataset).
+2. For each file, right-click it → copy the link. It looks like
+   `…/dataport/s3-download-url/1617?key=…&redirect=1`.
+3. Change `redirect=1` to `redirect=0` and open that link in the same browser. The page shows JSON
+   with a `download_url`: that is the signed link.
+4. Pass the three signed links to `scripts/download_fft75.sh` in the order train, val, test.
 
-## Commands
+---
 
-All commands accept `--results DIR` (default `results`). Run them from the repository root, either as
-`fragtrust ...` after `pip install -e .` or as `python -m fragtrust.cli ...`. Commands that write a
-result skip it if it exists; `--force` redoes it.
+<details>
+<summary><b>📖 All commands</b></summary>
+
+Run from the repository root as `python -m fragtrust.cli <command>` (or `fragtrust <command>` after
+`pip install -e .`). All accept `--results DIR` (default `results`); commands with `--force` skip
+results that already exist.
 
 | Command | What it does |
 |---|---|
-| `env` | hardware and package versions → `results/hardware.json`, `results/environment.txt` |
-| `prepare --config C` | stratified subset of the official files, duplicate check, entropy, OOD probes |
-| `duplicates --config C` | per-test-block duplicate masks for a dataset prepared before they existed (one pass over the official train file, nothing rebuilt) |
+| `env` | hardware and package versions → `results/hardware.json` |
+| `prepare --config C` | subset of the official files, duplicate check, entropy, OOD probes |
+| `duplicates --config C` | per-block duplicate masks for a dataset prepared before they existed |
 | `synth --config C` | synthetic dataset in the same format |
-| `tune --config C` | LightGBM grid on a training subsample, selected by val_a log-loss |
+| `tune --config C` | LightGBM grid, selected by val_a log-loss |
 | `train --config C --seed 0 1 2` | one run per seed: weights, logits, metrics, logs |
 | `ensemble --name N RUN...` | deep ensemble of finished runs |
 | `analyze [RUN...]` | trust analysis (default: every finished run not yet analysed) |
-| `summarize` | `results/summary/runs.csv`, `by_model.csv`, `by_model.md` (mean ± std over seeds) |
+| `summarize` | tables over all runs, mean ± std over seeds |
 | `status` | state, epoch and accuracy of every run |
-| `explain RUN...` | TreeSHAP of a LightGBM run on stratified test blocks → `analysis/shap_*.csv`, `shap.json` |
-| `benchmark RUN... [--threads 1 16] [--backend onnx\|torch]` | CPU throughput, minutes per 32 GB / 256 GB drive; default 1 thread and every available CPU |
+| `explain RUN...` | TreeSHAP of a LightGBM run |
+| `benchmark RUN...` | CPU throughput with ONNX Runtime, minutes per 32 / 256 GB drive |
 | `case-build --config C` | formatted FAT32 evidence image with block-level ground truth (Linux) |
-| `case-simulate --data D --out O` | simulated image from a processed dataset, for smoke tests only |
+| `case-simulate --data D --out O` | simulated image, for smoke tests only |
 | `case-scan RUN... --image I` | logits for every cluster of the image |
-| `case-eval RUN... --image I` | transferred guarantees, signature baseline, recalibration on 20 % of the files |
-| `report [--config C]` | all paper figures and tables (default `configs/paper.yaml`) |
-| `numbers DRAFT` | resolve number tags in the draft, list untagged numbers |
+| `case-eval RUN... --image I` | guarantees on the image, signature baseline, recalibration |
+| `report [--config C]` | all paper figures and tables |
+| `numbers DRAFT` | resolve `{{file:key\|format}}` number tags in the draft |
+</details>
 
-## Outputs
-
-```
-results/
-  hardware.json, environment.txt
-  logs/                  base_plan.log, lgbm.out, case_study.log
-  data/<dataset>/        prepare.log, manifest.json, class_balance.csv, leakage.json, leakage_per_class.csv,
-                         duplicates.log
-  tuning/lgbm/           tune.log, grid.csv, best.json
-  runs/<model>_s<seed>/
-    config.yaml          exact config of the run
-    meta.json            seed, git commit, hardware, timings, parameter count, model size
-    train.log            full log; history.csv: one row per epoch
-    best.pt | model.txt  weights (model.onnx after an ONNX benchmark)
-    logits_<split>.npy   val_a, val_b, test, ood_aes_ctr, ood_random
-    metrics.json, per_class_test.csv, confusion_test.npy
-    analysis/            trust.json, reliability_*.csv, risk_coverage.csv,
-                         conformal_class_coverage.csv, entropy_bins.csv, analyze.log;
-                         LightGBM: shap_global.csv, shap_per_class.csv, shap.json
-    DONE                 marks a finished run
-  summary/               runs.csv, by_model.csv, by_model.md
-  benchmarks/<host>/     <run>.<backend>.json, benchmark.log
-  case_study/<image>/
-    scans/<run>.npy      logits for every cluster
-    signatures.npz       header matches and propagated carver labels
-    build.json           copy of the image's build record (copied by case-eval, for number tags)
-    <run>/               case_study.json, per_type.csv, recalibration_splits.csv, disk_map.npz
-paper/                   figures/, tables/, assets.json
-```
-
-## Evaluation protocol
+<details>
+<summary><b>🧪 Evaluation protocol</b></summary>
 
 | Split | Used for |
 |---|---|
-| train (20,000 blocks per class) | fitting |
-| val_a (2,000 per class) | early stopping, LightGBM grid, temperature scaling, candidate abstention thresholds |
-| val_b (2,000 per class) | abstention thresholds, conformal quantiles |
-| test (official, all blocks) | every reported number, touched once per run |
-| probes | AES-CTR and random blocks, never seen in training |
-| case-study image | transferred thresholds as they are; recalibration on 20 % of the image's files (half as val_a, half as val_b), evaluated on the other 80 % |
+| train (20,000 blocks per type) | fitting |
+| val_a (2,000 per type) | early stopping, LightGBM grid, temperature, candidate thresholds |
+| val_b (2,000 per type) | testing the thresholds (Learn-then-Test), conformal quantiles |
+| test (official, all 768,000 blocks) | every reported number, touched once per run |
+| probes | 20,000 AES-CTR and 20,000 random blocks, never seen in training |
+| case-study image | FFT-75 thresholds as they are; recalibration on 20 % of the image's files, evaluated on the other 80 % |
+</details>
 
-## CPU benchmark
+<details>
+<summary><b>🗂️ Repository layout</b></summary>
 
-The deployment question is whether an examiner can scan a drive on an ordinary computer. Networks
-are exported to ONNX and run with ONNX Runtime, the same runtime on a laptop and a server; the
-export is checked against PyTorch (maximum absolute logit difference, stored in the result).
-LightGBM runs with its own library, feature extraction included. Each model is measured in a fresh
-process, so the peak memory is its own and LightGBM's and PyTorch's OpenMP runtimes never meet. The
-default thread counts are 1 and every CPU the process may use; inside a container that is the cgroup
-CPU limit, not the host's core count.
+```
+configs/              data, models, smoke run, case study, paper.yaml (what goes into each figure)
+scripts/              setup, download, base plan, case study, smoke run, sync
+src/fragtrust/
+  data/               .npz reader, subset builder, duplicate check, OOD probes, synthetic data
+  models/             CNN, transformer, LightGBM
+  training/           GPU batching, resumable training loop
+  trust/              calibration, selective prediction, conformal sets, OOD scores
+  case_study/         FAT32 reader, image builder, ground truth, signature carver, scan, evaluation
+  report/             figures, tables, number tags for the draft
+data/case_study/      evidence files and images (how to collect them)
+tests/                unit tests, end-to-end pipeline, resume, case study, report
+NOTES.md              every methodological decision and its reason
+```
+</details>
 
-## Disk and time
+<details>
+<summary><b>📁 Outputs</b></summary>
 
-The 4096-byte scenario-1 archive is 24.18 GB (DataPort listing); archive plus extracted files take
-about 50 GB, the processed subset about 10.5 GB, cached LightGBM features about 2.5 GB, and each run's
-logits about 0.25 GB. After `prepare` has finished, the archive can be deleted (its sha256 is recorded).
-The case-study image and its pre-format copy take 2 GB. Time per epoch is logged after the first
-epoch; use it to update the GPU-hour budget.
+```
+results/
+  hardware.json, environment.txt, logs/
+  data/<dataset>/        prepare.log, manifest.json, leakage.json, duplicates.log
+  tuning/lgbm/           grid.csv, best.json
+  runs/<model>_s<seed>/
+    config.yaml, meta.json, train.log, history.csv
+    best.pt | model.txt  weights
+    logits_<split>.npy   val_a, val_b, test, ood_aes_ctr, ood_random
+    metrics.json, per_class_test.csv
+    analysis/            trust.json and the CSVs behind every figure
+    DONE                 marks a finished run
+  summary/               runs.csv, by_model.csv
+  benchmarks/<host>/     <run>.<backend>.json
+  case_study/<image>/    scans, signatures, build.json, one folder per run
+paper/                   figures/, tables/, assets.json, draft
+```
+</details>
+
+<details>
+<summary><b>⚡ CPU speed, disk and time</b></summary>
+
+- **CPU benchmark.** Networks are exported to ONNX and run with ONNX Runtime (the same runtime on a
+  laptop and a server), checked against PyTorch. Each model is measured in a fresh process, with 1
+  thread and with every CPU the container may use.
+- **Disk.** Raw FFT-75 (scenario 1, 4096 B) ≈ 24 GB, processed subset ≈ 10.5 GB, LightGBM feature
+  cache ≈ 2.5 GB, ≈ 0.25 GB of logits per run, case-study images 2 GB.
+- **Time on one A100 40 GB + 40 CPU cores.** Download + prepare ≈ 15 min; CNN-M ≈ 100 s/epoch;
+  transformer ≈ 156 s/epoch; LightGBM ≈ 6 s per boosting round.
+</details>
