@@ -1,0 +1,14 @@
+2026-11-28 09:41:33 | INFO    | lgbm_s0: temperature 1.0574 fitted on val_a
+2026-11-28 09:41:36 | INFO    | lgbm_s0: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7217 / 0.8180 / 0.7196 | ECE (TS) 0.0113 / 0.0161 / 0.0113
+2026-11-28 09:41:36 | INFO    | lgbm_s0: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7217 / 0.8290 / 0.7206 | ECE (TS) 0.0113 / 0.0471 / 0.0111
+2026-11-28 09:41:51 | INFO    | lgbm_s0: ood_aes_ctr AUROC msp 0.9095, entropy 0.8881, byte entropy 0.9113
+2026-11-28 09:41:52 | INFO    | lgbm_s0: ood_random AUROC msp 0.9096, entropy 0.8878, byte entropy 0.9113
+2026-11-28 09:41:52 | INFO    | lgbm_s0 | ECE 0.0113 -> 0.0113 | coverage at 99% target 0.590 (accuracy 0.9906) | aps@0.95 coverage 0.9506, mean size 6.88
+2026-11-30 04:58:25 | INFO    | lgbm_s0: temperature 1.0574 fitted on val_a
+2026-11-30 04:58:28 | INFO    | lgbm_s0: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7217 / 0.8180 / 0.7196 | ECE (TS) 0.0113 / 0.0161 / 0.0113
+2026-11-30 04:58:28 | INFO    | lgbm_s0: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7217 / 0.8290 / 0.7206 | ECE (TS) 0.0113 / 0.0471 / 0.0111
+2026-11-30 04:58:28 | INFO    | lgbm_s0: LTT 95% on val_b over 873 val_a confidence quantiles: threshold 0.5074, test coverage 0.6895
+2026-11-30 04:58:28 | INFO    | lgbm_s0: LTT 99% on val_b over 872 val_a confidence quantiles: threshold 0.8936, test coverage 0.5905
+2026-11-30 04:58:41 | INFO    | lgbm_s0: ood_aes_ctr AUROC msp 0.9095, entropy 0.8881, byte entropy 0.9113
+2026-11-30 04:58:41 | INFO    | lgbm_s0: ood_random AUROC msp 0.9096, entropy 0.8878, byte entropy 0.9113
+2026-11-30 04:58:41 | INFO    | lgbm_s0 | ECE 0.0113 -> 0.0113 | coverage at 99% target 0.590 (accuracy 0.9905) | aps@0.95 coverage 0.9506, mean size 6.88

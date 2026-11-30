@@ -35,5 +35,33 @@
       "onnxruntime": "1.23.2"
     },
     "cudnn": 90100
+  },
+  "finished": "2026-11-27T19:58:32+00:00",
+  "wall_seconds": 6600.3,
+  "logits_kind": "log_probs",
+  "best_iteration": 857,
+  "model_bytes": 455696402,
+  "train_blocks": 1500000,
+  "train_seconds": 6067.1,
+  "lightgbm_params": {
+    "objective": "multiclass",
+    "num_class": 75,
+    "metric": [
+      "multi_logloss",
+      "multi_error"
+    ],
+    "seed": 0,
+    "num_threads": 39,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbosity": -1,
+    "max_bin": 63,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_leaves": 63,
+    "learning_rate": 0.05
   }
 }

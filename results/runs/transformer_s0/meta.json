@@ -35,5 +35,16 @@
       "onnxruntime": "1.23.2"
     },
     "cudnn": 90100
-  }
+  },
+  "finished": "2026-11-27T19:08:33+00:00",
+  "wall_seconds": 4759.7,
+  "logits_kind": "logits",
+  "params": 909899,
+  "model_bytes": 3656116,
+  "train_blocks": 1500000,
+  "epoch": 30,
+  "best_epoch": 30,
+  "best_val_acc": 0.7964733333333334,
+  "bad_epochs": 0,
+  "train_seconds": 4679.359720894601
 }

@@ -160,3 +160,27 @@
 2026-11-27 23:57:21 | INFO    | epoch 27 step 500/2929 | loss 0.5563 | acc 0.8188 | lr 4.54e-05 | 10245 blocks/s | epoch eta 2.0 min
 2026-11-27 23:57:46 | INFO    | epoch 27 step 1000/2929 | loss 0.5567 | acc 0.8184 | lr 4.15e-05 | 10242 blocks/s | epoch eta 1.6 min
 2026-11-27 23:58:11 | INFO    | epoch 27 step 1500/2929 | loss 0.5564 | acc 0.8184 | lr 3.78e-05 | 10246 blocks/s | epoch eta 1.2 min
+2026-11-27 23:58:36 | INFO    | epoch 27 step 2000/2929 | loss 0.5567 | acc 0.8183 | lr 3.42e-05 | 10245 blocks/s | epoch eta 0.8 min
+2026-11-27 23:59:01 | INFO    | epoch 27 step 2500/2929 | loss 0.5569 | acc 0.8183 | lr 3.08e-05 | 10244 blocks/s | epoch eta 0.4 min
+2026-11-27 23:59:32 | INFO    | epoch 27/30 | train loss 0.5575 acc 0.8182 | val_a loss 0.6645 acc 0.7958 (best) | 156s
+2026-11-27 23:59:57 | INFO    | epoch 28 step 500/2929 | loss 0.5494 | acc 0.8210 | lr 2.50e-05 | 10245 blocks/s | epoch eta 2.0 min
+2026-11-28 00:00:22 | INFO    | epoch 28 step 1000/2929 | loss 0.5513 | acc 0.8204 | lr 2.21e-05 | 10242 blocks/s | epoch eta 1.6 min
+2026-11-28 00:00:47 | INFO    | epoch 28 step 1500/2929 | loss 0.5523 | acc 0.8200 | lr 1.94e-05 | 10241 blocks/s | epoch eta 1.2 min
+2026-11-28 00:01:12 | INFO    | epoch 28 step 2000/2929 | loss 0.5518 | acc 0.8201 | lr 1.68e-05 | 10241 blocks/s | epoch eta 0.8 min
+2026-11-28 00:01:37 | INFO    | epoch 28 step 2500/2929 | loss 0.5519 | acc 0.8200 | lr 1.44e-05 | 10242 blocks/s | epoch eta 0.4 min
+2026-11-28 00:02:08 | INFO    | epoch 28/30 | train loss 0.5518 acc 0.8200 | val_a loss 0.6640 acc 0.7963 (best) | 156s
+2026-11-28 00:02:33 | INFO    | epoch 29 step 500/2929 | loss 0.5520 | acc 0.8197 | lr 1.05e-05 | 10263 blocks/s | epoch eta 2.0 min
+2026-11-28 00:02:58 | INFO    | epoch 29 step 1000/2929 | loss 0.5475 | acc 0.8208 | lr 8.63e-06 | 10256 blocks/s | epoch eta 1.6 min
+2026-11-28 00:03:23 | INFO    | epoch 29 step 1500/2929 | loss 0.5471 | acc 0.8210 | lr 6.95e-06 | 10256 blocks/s | epoch eta 1.2 min
+2026-11-28 00:03:48 | INFO    | epoch 29 step 2000/2929 | loss 0.5476 | acc 0.8209 | lr 5.45e-06 | 10255 blocks/s | epoch eta 0.8 min
+2026-11-28 00:04:13 | INFO    | epoch 29 step 2500/2929 | loss 0.5480 | acc 0.8209 | lr 4.13e-06 | 10254 blocks/s | epoch eta 0.4 min
+2026-11-28 00:04:44 | INFO    | epoch 29/30 | train loss 0.5480 acc 0.8210 | val_a loss 0.6655 acc 0.7963 (best) | 156s
+2026-11-28 00:05:09 | INFO    | epoch 30 step 500/2929 | loss 0.5438 | acc 0.8223 | lr 2.16e-06 | 10303 blocks/s | epoch eta 2.0 min
+2026-11-28 00:05:34 | INFO    | epoch 30 step 1000/2929 | loss 0.5467 | acc 0.8211 | lr 1.36e-06 | 10304 blocks/s | epoch eta 1.6 min
+2026-11-28 00:05:59 | INFO    | epoch 30 step 1500/2929 | loss 0.5465 | acc 0.8214 | lr 7.49e-07 | 10303 blocks/s | epoch eta 1.2 min
+2026-11-28 00:06:23 | INFO    | epoch 30 step 2000/2929 | loss 0.5472 | acc 0.8212 | lr 3.17e-07 | 10304 blocks/s | epoch eta 0.8 min
+2026-11-28 00:06:48 | INFO    | epoch 30 step 2500/2929 | loss 0.5465 | acc 0.8213 | lr 6.75e-08 | 10300 blocks/s | epoch eta 0.4 min
+2026-11-28 00:07:19 | INFO    | epoch 30/30 | train loss 0.5463 acc 0.8214 | val_a loss 0.6659 acc 0.7965 (best) | 155s
+2026-11-28 00:07:19 | INFO    | training ended (max epochs) after 30 epochs; best val_a acc 0.7965 at epoch 30
+2026-11-28 00:08:33 | INFO    | saved logits for val_a, val_b, test, ood_aes_ctr, ood_random
+2026-11-28 00:08:33 | INFO    | transformer_s0 done | test accuracy 0.7962 | macro-F1 0.7997
