@@ -11,13 +11,14 @@ import pandas as pd
 import pytest
 
 from fragtrust.case_study.build import build_image
-from fragtrust.case_study.evaluate import NONE, TrustParams, trust_metrics
+from fragtrust.case_study.evaluate import NONE, TrustParams, fit_params, trust_metrics
 from fragtrust.case_study.fat32 import Fat32
 from fragtrust.case_study.ground_truth import NOT_EVIDENCE, UNKNOWN, cluster_table, label_for, read_overrides
 from fragtrust.case_study.scan import image_blocks
 from fragtrust.case_study.signatures import SIGNATURES, candidate_sets, match_headers, propagate
 from fragtrust.data.prepare import load_class_names
 from fragtrust.data.store import FragmentStore
+from fragtrust.trust.calibration import fit_temperature, probs
 
 FIXTURES = Path(__file__).parent / "fixtures"
 PROJECT = Path(__file__).parents[1]
@@ -127,6 +128,20 @@ def test_target_is_met_when_answers_reach_it():
     assert out["meets@0.99"] is True
 
 
+def test_recalibration_fits_grid_and_thresholds_on_different_files():
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 3, 4_000)
+    logits = rng.normal(0, 1, (4_000, 3))
+    logits[np.arange(4_000), y] += rng.uniform(0, 8, 4_000)
+    file_ids = np.repeat([0, 1], 2_000)
+    params = fit_params(logits, y, file_ids, np.random.default_rng(1))
+
+    first = file_ids == np.random.default_rng(1).permutation([0, 1])[0]
+    assert params.temperature == fit_temperature(logits[first], y[first])
+    reference = probs(logits[first], params.temperature).max(axis=1)
+    assert params.thresholds[0.95] is not None and params.thresholds[0.95] in reference
+
+
 def test_scan_and_evaluation_on_simulated_image(case):
     gt = pd.read_csv(case.image_dir / "ground_truth.csv")
     names = FragmentStore(case.trained.data).class_names
@@ -145,6 +160,8 @@ def test_scan_and_evaluation_on_simulated_image(case):
         assert report["not_evidence"]["empty_share"] == 1.0
         assert report["signatures"]["propagated"]["all"]["coverage"] == 0.0
         assert set(report["recalibration"]) >= {"transferred", "recalibrated"}
+        copied = case.trained.results / "case_study" / "sim" / "build.json"
+        assert copied.read_text() == (case.image_dir / "build.json").read_text()
 
         out = case.out(run_id)
         assert len(pd.read_csv(out / "recalibration_splits.csv")) == 2 * report["recalibration"]["n_splits"]

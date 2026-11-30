@@ -1,7 +1,7 @@
 """Post-hoc trust analysis of one run from its saved logits (CPU only).
 
 Protocol (no test-set tuning):
-  val_a -> temperature (and, during training, early stopping / LightGBM grid)
+  val_a -> temperature, the candidate abstention thresholds (and, during training, early stopping / LightGBM grid)
   val_b -> abstention thresholds and conformal quantiles
   test  -> every reported number; probes -> out-of-distribution behaviour
 """
@@ -132,11 +132,15 @@ def analyze(run_path: Path, opts: AnalysisOptions = AnalysisOptions()) -> dict[s
             log.info("%s: %s duplicates %s | accuracy all / duplicated / without %s | ECE (TS) %s", run.id, side,
                      f"{d['duplicated']['n']:,}", *(" / ".join(_dec4(d[g][k]) for g in GROUPS) for k in ("accuracy", "ece")))
 
-    scores = {"msp": conf, "neg_entropy": {s: -_entropy(p[s]) for s in ("val_b", "test")}}
+    scores = {"msp": conf, "neg_entropy": {s: -_entropy(p[s]) for s in ("val_a", "val_b", "test")}}
     report["selective"] = {
-        name: selective_report(sc["val_b"], correct["val_b"], sc["test"], correct["test"], opts.targets, opts.delta)
+        name: selective_report(sc["val_a"], sc["val_b"], correct["val_b"], sc["test"], correct["test"], opts.targets, opts.delta)
         for name, sc in scores.items()
     }
+    for t in opts.targets:
+        ltt = report["selective"]["msp"]["targets"][f"{t:.2f}"]["ltt"]
+        log.info("%s: LTT %.0f%% on val_b over %d val_a confidence quantiles: threshold %s, test coverage %.4f",
+                 run.id, 100 * t, ltt["grid_size"], _dec4(ltt["threshold"]), ltt["coverage"])
     coverage, risk = risk_coverage(conf["test"], correct["test"])
     keep = np.unique(np.linspace(0, len(coverage) - 1, opts.curve_points).astype(np.int64))
     pd.DataFrame({"coverage": coverage[keep], "risk": risk[keep]}).to_csv(out / "risk_coverage.csv", index=False)

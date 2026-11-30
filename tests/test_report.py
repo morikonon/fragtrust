@@ -15,7 +15,7 @@ from fragtrust.data.store import FragmentStore
 from fragtrust.experiment import train
 from fragtrust.features import N_FEATURES
 from fragtrust.inference import load_booster
-from fragtrust.report import build_assets, tables
+from fragtrust.report import build_assets, figures, tables
 from fragtrust.report.collect import Results
 from fragtrust.report.figures import Context
 from fragtrust.report.numbers import check
@@ -116,6 +116,33 @@ def test_tables_show_no_answers_instead_of_a_pass(tmp_path):
     assert recal.loc["20% of image files", "Splits meeting 99% (%)"] == "0.00"
     assert recal.loc["20% of image files", "Splits with no answers at 99% (%)"] == "100.00"
     assert recal.loc["FFT-75 (transferred)", "Accuracy of answers (%)"] == "99.50"
+
+
+PROJECT = Path(__file__).parents[1]
+
+
+@pytest.mark.parametrize(("seeds", "ylabel"), [(1, "F1 on test"), (2, "F1 on test (mean over seeds)")])
+def test_per_class_f1_group_names_do_not_overlap(tmp_path, monkeypatch, seeds, ylabel):
+    names = json.loads((PROJECT / "configs/data/fft75_s1_classes.json").read_text())["classes"]
+    results = tmp_path / "results"
+    for seed in range(seeds):
+        run = results / "runs" / f"m_s{seed}"
+        write_json(run / "meta.json", {"model": "m", "seed": seed})
+        pd.DataFrame({"class": names, "f1": np.linspace(0, 1, len(names))}).to_csv(run / "per_class_test.csv", index=False)
+        (run / "DONE").write_text("done\n")
+    captured = []
+    monkeypatch.setattr(figures, "save", lambda fig, out_dir, name: captured.append(fig) or [])
+    ctx = Context(Results(results), {"models": {"m": "M"}, "groups": str(PROJECT / "configs/data/fft75_groups.yaml")}, tmp_path, names)
+    figures.per_class_f1(ctx)
+
+    ax = captured[0].axes[0]
+    assert ax.get_ylabel() == ylabel
+    renderer = captured[0].canvas.get_renderer()
+    boxes = [t.get_window_extent(renderer) for t in ax.texts]
+    assert len(boxes) == 8
+    assert not any(a.overlaps(b) for i, a in enumerate(boxes) for b in boxes[i + 1:])
+    legend = ax.get_legend().get_window_extent(renderer)
+    assert not any(legend.overlaps(b) for b in boxes)
 
 
 def _groups(n_dup: int, acc_dup: float | None) -> dict:

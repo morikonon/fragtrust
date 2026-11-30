@@ -229,6 +229,7 @@ results/
   case_study/<image>/
     scans/<run>.npy      logits for every cluster
     signatures.npz       header matches and propagated carver labels
+    build.json           copy of the image's build record (copied by case-eval, for number tags)
     <run>/               case_study.json, per_type.csv, recalibration_splits.csv, disk_map.npz
 paper/                   figures/, tables/, assets.json
 ```
@@ -238,11 +239,11 @@ paper/                   figures/, tables/, assets.json
 | Split | Used for |
 |---|---|
 | train (20,000 blocks per class) | fitting |
-| val_a (2,000 per class) | early stopping, LightGBM grid, temperature scaling |
+| val_a (2,000 per class) | early stopping, LightGBM grid, temperature scaling, candidate abstention thresholds |
 | val_b (2,000 per class) | abstention thresholds, conformal quantiles |
 | test (official, all blocks) | every reported number, touched once per run |
 | probes | AES-CTR and random blocks, never seen in training |
-| case-study image | transferred thresholds as they are; recalibration on 20 % of the image's files, evaluated on the other 80 % |
+| case-study image | transferred thresholds as they are; recalibration on 20 % of the image's files (half as val_a, half as val_b), evaluated on the other 80 % |
 
 ## CPU benchmark
 

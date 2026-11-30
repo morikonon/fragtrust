@@ -40,13 +40,40 @@ Running log of methodological choices; the Methodology section is written from i
 - Temperature fitted on val_a by minimising NLL.
 - ECE with 15 equal-width bins and 15 equal-mass bins; NLL; multiclass Brier score.
 - Abstention: confidence = maximum softmax probability after temperature scaling (predictive
-  entropy also reported). Thresholds for 95 % and 99 % target accuracy fitted on val_b in two ways:
-  empirical (largest coverage meeting the target) and Learn-then-Test fixed-sequence binomial
-  testing with δ = 0.05, which bounds the selective error with probability ≥ 95 %. Accepted-set sizes
-  smaller than the minimum that can pass the test even with zero errors are skipped; that minimum,
-  m_min = ⌈log δ / log(1 − (1 − target))⌉ (59 at 95 %, 299 at 99 % for δ = 0.05), depends only on
-  target and δ, and no threshold exists if val_b has fewer than m_min blocks. `trust.json` records
-  m_min per target and the calibration size n_cal.
+  entropy also reported). Thresholds for 95 % and 99 % target accuracy 1 − ε are fitted on val_b in
+  two ways: empirical (lowest threshold whose val_b selective accuracy reaches the target; no
+  guarantee) and Learn-then-Test (LTT) with fixed-sequence testing, δ = 0.05. A threshold λ answers
+  the blocks with confidence ≥ λ.
+- LTT procedure (Angelopoulos et al., "Learn then Test", Theorem 1 with Proposition 3, fixed-sequence
+  testing; binomial p-value as in their Sect. 3.2 on selective classification):
+  1. Candidate grid, fixed before val_b is seen: the confidences of val_a (after temperature scaling,
+     which is also fitted on val_a) at accepted shares k/1000, k = 1..1000, i.e. λ_k = the confidence
+     of the ⌈k·n_a/1000⌉-th most confident val_a block; duplicates removed; ordered strictest first.
+     Shares whose expected val_b set k/1000 · n_cal is below 2·m_min are dropped, with
+     m_min = ⌈log δ / log(1 − ε)⌉ (59 at 95 %, 299 at 99 %), the smallest set that can pass the test
+     at all (with zero errors). This uses only val_a, the val_b size n_cal, ε and δ.
+  2. For each λ_j in order, null H_j: P(wrong | confidence ≥ λ_j) > ε. p_j = P(Bin(n_j, ε) ≤ e_j),
+     where n_j and e_j are the number of val_b blocks with confidence ≥ λ_j and the errors among them.
+     Given n_j, those blocks are i.i.d. from the distribution conditional on confidence ≥ λ_j, so p_j is
+     a valid p-value.
+  3. Reject while p_j ≤ δ; stop at the first p_j > δ. The threshold is the last rejected λ_j; none
+     rejected means abstain on everything.
+  Guarantee: conditional on val_a (independent of val_b), the grid and its order are fixed, so fixed
+  sequence testing controls the family-wise error at δ and the returned λ̂ has selective error ≤ ε
+  with probability ≥ 1 − δ over val_b, for test blocks exchangeable with val_b. The threshold depends
+  on val_b only through the test outcomes (which hypotheses were rejected).
+  Reason for the change (2026-11-30): before, hypotheses were indexed by accepted-set sizes on val_b
+  and the threshold was the confidence of the m-th val_b block, so the candidate thresholds were read
+  off val_b itself, which the LTT theorem does not cover. Why val_a quantiles instead of a fixed grid
+  on [0, 1]: confidences crowd near 1, and quantiles give an even 0.1 % step in coverage. Why the
+  2·m_min start: the fixed sequence must begin at a hypothesis whose val_b set reaches m_min, or it
+  ends at once; the val_b count at a val_a quantile is random, and twice m_min in expectation makes a
+  shortfall negligible. Consequence: no threshold exists if n_cal < 2·m_min (598 at 99 %). Float32
+  confidences tie near 1, so the grid has fewer than 1000 distinct values (835 to 999 on FFT-75);
+  `trust.json` records `selective/<score>/ltt_grid` (`source` "val_a quantiles", `levels` 1000) and
+  `.../targets/<t>/ltt/grid_size`, `m_min` and `n_cal`. Check: in a Monte-Carlo test on a perfectly
+  calibrated synthetic sample (1,000 repetitions, ε = 0.05) the selective error of the LTT threshold
+  exceeded ε in 3.1 % of repetitions (≤ δ), that of the empirical threshold in 54 %.
 - A target counts as met only if the threshold answers at least one test block and the accuracy of
   the answers reaches the target. Reason: abstaining on everything trivially has no errors; counting
   it as a pass made "meets the target" true exactly when the guarantee is useless. The number of
@@ -96,9 +123,14 @@ Running log of methodological choices; the Methodology section is written from i
   type extends to following clusters until the next header or an all-zero cluster (the contiguity
   assumption of a simple carver, broken by fragmentation). Reported: coverage, accuracy of answers
   (true type in the candidate set), mean candidate-set size.
-- Recalibration: 20 % of the image's labelled files (grouped by file, so clusters of one file never
-  fall on both sides) refit temperature, Learn-then-Test thresholds and conformal quantiles; both the
-  transferred and the refitted parameters are evaluated on the other 80 %. 20 random splits, mean ± std,
+- Recalibration: 20 % of the image's labelled files (at least 2; grouped by file, so clusters of one
+  file never fall on both sides) refit temperature, Learn-then-Test thresholds and conformal
+  quantiles; both the transferred and the refitted parameters are evaluated on the other 80 %. The
+  calibration files are split in half, again by file, with the FFT-75 roles: one half fits the
+  temperature and gives the LTT grid (like val_a), the other half runs the LTT test and the conformal
+  quantiles (like val_b), with the same functions as on FFT-75. Reason: a temperature or grid fitted
+  on the data that also test the thresholds would make the candidate thresholds data-dependent again;
+  the price is a smaller test half (the 99 % target needs ≥ 598 clusters in it). 20 random splits, mean ± std,
   the share of splits whose answers meet the 99 % target (at least one answer, see Trust analysis) and,
   separately, the share of splits where the threshold answers nothing (`no_answers@t`; `answered@t`
   is the count per split and group).

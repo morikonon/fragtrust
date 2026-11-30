@@ -9,6 +9,7 @@ the remaining files (grouped by file, so clusters of one file never sit on both 
 from __future__ import annotations
 
 import logging
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,7 @@ from ..data.store import FragmentStore
 from ..runtime import read_json, setup_logging, write_json
 from ..trust.calibration import ece, fit_temperature, probs
 from ..trust.conformal import ConformalPredictor
-from ..trust.selective import apply_threshold, fit_threshold, meets_target
+from ..trust.selective import apply_threshold, ltt_threshold, meets_target, threshold_grid
 from .build import load_build
 from .ground_truth import NOT_EVIDENCE
 from .scan import case_dir, signature_table
@@ -55,15 +56,20 @@ def transferred_params(trust: dict[str, Any]) -> TrustParams:
     return TrustParams(trust["temperature"], thresholds, conformal)
 
 
-def fit_params(logits: np.ndarray, y: np.ndarray, rng: np.random.Generator) -> TrustParams:
-    temperature = fit_temperature(logits, y)
+def fit_params(logits: np.ndarray, y: np.ndarray, file_ids: np.ndarray, rng: np.random.Generator) -> TrustParams:
+    """Refit on labelled image clusters with the FFT-75 protocol: half of the files play val_a
+    (temperature, LTT grid), the other half val_b (LTT test, conformal quantiles)."""
+    files = rng.permutation(np.unique(file_ids))
+    first = np.isin(file_ids, files[: len(files) // 2])
+    temperature = fit_temperature(logits[first], y[first])
     p = probs(logits, temperature)
     conf, correct = p.max(axis=1), p.argmax(axis=1) == y
-    return TrustParams(
-        temperature,
-        {t: fit_threshold(conf, correct, t, "ltt", DELTA) for t in TARGETS},
-        {m: ConformalPredictor(m, ALPHA).fit(p, y, rng) for m in CONFORMAL},
-    )
+    cal = ~first
+    thresholds = {
+        t: ltt_threshold(conf[cal], correct[cal], threshold_grid(conf[first], int(cal.sum()), t, DELTA), t, DELTA)
+        for t in TARGETS
+    }
+    return TrustParams(temperature, thresholds, {m: ConformalPredictor(m, ALPHA).fit(p[cal], y[cal], rng) for m in CONFORMAL})
 
 
 def trust_metrics(params: TrustParams, logits: np.ndarray, y: np.ndarray, rng: np.random.Generator) -> dict[str, Any]:
@@ -124,11 +130,11 @@ def recalibration(
     files = np.unique(file_ids)
     if len(files) < 5:
         return {"skipped": f"only {len(files)} labelled files"}, pd.DataFrame()
-    n_cal = max(1, round(cal_fraction * len(files)))
+    n_cal = max(2, round(cal_fraction * len(files)))
     rows = []
     for split in range(n_splits):
         cal = np.isin(file_ids, rng.permutation(files)[:n_cal])
-        local = fit_params(logits[cal], y[cal], rng)
+        local = fit_params(logits[cal], y[cal], file_ids[cal], rng)
         for name, params in (("transferred", transferred), ("recalibrated", local)):
             rows.append({"split": split, "params": name, "cal_files": n_cal, "cal_clusters": int(cal.sum()),
                          "temperature": params.temperature, **trust_metrics(params, logits[~cal], y[~cal], rng)})
@@ -209,6 +215,9 @@ def evaluate_case(
     cluster_size = load_build(image_dir)["geometry"]["cluster_size"]
     _save_disk_map(out / "disk_map.npz", gt, known, y, lk, params, sig["propagated"], names, cluster_size)
     write_json(out / "case_study.json", report)
+    # draft tags cite the image record from results/, which is synced; the image directory is not
+    shutil.copyfile(Path(image_dir) / "build.json", base / "build.json")
+    log.info("%s: wrote %s and copied the image record to %s", run.id, out / "case_study.json", base / "build.json")
 
     t = report["transferred"]["all"]
     s = report["signatures"]["propagated"]["all"]

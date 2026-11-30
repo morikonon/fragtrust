@@ -8,7 +8,15 @@ from fragtrust.trust.calibration import brier, ece, fit_temperature, reliability
 from fragtrust.trust.analyze import duplicate_effect
 from fragtrust.trust.conformal import METHODS, ConformalPredictor, conformal_quantile, set_metrics
 from fragtrust.trust.ood import anomaly_score, auroc
-from fragtrust.trust.selective import apply_threshold, aurc, fit_threshold, ltt_min_size, selective_report
+from fragtrust.trust.selective import (
+    apply_threshold,
+    aurc,
+    empirical_threshold,
+    ltt_min_size,
+    ltt_threshold,
+    selective_report,
+    threshold_grid,
+)
 
 
 def _bernoulli_confidence(n, rng):
@@ -53,10 +61,12 @@ def test_aurc_is_minimal_for_perfect_ranking():
 
 def test_ltt_threshold_meets_target_on_fresh_data():
     rng = np.random.default_rng(4)
+    ref_conf, _ = _bernoulli_confidence(20_000, rng)
     cal_conf, cal_correct = _bernoulli_confidence(20_000, rng)
     test_conf, test_correct = _bernoulli_confidence(200_000, rng)
-    tau_ltt = fit_threshold(cal_conf, cal_correct, 0.95, "ltt")
-    tau_emp = fit_threshold(cal_conf, cal_correct, 0.95, "empirical")
+    grid = threshold_grid(ref_conf, len(cal_conf), 0.95, 0.05)
+    tau_ltt = ltt_threshold(cal_conf, cal_correct, grid, 0.95, 0.05)
+    tau_emp = empirical_threshold(cal_conf, cal_correct, 0.95)
     assert tau_ltt is not None and tau_ltt >= tau_emp
     result = apply_threshold(test_conf, test_correct, tau_ltt)
     assert result["selective_accuracy"] >= 0.95
@@ -66,9 +76,61 @@ def test_ltt_threshold_meets_target_on_fresh_data():
 def test_threshold_is_none_when_target_is_unreachable():
     conf = np.linspace(0, 1, 1000)
     wrong = np.zeros(1000, dtype=bool)
-    assert fit_threshold(conf, wrong, 0.9, "ltt") is None
-    assert fit_threshold(conf, wrong, 0.9, "empirical") is None
+    assert ltt_threshold(conf, wrong, threshold_grid(conf, 1000, 0.9, 0.05), 0.9, 0.05) is None
+    assert empirical_threshold(conf, wrong, 0.9) is None
     assert apply_threshold(conf, wrong, None)["coverage"] == 0
+
+
+def test_grid_is_fixed_by_the_reference_split_and_strictest_first():
+    rng = np.random.default_rng(8)
+    ref = rng.uniform(0.3, 1.0, 5_000)
+    grid = threshold_grid(ref, 10_000, 0.99, 0.05)
+    assert (np.diff(grid) < 0).all() and np.isin(grid, ref).all()
+    # strictest candidate accepts about 2 * m_min of 10,000 calibration blocks
+    assert (ref >= grid[0]).mean() == pytest.approx(2 * 299 / 10_000, abs=1e-3)
+    assert grid[-1] == ref.min()
+    assert len(threshold_grid(ref, 2 * 299 - 1, 0.99, 0.05)) == 0
+
+
+def test_ltt_threshold_depends_on_calibration_data_only_through_test_outcomes():
+    rng = np.random.default_rng(9)
+    ref, _ = _bernoulli_confidence(5_000, rng)
+    conf, correct = _bernoulli_confidence(5_000, rng)
+    grid = threshold_grid(ref, len(conf), 0.95, 0.05)
+    tau = ltt_threshold(conf, correct, grid, 0.95, 0.05)
+    assert tau in grid
+    # moving every confidence to the lower edge of its grid cell keeps n_j and the errors of every
+    # hypothesis, so the outcome cannot change, although every calibration value does
+    edge = np.searchsorted(-grid, -conf, side="left")
+    moved = np.where(edge < len(grid), grid[np.minimum(edge, len(grid) - 1)], conf / 2)
+    assert not np.isin(conf, moved).all()
+    assert ltt_threshold(moved, correct, grid, 0.95, 0.05) == tau
+
+
+def test_ltt_selective_error_exceeds_target_in_at_most_delta_of_repetitions():
+    rng = np.random.default_rng(10)
+    target, delta, reps = 0.95, 0.05, 300
+    population = calibrated_sample(400_000, 3, rng)[0].max(axis=1)
+    descending = np.sort(population)[::-1]
+    # calibrated: P(correct | confidence c) = c, so the selective error above a threshold is mean(1 - c)
+    error_above = np.cumsum(1 - descending) / np.arange(1, len(descending) + 1)
+
+    def true_error(tau: float) -> float:
+        return float(error_above[np.searchsorted(-descending, -tau, side="right") - 1])
+
+    violations = {"ltt": 0, "empirical": 0}
+    found = 0
+    for _ in range(reps):
+        ref = calibrated_sample(2_000, 3, rng)[0].max(axis=1)
+        p, y = calibrated_sample(2_000, 3, rng)
+        conf, correct = p.max(axis=1), p.argmax(axis=1) == y
+        tau = ltt_threshold(conf, correct, threshold_grid(ref, len(conf), target, delta), target, delta)
+        found += tau is not None
+        violations["ltt"] += tau is not None and true_error(tau) > 1 - target
+        violations["empirical"] += true_error(empirical_threshold(conf, correct, target)) > 1 - target
+    assert found > 0.9 * reps
+    assert violations["ltt"] / reps <= delta + 2.33 * np.sqrt(delta * (1 - delta) / reps)
+    assert violations["empirical"] / reps > 0.25
 
 
 @pytest.mark.parametrize(("target", "expected"), [(0.95, 59), (0.99, 299)])
@@ -81,11 +143,12 @@ def test_ltt_min_size_is_the_smallest_set_passing_with_zero_errors(target, expec
 def test_target_is_not_met_without_answers():
     rng = np.random.default_rng(7)
     conf, correct = _bernoulli_confidence(200, rng)
-    report = selective_report(conf, correct, conf, correct, (0.99,), 0.05)
+    report = selective_report(conf, conf, correct, conf, correct, (0.99,), 0.05)
     ltt = report["targets"]["0.99"]["ltt"]
     assert report["n_cal"] == 200 < ltt["m_min"] == 299
     assert ltt["threshold"] is None and ltt["answered"] == 0
     assert ltt["meets_target"] is False
+    assert ltt["grid_size"] == 0 and report["ltt_grid"] == {"source": "val_a quantiles", "levels": 1000}
 
 
 def test_conformal_sets_reach_nominal_coverage():

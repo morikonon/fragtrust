@@ -42,6 +42,9 @@ class Context:
 
 Figure = tuple[list[str], list[str]]
 
+GROUP_ROW = 0.065  # height of one row of group names, in axes units
+GROUP_GAP = 3  # minimum space between group names in one row, in points
+
 
 def _legend_on_top(fig, handles, ncol: int) -> None:
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=ncol, handlelength=2.2)
@@ -116,6 +119,26 @@ def risk_coverage(ctx: Context) -> Figure | None:
     return save(fig, ctx.out / "figures", "risk_coverage"), sources
 
 
+def _group_labels(ax, groups: list[tuple[str, list[str]]]) -> int:
+    """Group names above the axis with separators; a name that would touch the previous name in a
+    row goes to the next row. Returns the number of rows used."""
+    transform = blended_transform_factory(ax.transData, ax.transAxes)
+    renderer = ax.figure.canvas.get_renderer()
+    gap = renderer.points_to_pixels(GROUP_GAP)
+    right_edges: list[float] = []
+    start = 0
+    for name, members in groups:
+        if start:
+            ax.axvline(start - 0.5, color=AXIS, linewidth=0.6)
+        text = ax.text(start + (len(members) - 1) / 2, 1.02, name, transform=transform, ha="center", fontsize=6.5, color=INK_2)
+        box = text.get_window_extent(renderer)
+        row = next((r for r, right in enumerate(right_edges) if box.x0 > right + gap), len(right_edges))
+        text.set_y(1.02 + GROUP_ROW * row)
+        right_edges[row:row + 1] = [box.x1]
+        start += len(members)
+    return len(right_edges)
+
+
 def per_class_f1(ctx: Context) -> Figure | None:
     models = [m for m in ctx.base_models if ctx.results.runs(m)]
     if not models:
@@ -135,20 +158,15 @@ def per_class_f1(ctx: Context) -> Figure | None:
         f1 = pd.concat(tables, axis=1).mean(axis=1).reindex(order)
         ax.plot(x, f1.to_numpy(), linestyle="none", label=ctx.models[model], markersize=3,
                 **{k: styles[model][k] for k in ("color", "marker", "markerfacecolor")})
-    transform = blended_transform_factory(ax.transData, ax.transAxes)
-    start = 0
-    for name, members in groups:
-        if start:
-            ax.axvline(start - 0.5, color=AXIS, linewidth=0.6)
-        ax.text(start + (len(members) - 1) / 2, 1.02, name, transform=transform, ha="center", fontsize=6.5, color=INK_2)
-        start += len(members)
     ax.set_xticks(x)
     ax.set_xticklabels(order, rotation=90, fontsize=5.5)
     ax.grid(axis="x", visible=False)
     ax.set_xlim(-0.7, len(order) - 0.3)
     ax.set_ylim(0, 1.02)
-    ax.set_ylabel("F1 on test (mean over seeds)")
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.08), ncol=len(models))
+    rows = _group_labels(ax, groups)
+    several_seeds = any(len(ctx.results.runs(m)) > 1 for m in models)
+    ax.set_ylabel("F1 on test (mean over seeds)" if several_seeds else "F1 on test")
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.02 + GROUP_ROW * rows), ncol=len(models))
     return save(fig, ctx.out / "figures", "per_class_f1"), sources
 
 
