@@ -3,6 +3,7 @@ is skipped, so the command can run at any stage of the project."""
 
 from __future__ import annotations
 
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -44,6 +45,10 @@ Figure = tuple[list[str], list[str]]
 
 GROUP_ROW = 0.065  # height of one row of group names, in axes units
 GROUP_GAP = 3  # minimum space between group names in one row, in points
+MAX_PANELS = 5  # reliability panels per row: four base models and one ensemble
+RELIABILITY_HEIGHT = 1.35  # inches; the panels are width-limited at MAX_PANELS, so more height is empty space
+PANEL_TITLE_CHARS = 12  # a reliability panel is ~22 mm wide at five models
+RELIABILITY_STATS_PAD = 12  # room for the ECE line under a panel title, in points (T is in the calibration table)
 
 
 def _legend_on_top(fig, handles, ncol: int) -> None:
@@ -51,16 +56,18 @@ def _legend_on_top(fig, handles, ncol: int) -> None:
 
 
 def reliability(ctx: Context) -> Figure | None:
+    """One square panel per model in a single row, sized for MAX_PANELS across the text width so the
+    figure stays short; with fewer models the legend fills the free slots on the right."""
     runs = [(m, label, ctx.results.first(m)) for m, label in ctx.models.items()]
     runs = [r for r in runs if r[2] is not None]
     if not runs:
         return None
     styles = ctx.styles(m for m, _, _ in runs)
-    ncols = 2 if len(runs) > 2 else len(runs)
-    nrows = -(-len(runs) // ncols)
-    side = TEXT_WIDTH / ncols * 0.78
-    fig, axes = plt.subplots(nrows, ncols, figsize=(TEXT_WIDTH * 0.8, side * nrows + 0.5), sharex=True, sharey=True,
+    if len(runs) > MAX_PANELS:
+        raise ValueError(f"at most {MAX_PANELS} reliability panels, got {len(runs)}")
+    fig, axes = plt.subplots(1, MAX_PANELS, figsize=(TEXT_WIDTH, RELIABILITY_HEIGHT), sharex=True, sharey=True,
                              squeeze=False, layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.02, wspace=0.02)
     sources = []
     for ax, (model, label, run) in zip(axes.flat, runs):
         trust = ctx.results.doc(run, "trust")
@@ -71,26 +78,36 @@ def reliability(ctx: Context) -> Figure | None:
             path = run.path / "analysis" / f"reliability_{kind}.csv"
             table = pd.read_csv(path)
             table = table[table["count"] > 0]
-            ax.plot(table["confidence"], table["accuracy"], **style)
+            ax.plot(table["confidence"], table["accuracy"], markersize=2.5, linewidth=1.0, **style)
             sources.append(str(path))
         ax.plot([0, 1], [0, 1], color=AXIS, linewidth=0.8, zorder=0)
         before, after = (trust["calibration"][k]["ece"] for k in ("uncalibrated", "temperature_scaled"))
-        ax.set_title(label, loc="left", pad=11)
-        ax.text(0, 1.02, f"ECE {before:.3f} → {after:.3f}, T = {trust['temperature']:.2f}", transform=ax.transAxes,
-                fontsize=6.5, color=INK_2, va="bottom")
+        ax.set_title(textwrap.fill(label, PANEL_TITLE_CHARS), loc="left", fontsize=7.5, pad=RELIABILITY_STATS_PAD)
+        ax.text(0, 1.03, f"ECE {before:.3f}→{after:.3f}", transform=ax.transAxes, fontsize=6.5, color=INK_2, va="bottom")
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
+        ax.set_xticks([0, 0.5, 1])
+        ax.set_yticks([0, 0.5, 1])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.set_aspect("equal")
-    for ax in list(axes.flat)[len(runs):]:
+    for ax in axes.flat[len(runs):]:
         ax.set_visible(False)
-    fig.supxlabel("Confidence (max. softmax probability)", fontsize=8)
+    xlabel = fig.supxlabel("Confidence (max. softmax probability)", fontsize=8)
     fig.supylabel("Accuracy", fontsize=8)
     handles = [
         Line2D([], [], color=MUTED, marker="o", markerfacecolor="white", linestyle="--", label="Uncalibrated"),
-        Line2D([], [], color=INK_2, marker="o", linestyle="-", label="Temperature-scaled (model colour)"),
+        Line2D([], [], color=INK_2, marker="o", linestyle="-", label="Temperature-scaled"),
         Line2D([], [], color=AXIS, linestyle="-", label="Perfect calibration"),
     ]
-    _legend_on_top(fig, handles, 3)
+    if len(runs) == MAX_PANELS:
+        _legend_on_top(fig, handles, 3)
+    else:
+        # positions exist only after a layout pass; the legend and the label then follow the used panels
+        fig.canvas.draw()
+        first, last = axes[0, 0].get_position(), axes[0, len(runs) - 1].get_position()
+        xlabel.set_x((first.x0 + last.x1) / 2)
+        fig.legend(handles=handles, loc="center left", bbox_to_anchor=(axes[0, len(runs)].get_position().x0, 0.5))
     return save(fig, ctx.out / "figures", "reliability"), sources
 
 

@@ -143,12 +143,29 @@ def test_ltt_min_size_is_the_smallest_set_passing_with_zero_errors(target, expec
 def test_target_is_not_met_without_answers():
     rng = np.random.default_rng(7)
     conf, correct = _bernoulli_confidence(200, rng)
-    report = selective_report(conf, conf, correct, conf, correct, (0.99,), 0.05)
+    split = {s: conf for s in ("val_a", "val_b", "test")}
+    report = selective_report(split, {s: correct for s in split}, (0.99,), 0.05)
     ltt = report["targets"]["0.99"]["ltt"]
     assert report["n_cal"] == 200 < ltt["m_min"] == 299
     assert ltt["threshold"] is None and ltt["answered"] == 0
     assert ltt["meets_target"] is False
+    assert ltt["val_b"] == {"answered": 0, "coverage": 0.0, "selective_accuracy": None}
     assert ltt["grid_size"] == 0 and report["ltt_grid"] == {"source": "val_a quantiles", "levels": 1000}
+
+
+def test_thresholds_record_validation_accuracy_and_coverage():
+    rng = np.random.default_rng(8)
+    conf, correct = {}, {}
+    for split, n in (("val_a", 20_000), ("val_b", 20_000), ("test", 30_000)):
+        conf[split], correct[split] = _bernoulli_confidence(n, rng)
+    report = selective_report(conf, correct, (0.95,), 0.05)
+    for method, entry in report["targets"]["0.95"].items():
+        assert entry["threshold"] is not None, method
+        for split in ("val_a", "val_b"):
+            expected = apply_threshold(conf[split], correct[split], entry["threshold"])
+            assert entry[split] == {k: expected[k] for k in ("answered", "coverage", "selective_accuracy")}
+    assert report["targets"]["0.95"]["empirical"]["val_b"]["selective_accuracy"] >= 0.95
+    assert report["targets"]["0.95"]["ltt"]["val_b"]["selective_accuracy"] >= 0.95
 
 
 def test_conformal_sets_reach_nominal_coverage():

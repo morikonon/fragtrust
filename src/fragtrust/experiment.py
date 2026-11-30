@@ -55,6 +55,8 @@ def _open_run(cfg: dict[str, Any], seed: int, results: Path, force: bool) -> Run
 
 
 def train(cfg: dict[str, Any], seed: int, results: Path, force: bool = False) -> None:
+    if "external" in cfg:
+        raise ValueError(f"{cfg['name']} is an external pretrained model: use `fragtrust external-run`, not train")
     run = _open_run(cfg, seed, results, force)
     if run is None:
         return

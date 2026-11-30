@@ -1,6 +1,6 @@
 {
-  "created": "2026-11-30T00:05:04+00:00",
-  "git_commit": "0dce384924e0af6dfac37383771fc5a195de7cd5-dirty",
+  "created": "2026-11-30T08:12:48+00:00",
+  "git_commit": "62d4495bcbcf33bcedc2f4194a3e78088e8bbba3-dirty",
   "config": "configs/paper.yaml",
   "assets": {
     "figure:reliability": {

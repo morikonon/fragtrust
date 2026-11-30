@@ -71,6 +71,16 @@ def _ensemble(args: argparse.Namespace) -> None:
     ensemble(args.runs, args.name, args.results, args.force)
 
 
+def _external_run(args: argparse.Namespace) -> None:
+    from .external import NotReproducedError, external_run
+
+    setup_logging()
+    try:
+        external_run(args.name, args.checkpoint, args.data, args.results, args.device, args.force)
+    except NotReproducedError as error:
+        raise SystemExit(f"ERROR {error}") from None
+
+
 def _analyze(args: argparse.Namespace) -> None:
     from .config import RunDir, done_runs
     from .trust.analyze import analyze
@@ -222,6 +232,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--name", required=True)
     p.add_argument("runs", type=Path, nargs="+")
     p.set_defaults(func=_ensemble)
+
+    p = sub.add_parser("external-run", parents=[common, force], help="logits of a published pretrained model, as a run without training")
+    p.add_argument("--name", required=True, choices=("byteresnet",))
+    p.add_argument("--checkpoint", type=Path, required=True, help="published weights file, e.g. .../model/model_50")
+    p.add_argument("--data", type=Path, required=True, help="processed dataset directory")
+    p.add_argument("--device", default="auto")
+    p.set_defaults(func=_external_run)
 
     p = sub.add_parser("analyze", parents=[common, force], help="calibration, abstention, conformal sets, OOD")
     p.add_argument("runs", type=Path, nargs="*", help="run directories (default: every finished run)")

@@ -1,8 +1,8 @@
 """Figure style for an LNCS page: 122 mm text width, 7-8 pt type, greyscale-safe series.
 
-Series colours are the first three slots of a palette validated for colour-vision deficiency
+Series colours are the first four slots of a palette validated for colour-vision deficiency
 (all pairs); every series also gets its own marker and line style, so figures survive greyscale
-printing. More than three base models per figure are refused rather than given a fourth hue.
+printing. More than four base models per figure are refused rather than given a fifth hue.
 """
 
 from __future__ import annotations
@@ -23,8 +23,8 @@ GRID = "#e1e0d9"
 AXIS = "#c3c2b7"
 EMPTY = "#f3f2ee"
 
-SERIES = ("#2a78d6", "#eb6834", "#1baf7a")
-MARKERS = ("o", "s", "^")
+SERIES = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100")
+MARKERS = ("o", "s", "^", "D")
 CATEGORICAL = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948")
 
 

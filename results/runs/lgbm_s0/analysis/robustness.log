@@ -1,0 +1,60 @@
+2026-11-30 05:39:14 | INFO    | lgbm_s0: robustness analysis, temperature 1.0574 from trust.json, 1000 draws
+2026-11-30 05:39:16 | INFO    | lgbm_s0: fixed split, target 0.95: ltt coverage 0.6895, empirical coverage 0.6923, margin coverage 0.6903
+2026-11-30 05:39:16 | INFO    | lgbm_s0: fixed split, target 0.99: ltt coverage 0.5905, empirical coverage 0.5932, margin coverage 0.5907
+2026-11-30 05:39:16 | INFO    | lgbm_s0: resampling val_b/test (1000 draws, calibration sizes [1000, 5000, 20000, 75000] + full)
+2026-11-30 05:39:34 | INFO    | resampling: 100/1000 draws (18 s)
+2026-11-30 05:39:52 | INFO    | resampling: 200/1000 draws (36 s)
+2026-11-30 05:40:10 | INFO    | resampling: 300/1000 draws (54 s)
+2026-11-30 05:40:28 | INFO    | resampling: 400/1000 draws (73 s)
+2026-11-30 05:40:46 | INFO    | resampling: 500/1000 draws (91 s)
+2026-11-30 05:41:04 | INFO    | resampling: 600/1000 draws (108 s)
+2026-11-30 05:41:21 | INFO    | resampling: 700/1000 draws (125 s)
+2026-11-30 05:41:38 | INFO    | resampling: 800/1000 draws (142 s)
+2026-11-30 05:41:55 | INFO    | resampling: 900/1000 draws (159 s)
+2026-11-30 05:42:12 | INFO    | resampling: 1000/1000 draws (176 s)
+2026-11-30 05:42:12 | INFO    | lgbm_s0: violation rate at 95% (full val_b): ltt 0.041, empirical 0.534, margin 0.067
+2026-11-30 05:42:12 | INFO    | lgbm_s0: violation rate at 99% (full val_b): ltt 0.047, empirical 0.501, margin 0.065
+2026-11-30 05:42:12 | INFO    | lgbm_s0: conformal classes below target, naive / significant (Holm): lac@0.90 29/26, lac@0.95 25/25, aps@0.90 33/19, aps@0.95 29/18, raps@0.90 22/20, raps@0.95 25/24
+2026-11-30 05:42:12 | INFO    | lgbm_s0: selective classes below target, naive / significant (Holm): ltt@0.95 30/29, ltt@0.99 32/28
+2026-11-30 05:42:12 | INFO    | lgbm_s0: AES-CTR probe vs high-entropy test blocks, 1000 bootstrap draws
+2026-11-30 05:42:31 | INFO    | lgbm_s0: AUROC vs all (768000 blocks): msp 0.9095, byte_entropy 0.9113
+2026-11-30 05:42:38 | INFO    | lgbm_s0: AUROC vs compressed_types (317369 blocks): msp 0.8317, byte_entropy 0.8345
+2026-11-30 05:42:46 | INFO    | lgbm_s0: AUROC vs entropy>=7.9 (340937 blocks): msp 0.7972, byte_entropy 0.8002
+2026-11-30 05:42:49 | INFO    | lgbm_s0: AUROC vs entropy>=7.95 (128981 blocks): msp 0.5979, byte_entropy 0.4975
+2026-11-30 05:42:49 | INFO    | lgbm_s0: Zipf priors at 0.95: LTT accuracy of answers [0.9466862064430418, 0.9114201704096793, 0.92879724674691, 0.9414477439596403, 0.9536821678408898]
+2026-11-30 05:42:49 | INFO    | lgbm_s0: Zipf priors at 0.99: LTT accuracy of answers [0.9877763676057639, 0.9797466056864167, 0.9892695368729769, 0.984478225984294, 0.9914560252940747]
+2026-11-30 05:42:49 | INFO    | lgbm_s0: bootstrap CIs over 768000 test blocks, 1000 draws
+2026-11-30 05:43:46 | INFO    | lgbm_s0: accuracy val_a 0.7222, val_b 0.7222, test 0.7217; val - test 0.0006 (p = 0.56)
+2026-11-30 05:43:46 | INFO    | lgbm_s0: answered at LTT 0.95: accuracy val_a 0.9507, val_b 0.9515, test 0.9505; val - test p = 0.26
+2026-11-30 05:43:46 | INFO    | lgbm_s0: answered at LTT 0.99: accuracy val_a 0.9910, val_b 0.9906, test 0.9905; val - test p = 0.29
+2026-11-30 05:43:46 | INFO    | lgbm_s0: wrote results/runs/lgbm_s0/analysis/robustness.json
+2026-11-30 06:00:24 | INFO    | lgbm_s0: robustness analysis, temperature 1.0574 from trust.json, 1000 draws
+2026-11-30 06:00:25 | INFO    | lgbm_s0: fixed split, target 0.95: ltt coverage 0.6895, empirical coverage 0.6923, margin coverage 0.6903
+2026-11-30 06:00:25 | INFO    | lgbm_s0: fixed split, target 0.99: ltt coverage 0.5905, empirical coverage 0.5932, margin coverage 0.5907
+2026-11-30 06:00:25 | INFO    | lgbm_s0: resampling val_b/test (1000 draws, calibration sizes [1000, 5000, 20000, 75000] + full)
+2026-11-30 06:00:43 | INFO    | resampling: 100/1000 draws (17 s)
+2026-11-30 06:01:00 | INFO    | resampling: 200/1000 draws (34 s)
+2026-11-30 06:01:17 | INFO    | resampling: 300/1000 draws (51 s)
+2026-11-30 06:01:34 | INFO    | resampling: 400/1000 draws (69 s)
+2026-11-30 06:01:51 | INFO    | resampling: 500/1000 draws (86 s)
+2026-11-30 06:02:08 | INFO    | resampling: 600/1000 draws (103 s)
+2026-11-30 06:02:25 | INFO    | resampling: 700/1000 draws (120 s)
+2026-11-30 06:02:43 | INFO    | resampling: 800/1000 draws (137 s)
+2026-11-30 06:03:00 | INFO    | resampling: 900/1000 draws (154 s)
+2026-11-30 06:03:17 | INFO    | resampling: 1000/1000 draws (171 s)
+2026-11-30 06:03:17 | INFO    | lgbm_s0: at 95% (full val_b) violation rate / test shortfall rate: ltt 0.004 / 0.041, empirical 0.534 / 0.534, margin 0.038 / 0.067
+2026-11-30 06:03:17 | INFO    | lgbm_s0: at 99% (full val_b) violation rate / test shortfall rate: ltt 0.009 / 0.047, empirical 0.500 / 0.501, margin 0.036 / 0.065
+2026-11-30 06:03:17 | INFO    | lgbm_s0: conformal classes below target, naive / significant (Holm): lac@0.90 29/26, lac@0.95 25/25, aps@0.90 33/19, aps@0.95 29/18, raps@0.90 22/20, raps@0.95 25/24
+2026-11-30 06:03:17 | INFO    | lgbm_s0: selective classes below target, naive / significant (Holm): ltt@0.95 30/29, ltt@0.99 32/28
+2026-11-30 06:03:17 | INFO    | lgbm_s0: AES-CTR probe vs high-entropy test blocks, 1000 bootstrap draws
+2026-11-30 06:03:34 | INFO    | lgbm_s0: AUROC vs all (768000 blocks): msp 0.9095, byte_entropy 0.9113
+2026-11-30 06:03:41 | INFO    | lgbm_s0: AUROC vs compressed_types (317369 blocks): msp 0.8317, byte_entropy 0.8345
+2026-11-30 06:03:48 | INFO    | lgbm_s0: AUROC vs entropy>=7.9 (340937 blocks): msp 0.7972, byte_entropy 0.8002
+2026-11-30 06:03:51 | INFO    | lgbm_s0: AUROC vs entropy>=7.95 (128981 blocks): msp 0.5979, byte_entropy 0.4975
+2026-11-30 06:03:51 | INFO    | lgbm_s0: Zipf priors at 0.95: LTT accuracy of answers [0.9466862064430418, 0.9114201704096793, 0.92879724674691, 0.9414477439596403, 0.9536821678408898]
+2026-11-30 06:03:51 | INFO    | lgbm_s0: Zipf priors at 0.99: LTT accuracy of answers [0.9877763676057639, 0.9797466056864167, 0.9892695368729769, 0.984478225984294, 0.9914560252940747]
+2026-11-30 06:03:51 | INFO    | lgbm_s0: bootstrap CIs over 768000 test blocks, 1000 draws
+2026-11-30 06:04:48 | INFO    | lgbm_s0: accuracy val_a 0.7222, val_b 0.7222, test 0.7217; val - test 0.0006 (p = 0.56)
+2026-11-30 06:04:48 | INFO    | lgbm_s0: answered at LTT 0.95: accuracy val_a 0.9507, val_b 0.9515, test 0.9505; val - test p = 0.26
+2026-11-30 06:04:48 | INFO    | lgbm_s0: answered at LTT 0.99: accuracy val_a 0.9910, val_b 0.9906, test 0.9905; val - test p = 0.29
+2026-11-30 06:04:48 | INFO    | lgbm_s0: wrote results/runs/lgbm_s0/analysis/robustness.json

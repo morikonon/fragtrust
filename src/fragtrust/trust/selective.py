@@ -85,33 +85,39 @@ def apply_threshold(conf: np.ndarray, correct: np.ndarray, threshold: float | No
     }
 
 
+def _at_threshold(conf: np.ndarray, correct: np.ndarray, threshold: float | None) -> dict[str, Any]:
+    return {k: v for k, v in apply_threshold(conf, correct, threshold).items() if k != "threshold"}
+
+
 def selective_report(
-    ref_conf: np.ndarray,
-    cal_conf: np.ndarray,
-    cal_correct: np.ndarray,
-    test_conf: np.ndarray,
-    test_correct: np.ndarray,
-    targets: tuple[float, ...],
-    delta: float,
+    conf: dict[str, np.ndarray], correct: dict[str, np.ndarray], targets: tuple[float, ...], delta: float
 ) -> dict[str, Any]:
-    """Thresholds fitted on calibration data (LTT grid from the reference split), evaluated once on test."""
+    """Thresholds fitted on val_b (LTT grid from val_a), evaluated once on test.
+
+    `conf` and `correct` hold the splits val_a, val_b and test. Each threshold also records its
+    coverage and accuracy of answers on val_a and val_b, to compare validation with test.
+    """
     report: dict[str, Any] = {
-        "aurc": aurc(test_conf, test_correct),
-        "aurc_oracle": aurc(test_correct.astype(np.float64), test_correct),
-        "n_cal": len(cal_conf),
+        "aurc": aurc(conf["test"], correct["test"]),
+        "aurc_oracle": aurc(correct["test"].astype(np.float64), correct["test"]),
+        "n_cal": len(conf["val_b"]),
         "ltt_grid": {"source": GRID_SOURCE, "levels": GRID_LEVELS},
         "targets": {},
     }
     for target in targets:
-        grid = threshold_grid(ref_conf, len(cal_conf), target, delta)
+        grid = threshold_grid(conf["val_a"], len(conf["val_b"]), target, delta)
         thresholds = {
-            "empirical": empirical_threshold(cal_conf, cal_correct, target),
-            "ltt": ltt_threshold(cal_conf, cal_correct, grid, target, delta),
+            "empirical": empirical_threshold(conf["val_b"], correct["val_b"], target),
+            "ltt": ltt_threshold(conf["val_b"], correct["val_b"], grid, target, delta),
         }
         entry = {}
         for method, threshold in thresholds.items():
-            result = apply_threshold(test_conf, test_correct, threshold)
-            entry[method] = {**result, "meets_target": meets_target(result["selective_accuracy"], target)}
+            result = apply_threshold(conf["test"], correct["test"], threshold)
+            entry[method] = {
+                **result,
+                "meets_target": meets_target(result["selective_accuracy"], target),
+                **{split: _at_threshold(conf[split], correct[split], threshold) for split in ("val_a", "val_b")},
+            }
         entry["ltt"] |= {"m_min": ltt_min_size(target, delta), "grid_size": len(grid)}
         report["targets"][f"{target:.2f}"] = entry
     return report

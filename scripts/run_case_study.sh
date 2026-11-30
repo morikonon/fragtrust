@@ -2,7 +2,8 @@
 # Case study after run_base_plan.sh: builds the FAT32 evidence image if it does not exist yet (Linux,
 # dosfstools + mtools; files in data/case_study/files, see data/case_study/README.md), scans it with
 # every model listed under case_study.runs in configs/paper.yaml, evaluates and rebuilds the paper assets.
-# Usage: scripts/run_case_study.sh [configs/case_study/fat32_1g.yaml]
+# Usage: [CASE_SCAN_DEVICE=cpu|cuda|mps] scripts/run_case_study.sh [configs/case_study/fat32_1g.yaml]
+# On a Mac without dosfstools/mtools use scripts/case_study_docker.sh.
 source "$(dirname "$0")/_common.sh"
 config="${1:-configs/case_study/fat32_1g.yaml}"
 mkdir -p results/logs
@@ -40,8 +41,9 @@ else
     ft case-build --config "$config"
 fi
 
-step "scanning every cluster"
-ft case-scan "${runs[@]}" --image "$image"
+device="${CASE_SCAN_DEVICE:-auto}"
+step "scanning every cluster (device: $device)"
+ft case-scan "${runs[@]}" --image "$image" --device "$device"
 
 step "evaluation: transferred guarantees, signature baseline, recalibration"
 ft case-eval "${runs[@]}" --image "$image"

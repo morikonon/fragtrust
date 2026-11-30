@@ -1,0 +1,8 @@
+2026-11-28 00:58:32 | INFO    | run lgbm_s1 | dataset fft75_4096_s1_v1 (75 classes) | git a9af5ea53656c3ddb62ddc33cf0921269e13a72f-dirty
+2026-11-28 00:58:32 | INFO    | LightGBM params: {'objective': 'multiclass', 'num_class': 75, 'metric': ['multi_logloss', 'multi_error'], 'seed': 1, 'num_threads': 39, 'deterministic': True, 'force_row_wise': True, 'verbosity': -1, 'max_bin': 63, 'min_data_in_leaf': 50, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'num_leaves': 63, 'learning_rate': 0.05}
+2026-11-28 00:58:32 | INFO    | train 1,500,000 blocks x 262 features
+2026-11-28 00:58:40 | INFO    | Training until validation scores don't improve for 50 rounds
+2026-11-28 01:00:46 | INFO    | [25]	val_a's multi_logloss: 1.42834	val_a's multi_error: 0.335727
+2026-11-28 01:03:13 | INFO    | [50]	val_a's multi_logloss: 1.1994	val_a's multi_error: 0.320287
+2026-11-28 01:08:13 | INFO    | [75]	val_a's multi_logloss: 1.12172	val_a's multi_error: 0.310753
+2026-11-28 01:11:11 | INFO    | [100]	val_a's multi_logloss: 1.08299	val_a's multi_error: 0.305033

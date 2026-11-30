@@ -90,7 +90,17 @@
             "answered": 531713,
             "coverage": 0.6923346354166666,
             "selective_accuracy": 0.9487844006070945,
-            "meets_target": false
+            "meets_target": false,
+            "val_a": {
+              "answered": 103773,
+              "coverage": 0.69182,
+              "selective_accuracy": 0.9491582588920047
+            },
+            "val_b": {
+              "answered": 103741,
+              "coverage": 0.6916066666666667,
+              "selective_accuracy": 0.9500004819695202
+            }
           },
           "ltt": {
             "threshold": 0.5074308514595032,
@@ -98,6 +108,16 @@
             "coverage": 0.6895013020833334,
             "selective_accuracy": 0.9504699388333582,
             "meets_target": true,
+            "val_a": {
+              "answered": 103350,
+              "coverage": 0.689,
+              "selective_accuracy": 0.950730527334301
+            },
+            "val_b": {
+              "answered": 103354,
+              "coverage": 0.6890266666666667,
+              "selective_accuracy": 0.9514871219304526
+            },
             "m_min": 59,
             "grid_size": 873
           }
@@ -108,7 +128,17 @@
             "answered": 455609,
             "coverage": 0.5932408854166666,
             "selective_accuracy": 0.9898509467547831,
-            "meets_target": false
+            "meets_target": false,
+            "val_a": {
+              "answered": 89054,
+              "coverage": 0.5936933333333333,
+              "selective_accuracy": 0.9903204797089407
+            },
+            "val_b": {
+              "answered": 89002,
+              "coverage": 0.5933466666666667,
+              "selective_accuracy": 0.9900002247140514
+            }
           },
           "ltt": {
             "threshold": 0.8935672044754028,
@@ -116,6 +146,16 @@
             "coverage": 0.5904557291666667,
             "selective_accuracy": 0.9905131541226542,
             "meets_target": true,
+            "val_a": {
+              "answered": 88650,
+              "coverage": 0.591,
+              "selective_accuracy": 0.990975747320925
+            },
+            "val_b": {
+              "answered": 88589,
+              "coverage": 0.5905933333333333,
+              "selective_accuracy": 0.9906196028852341
+            },
             "m_min": 299,
             "grid_size": 872
           }
@@ -137,7 +177,17 @@
             "answered": 528630,
             "coverage": 0.6883203125,
             "selective_accuracy": 0.948351398899041,
-            "meets_target": false
+            "meets_target": false,
+            "val_a": {
+              "answered": 103195,
+              "coverage": 0.6879666666666666,
+              "selective_accuracy": 0.949154513300063
+            },
+            "val_b": {
+              "answered": 103115,
+              "coverage": 0.6874333333333333,
+              "selective_accuracy": 0.9500072734325753
+            }
           },
           "ltt": {
             "threshold": -1.7008980512619019,
@@ -145,6 +195,16 @@
             "coverage": 0.6851888020833333,
             "selective_accuracy": 0.9500384816380826,
             "meets_target": true,
+            "val_a": {
+              "answered": 102751,
+              "coverage": 0.6850066666666667,
+              "selective_accuracy": 0.9506476822609999
+            },
+            "val_b": {
+              "answered": 102669,
+              "coverage": 0.68446,
+              "selective_accuracy": 0.9517478498865286
+            },
             "m_min": 59,
             "grid_size": 999
           }
@@ -155,7 +215,17 @@
             "answered": 449635,
             "coverage": 0.5854622395833333,
             "selective_accuracy": 0.9899696420429904,
-            "meets_target": false
+            "meets_target": false,
+            "val_a": {
+              "answered": 87887,
+              "coverage": 0.5859133333333333,
+              "selective_accuracy": 0.9902147075221591
+            },
+            "val_b": {
+              "answered": 87819,
+              "coverage": 0.58546,
+              "selective_accuracy": 0.9900021635409194
+            }
           },
           "ltt": {
             "threshold": -0.4375607669353485,
@@ -163,6 +233,16 @@
             "coverage": 0.5824127604166667,
             "selective_accuracy": 0.990744321954513,
             "meets_target": true,
+            "val_a": {
+              "answered": 87450,
+              "coverage": 0.583,
+              "selective_accuracy": 0.990863350485992
+            },
+            "val_b": {
+              "answered": 87404,
+              "coverage": 0.5826933333333333,
+              "selective_accuracy": 0.9907098073314723
+            },
             "m_min": 299,
             "grid_size": 996
           }

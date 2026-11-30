@@ -1,4 +1,6 @@
-"""Paper tables (markdown + CSV), mean ± std over seeds, built only from files under results/."""
+"""Paper tables (markdown + CSV), mean±std over seeds, built only from files under results/.
+
+Cells and headers are short so that the widest tables fit the 122 mm LNCS text width at 8 pt."""
 
 from __future__ import annotations
 
@@ -30,7 +32,7 @@ def fmt(mean: float | None, std: float | None = None, kind: str = PCT) -> str:
         return f"{mean:,.0f}"
     scale, digits = {PCT: (100, 2), DEC3: (1, 3), DEC2: (1, 2), MB: (1e-6, 2)}[kind]
     text = rounded(mean, digits, scale)
-    return text if _missing(std) else f"{text} ± {rounded(std, digits, scale)}"
+    return text if _missing(std) else f"{text}±{rounded(std, digits, scale)}"
 
 
 def fmt_answers(accuracy: float | None, std: float | None = None) -> str:
@@ -118,24 +120,29 @@ def duplicates(ctx: Context) -> Table | None:
 
 
 def main_results(ctx: Context) -> Table | None:
+    """CPU columns only when at least one model has a benchmark."""
     models = _models(ctx)
     if not models:
         return None
+    benches = {m: ctx.results.benchmark(ctx.results.runs(m)[0].id, ctx.cfg.get("benchmark_host")) for m in models}
     rows = []
     for model, label in models.items():
-        bench = ctx.results.benchmark(ctx.results.runs(model)[0].id, ctx.cfg.get("benchmark_host"))
-        speeds = sorted(bench["results"], key=lambda r: r["threads"]) if bench else []
-        rows.append({
+        row = {
             "Model": label,
             "Seeds": len(ctx.results.runs(model)),
-            "Accuracy (%)": _cell(ctx, model, "metrics", ("accuracy",)),
+            "Acc. (%)": _cell(ctx, model, "metrics", ("accuracy",)),
             "Macro-F1 (%)": _cell(ctx, model, "metrics", ("macro_f1",)),
             "Params": _cell(ctx, model, "meta", ("params",), INT),
             "Size (MB)": fmt(mean_std(ctx.results.values(model, "meta", ("model_bytes",)))[0], kind=MB),
             "Train (min)": fmt(mean_std([v / 60 if v else None for v in ctx.results.values(model, "meta", ("train_seconds",))])[0], kind=DEC2),
-            "CPU MB/s, 1 thread": f"{speeds[0]['mb_per_s']:.1f}" if speeds else "–",
-            "CPU MB/s, all threads": f"{speeds[-1]['mb_per_s']:.1f} ({speeds[-1]['threads']})" if speeds else "–",
-        })
+        }
+        if any(benches.values()):
+            speeds = sorted(benches[model]["results"], key=lambda r: r["threads"]) if benches[model] else []
+            row |= {
+                "CPU MB/s (1 thr.)": f"{speeds[0]['mb_per_s']:.1f}" if speeds else "–",
+                "CPU MB/s (all thr.)": f"{speeds[-1]['mb_per_s']:.1f} ({speeds[-1]['threads']})" if speeds else "–",
+            }
+        rows.append(row)
     sources = [str(r.path / f) for m in models for r in ctx.results.runs(m) for f in ("metrics.json", "meta.json")]
     return pd.DataFrame(rows), sources
 
@@ -152,7 +159,7 @@ def calibration(ctx: Context) -> Table | None:
             "T": _cell(ctx, model, "trust", ("temperature",), DEC2),
             "ECE": _cell(ctx, model, "trust", c + ("uncalibrated", "ece"), DEC3),
             "ECE (TS)": _cell(ctx, model, "trust", c + ("temperature_scaled", "ece"), DEC3),
-            "Adaptive ECE (TS)": _cell(ctx, model, "trust", c + ("temperature_scaled", "ece_adaptive"), DEC3),
+            "aECE (TS)": _cell(ctx, model, "trust", c + ("temperature_scaled", "ece_adaptive"), DEC3),
             "NLL": _cell(ctx, model, "trust", c + ("uncalibrated", "nll"), DEC3),
             "NLL (TS)": _cell(ctx, model, "trust", c + ("temperature_scaled", "nll"), DEC3),
             "Brier (TS)": _cell(ctx, model, "trust", c + ("temperature_scaled", "brier"), DEC3),
@@ -171,10 +178,10 @@ def selective(ctx: Context) -> Table | None:
             base = ("selective", "msp", "targets", target)
             pct = target[2:]
             row |= {
-                f"Coverage {pct}% (LTT)": _cell(ctx, model, "trust", base + ("ltt", "coverage")),
-                f"Accuracy {pct}% (LTT)": fmt_answers(*ctx.results.stat(model, "trust", base + ("ltt", "selective_accuracy"))),
+                f"LTT cov. {pct}%": _cell(ctx, model, "trust", base + ("ltt", "coverage")),
+                f"LTT acc. {pct}%": fmt_answers(*ctx.results.stat(model, "trust", base + ("ltt", "selective_accuracy"))),
                 f"Met {pct}%": _met(ctx, model, base + ("ltt",)),
-                f"Coverage {pct}% (empirical)": _cell(ctx, model, "trust", base + ("empirical", "coverage")),
+                f"Emp. cov. {pct}%": _cell(ctx, model, "trust", base + ("empirical", "coverage")),
             }
         rows.append(row)
     return pd.DataFrame(rows), _trust_sources(ctx, models)
@@ -203,9 +210,9 @@ def conformal(ctx: Context) -> Table | None:
                 path = ("conformal", f"{method}@{level}")
                 pct = f"{float(level):.0%}"
                 row |= {
-                    f"Coverage {pct}": _cell(ctx, model, "trust", path + ("coverage",)),
-                    f"Set size {pct}": _cell(ctx, model, "trust", path + ("mean_size",), DEC2),
-                    f"Worst class {pct}": _cell(ctx, model, "trust", path + ("worst_class_coverage",)),
+                    f"Cov. {pct}": _cell(ctx, model, "trust", path + ("coverage",)),
+                    f"Size {pct}": _cell(ctx, model, "trust", path + ("mean_size",), DEC2),
+                    f"Worst {pct}": _cell(ctx, model, "trust", path + ("worst_class_coverage",)),
                 }
             rows.append(row)
     return pd.DataFrame(rows), _trust_sources(ctx, models)
@@ -229,9 +236,9 @@ def ood(ctx: Context) -> Table | None:
                 "AUROC (entropy)": _cell(ctx, model, "trust", base + ("auroc", "entropy"), DEC3),
                 "AUROC (energy)": _cell(ctx, model, "trust", base + ("auroc", "energy"), DEC3),
                 "AUROC (byte entropy)": _cell(ctx, model, "trust", base + ("auroc", "byte_entropy"), DEC3),
-                "Abstained at 99% (%)": _cell(ctx, model, "trust", base + ("abstained", "0.99")),
-                "APS 95% set size": _cell(ctx, model, "trust", base + ("aps@0.95_sets", "mean_size"), DEC2),
-                "Most frequent prediction": f"{top_class} ({fmt(top[top_class])} %)" if top_class else "–",
+                "Abst. 99% (%)": _cell(ctx, model, "trust", base + ("abstained", "0.99")),
+                "APS 95% size": _cell(ctx, model, "trust", base + ("aps@0.95_sets", "mean_size"), DEC2),
+                "Top prediction": f"{top_class} ({fmt(top[top_class])} %)" if top_class else "–",
             })
     return pd.DataFrame(rows), _trust_sources(ctx, models)
 

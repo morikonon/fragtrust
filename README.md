@@ -165,6 +165,8 @@ bash scripts/run_case_study.sh
 
 It builds the formatted image (Linux, dosfstools + mtools) and checks every file by sha256, then
 scans every cluster with each model, evaluates them and rebuilds the paper assets.
+On a Mac without the server, `bash scripts/case_study_docker.sh` runs the FAT tools in Docker and
+the rest locally: [`docs/case_study_mac.md`](docs/case_study_mac.md).
 
 ### 4 · Paper figures and tables
 
@@ -174,6 +176,17 @@ python -m fragtrust.cli report
 
 Writes `paper/figures/` (SVG + 600-dpi PNG, 122 mm wide for LNCS), `paper/tables/` (Markdown + CSV)
 and `paper/assets.json` (which result files each asset came from).
+
+Robustness checks from the saved logits (CPU, ~5 min per run; skips runs already done, `--force` redoes):
+
+```bash
+PYTHONPATH=src python scripts/robustness.py
+```
+
+Per run `analysis/robustness.json`: violation rates of LTT, empirical and Clopper–Pearson-margin thresholds
+over 1,000 redraws of val_b/test (and smaller calibration sets), per-type shortfall with a Holm-corrected
+binomial test, AES-CTR vs high-entropy blocks, Zipf type priors, bootstrap CIs and val vs test accuracy.
+Tables `paper/tables/robustness.{md,csv}` (one row per run) and `robustness_sweep.{md,csv}`.
 
 ---
 
@@ -239,11 +252,13 @@ results that already exist.
 ```
 configs/              data, models, smoke run, case study, paper.yaml (what goes into each figure)
 scripts/              setup, download, base plan, case study, smoke run, sync
+docker/               FAT tools image for the case study on a Mac
+docs/                 ByteResNet, case study on a Mac
 src/fragtrust/
   data/               .npz reader, subset builder, duplicate check, OOD probes, synthetic data
   models/             CNN, transformer, LightGBM
   training/           GPU batching, resumable training loop
-  trust/              calibration, selective prediction, conformal sets, OOD scores
+  trust/              calibration, selective prediction, conformal sets, OOD scores, robustness checks
   case_study/         FAT32 reader, image builder, ground truth, signature carver, scan, evaluation
   report/             figures, tables, number tags for the draft
 data/case_study/      evidence files and images (how to collect them)
@@ -265,7 +280,7 @@ results/
     best.pt | model.txt  weights
     logits_<split>.npy   val_a, val_b, test, ood_aes_ctr, ood_random
     metrics.json, per_class_test.csv
-    analysis/            trust.json and the CSVs behind every figure
+    analysis/            trust.json and the CSVs behind every figure; robustness.json
     DONE                 marks a finished run
   summary/               runs.csv, by_model.csv
   benchmarks/<host>/     <run>.<backend>.json

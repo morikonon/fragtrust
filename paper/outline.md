@@ -8,6 +8,47 @@ Status of inputs: no real results yet except CNN-M seed 0 training (about 77 % v
 written yet; every claim that depends on the novelty check is marked [NOVELTY]; every missing
 reference is `[CITE: ...]`.
 
+## W4 update (2026-11-30): draft v3 after review V0 and research note R2
+
+- Source of new numbers: `results/runs/*/analysis/robustness.json` (C9), all tagged; 163 tags, 0 errors.
+- Headline changed: "LTT 7/8 vs empirical 7/8" replaced by 1,000-redraw violation rates (LTT 0.3–4.1 %,
+  empirical 48–56 %), a Clopper–Pearson margin baseline (≈ LTT; framed as SGR's bound without search
+  correction), the calibration-size sweep (LTT may certify nothing at n = 1k), Holm per-type counts,
+  Zipf label shift, AES vs compressed / ≥ 7.9 / ≥ 7.95-bit AUROC. "Test split harder" removed (only
+  CNN-M s0 answered blocks, p = 0.005).
+- R2 applied: Sceadan via FiFTy Tab. I; MoDiCo as HF model card; Felemban ref "about 100k, about 79 %";
+  LTT cited as [LTT, Sect. 3.2]; label-shift refs (Lipton, Podkopaev & Ramdas, Si et al.) in §7;
+  ciphertext = unsupervised measurement, qualitative comparison with EnCoD/Triumvir.
+- Cuts for length: figures risk_coverage and entropy, table ood (numbers in text); refs energy, Guzhov,
+  Ovadia, Solanke, Tibshirani; §4.6 to one paragraph; §5 shortened. Numbering now: Table 1 main_results,
+  2 calibration, 3 selective, 4 conformal, 5 case_study, 6 recalibration; Fig. 1 reliability, 2 disk_map.
+- Next cuts if still long: Table 2 calibration (ECE values are in the text), then Related Work
+  "Confidence and rejection" merged into one sentence, then contribution 5 into §3 only.
+
+## W3 update (2026-11-30): draft v2 from the four analysed runs
+
+- Results from cnn_m_s0, cnn_m_s1 (CNN-M mean ± std via `results/summary/by_model.csv`),
+  transformer_s0 and lgbm_s0, all with the C4 LTT (val_a quantile grid, fixed sequence on val_b).
+- Sect. 4.3 rewritten from NOTES.md "Trust analysis"; CHECK comment removed. Case-study
+  recalibration halves its 20 % calibration files by file (val_a / val_b roles), Sect. 4.6.
+- Claims changed by the data: LTT met 7/8 run×target cases (miss: CNN-M s0 at 95 %, 94.97 %, about
+  1 SE; val_a and val_b at that threshold 95.12 %, i.e. test split slightly harder); empirical
+  thresholds miss 7/8; conformal marginal coverage 89.998 % in two cases (third decimal); networks
+  overconfident before TS (ECE 0.010–0.030, seed-dependent), TS has no effect on LightGBM.
+- Sect. 6.5 merged into Sect. 3 (duplicates paragraph). Sect. 5 states the 1.5M subset (24 %) and
+  the gap to 82–84 % with ByteNet's comparison; ByteResNet paragraph is [PENDING, drop if unavailable].
+- Cuts done, in outline order: shap (comment only), leakage + duplicates tables (text), capacity
+  (one PENDING clause), per_class_f1 (weakest types named in the text), plus table `dataset`
+  (sizes in Sect. 3 text). Numbering now: Table 1 main_results, 2 calibration, 3 selective,
+  4 conformal, 5 ood, 6 case_study, 7 recalibration; Fig. 1 reliability, 2 risk_coverage, 3 entropy,
+  4 disk_map.
+- Length: abstract 235 words incl. a 20-word PENDING placeholder; Sects. 1–8 about 3,975 words incl.
+  captions; references 31. Estimate about 11–11.5 pages before the case study is filled and about
+  12 after (RQ4 adds about 250 words plus two tables and a figure). Next cuts if F1a measures more
+  than 11.5 pages: (1) Fig. risk_coverage (Table 3 carries the numbers), (2) ask the coder to merge
+  tables calibration + selective into one, (3) shorten Related Work to two paragraphs, (4) drop
+  RAPS from Table 4.
+
 ## W2 update (2026-11-27): what the first full draft changed
 
 The draft is `draft.md` (built from tags; `draft.rendered.md` is the output of `fragtrust numbers`).

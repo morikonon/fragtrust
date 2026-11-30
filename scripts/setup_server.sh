@@ -48,7 +48,12 @@ python -m pip install --quiet --upgrade pip
 if ! python -c "import torch" 2>/dev/null && [[ -n "${TORCH_INDEX_URL:-}" ]]; then
     python -m pip install --quiet torch --index-url "$TORCH_INDEX_URL"
 fi
-python -m pip install --quiet -e ".[dev,bench]"
+# timm (external extra) pulls torchvision; pinning the installed torch keeps pip from replacing its CUDA build
+torch_pin=()
+if python -c "import torch" 2>/dev/null; then
+    torch_pin=("torch==$(python -c 'import torch; print(torch.__version__.split("+")[0])')")
+fi
+python -m pip install --quiet -e ".[dev,bench,external]" "${torch_pin[@]}" ${TORCH_INDEX_URL:+--extra-index-url "$TORCH_INDEX_URL"}
 
 step "PyTorch and GPU"
 python - <<'EOF'
@@ -60,7 +65,7 @@ else:
     print("WARNING: PyTorch sees no CUDA GPU; run_base_plan.sh will refuse to start. Use a CUDA image.")
 EOF
 
-step "tests (on Linux with the bench extra nothing should be skipped)"
+step "tests (on Linux with the bench and external extras nothing should be skipped)"
 python -m pytest -rs
 
 step "hardware record"

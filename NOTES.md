@@ -35,6 +35,19 @@ Running log of methodological choices; the Methodology section is written from i
   bagging (0.8). LightGBM log-probabilities serve as logits.
 - Seeds: 5 for LightGBM, 3 for CNN-M and the transformer, 1 per capacity point (CNN-S, CNN-L).
 - Deep ensemble = mean of the probabilities of the three CNN-M seeds; no extra training.
+- External pretrained model (added 2026-11-30): ByteResNet (Byte2Image + ResNet-18, Liu et al., AICAS
+  2023; MIT code), the authors' scenario-1 4096-B checkpoint (`model_50`, trained by them on the full
+  official train split). Reason: one model at the published ~82 % level, of another family, that we did
+  not design or tune, to measure what +2-3 pp accuracy buys in calibration, LTT coverage and conformal
+  set size; training it ourselves could not finish before the freeze, and a re-training below 82.1 %
+  would read as a failed reproduction. Only post-hoc: our temperature, thresholds and conformal
+  quantiles are fitted on val_a/val_b like for every model. Its test numbers are on the same official
+  test split, but its training set (6.144M blocks) is 4x ours, so it is not a like-for-like comparison of
+  architectures, and test blocks duplicated in the official train split were in its training data (the
+  `official_train` duplicate breakdown covers this). Model and transform are vendored, the transform is
+  checked against a port of the authors' numpy code, the checkpoint must match the model key by key, the
+  class order must equal the authors' scenario-1 list. Gate: below 81.5 % test accuracy (published
+  82.1 %) the run is not marked done and is dropped, not tuned.
 
 ## Trust analysis
 - Temperature fitted on val_a by minimising NLL.
@@ -74,6 +87,11 @@ Running log of methodological choices; the Methodology section is written from i
   `.../targets/<t>/ltt/grid_size`, `m_min` and `n_cal`. Check: in a Monte-Carlo test on a perfectly
   calibrated synthetic sample (1,000 repetitions, ε = 0.05) the selective error of the LTT threshold
   exceeded ε in 3.1 % of repetitions (≤ δ), that of the empirical threshold in 54 %.
+- Every fitted threshold also records coverage and accuracy of answers on val_a and val_b
+  (`selective/<score>/targets/<t>/{ltt,empirical}/{val_a,val_b}/{answered,coverage,selective_accuracy}`,
+  added 2026-11-30; the 4 finished runs were re-analysed from their saved logits, every other number
+  unchanged). Reason: the text compares validation and test at the same threshold; val_b is where the
+  threshold was fitted (biased upward for the empirical rule), val_a played no part in the test.
 - A target counts as met only if the threshold answers at least one test block and the accuracy of
   the answers reaches the target. Reason: abstaining on everything trivially has no errors; counting
   it as a pass made "meets the target" true exactly when the guarantee is useless. The number of
@@ -93,6 +111,62 @@ Running log of methodological choices; the Methodology section is written from i
   inflate it). Empty groups have `n` 0 and null metrics. Table `duplicates` in the report.
 - Entropy bins up to 8 bits with fine bins near the top, because uniformly random 4096-byte blocks
   have an expected empirical entropy of about 8 − 255/(2·4096·ln 2) ≈ 7.955 bits.
+
+## Robustness checks (review V0, 2026-11-30)
+`scripts/robustness.py` → `trust/robustness.py`, from the saved logits only; per run
+`analysis/robustness.json`, tables `paper/tables/robustness{,_sweep}.{md,csv}`. Temperature is read
+from `trust.json` (fitted on val_a); the fixed-split LTT and empirical thresholds are recomputed and
+equal those in `trust.json`. Reason for all of them: the single val_b/test split gave one realisation
+per run and target, which cannot show P(violation) ≤ δ, and several counts had no noise model.
+- Resampling: val_b and test pooled and redrawn 1,000 times per class with their original per-class
+  sizes (2,000 / 9,995–10,459); val_a, temperature and the LTT grid stay fixed. Per draw the LTT,
+  empirical and margin thresholds are fitted on the redrawn val_b and scored on the redrawn test
+  split. Two rates, each with an exact Clopper–Pearson 95 % CI over the draws:
+  `violation_rate` = selective accuracy at the fitted threshold on the whole pool (the population
+  every draw is sampled from) below the target, which is what LTT bounds by δ; `test_shortfall_rate`
+  = accuracy of the answers on the redrawn test split below the target, what an evaluation sees.
+  Reason for both: val_b and test partition one finite pool, so a val_b that passes with a few
+  errors fewer leaves the test split a few more. For a threshold whose pool accuracy sits just
+  above the target the test shortfall is then frequent although the guarantee holds (transformer at
+  99 %: the pool accuracy at the usual LTT λ is 0.99008; 300-draw check: pool violations 0.7 %,
+  test shortfalls 8.3 %). Abstaining on everything is neither (LTT's certified fallback) and is
+  reported as `no_answers`. Also mean coverage and mean / 5 % quantile accuracy of answers on test.
+  Pooling makes val_b and test exchangeable by construction, so this measures validity under the
+  assumption LTT needs; the original split additionally carries the val → test difference (below).
+  The draws keep val_b class-balanced while the pool is slightly unbalanced (test 9,995–10,459 per
+  type); this small departure from simple random sampling is ignored.
+- Margin baseline: lowest threshold whose one-sided (1 − δ) Clopper–Pearson lower bound on the
+  selective accuracy of val_b reaches the target, i.e. P(Bin(n, ε) ≤ errors) ≤ δ at that threshold.
+  Each threshold is tested on its own (no correction for scanning all of them, no fixed sequence):
+  what a practitioner would do; it has no family-wise guarantee.
+- Calibration-size sweep: in every draw val_b is subsampled uniformly to n ∈ {1k, 5k, 20k, 75k} (and
+  the full 150k); the test split is the same full complement for all n. The LTT grid uses n (it
+  drops shares whose expected set is below 2·m_min). Same 1,000 draws.
+- Per-type shortfall: a type is significantly below target if the exact one-sided binomial test of
+  H0 "rate ≥ target" (p = P(Bin(n_c, target) ≤ hits_c)) is rejected after Holm correction over the
+  75 types, α = 0.05; reported next to the naive count (point estimate below target) and the worst
+  type. Conformal per-type coverage is read from `conformal_class_coverage.csv` (the sets of Table 4);
+  selective accuracy per type is over the blocks answered at each LTT threshold.
+- Ciphertext vs compressed: AUROC of the AES-CTR probe against (a) all test blocks (reproduces
+  `trust.json`), (b) only compressed types (31 FFT-75 types: archives 7z bz2 gz xz zip rar deb rpm
+  pkg dmg apk jar, zip containers docx xlsx pptx epub, pdf, compressed images jpg heic png, video mp4
+  mov mkv webm 3gp ogv, audio mp3 m4a ogg flac wma; list in `COMPRESSED_TYPES`), (c) test blocks with
+  byte entropy ≥ 7.9 and ≥ 7.95 bits (type-free). Scores MSP (temperature-scaled) and byte entropy.
+  95 % percentile bootstrap, 1,000 draws, negatives and probe resampled separately. The random probe
+  is left out: it is indistinguishable from AES-CTR (identical rows in Table 5).
+- Prior shift: test blocks reweighted (weight π_c / n_c) to Zipf type mixes, π ∝ rank^−1 with the
+  ranks assigned to types at random, seeds 0–4; realised coverage and accuracy of answers at the
+  fixed-split thresholds. Shows how much the marginal (uniform-prior) guarantee moves under a
+  skewed type mix; the per-type accuracies above bound the worst case.
+- Bootstrap: 1,000 resamples of the test blocks; 95 % percentile CIs for accuracy, ECE (15 bins,
+  temperature-scaled and uncalibrated) and coverage / accuracy of answers at every fixed-split
+  threshold. These are test-sampling CIs only; with 1–2 seeds per model, seed variation is the
+  larger source of uncertainty and is not in them.
+- Val vs test difficulty: accuracy of val_a, val_b and test with Clopper–Pearson CIs, pooled
+  two-proportion z-test of val (val_a + val_b) vs test, overall and among the blocks answered at each
+  LTT threshold; plus class-balanced test accuracy (test classes have 9,995–10,459 blocks).
+- Table 4 duplicate 76.85 (transformer LAC-95 and RAPS-90 worst type) is not a copy bug: different
+  types (pdf 0.768499, mp4 0.768473), equal at two decimals.
 
 ## Explanations
 - TreeSHAP for LightGBM only, exact for trees (LightGBM `pred_contrib`), on a stratified test sample
@@ -134,6 +208,10 @@ Running log of methodological choices; the Methodology section is written from i
   the share of splits whose answers meet the 99 % target (at least one answer, see Trust analysis) and,
   separately, the share of splits where the threshold answers nothing (`no_answers@t`; `answered@t`
   is the count per split and group).
+- Without the server (macOS, no dosfstools/mtools): `scripts/case_study_docker.sh` runs only the four
+  FAT tools in a local Alpine 3.20 container and everything else on the Mac, scanning on the CPU by
+  default (the transformer hung on MPS); see `docs/case_study_mac.md`. The tool versions in
+  `build.json` tell a Mac-built image from a server-built one.
 - `case-simulate` builds an image from test blocks of a processed dataset for smoke tests only; its
   "files" are not real files, so it is never used for the paper.
 
@@ -163,6 +241,17 @@ Running log of methodological choices; the Methodology section is written from i
 - Figures: LNCS text width 122 mm, SVG + 600-dpi PNG, DejaVu Sans. Series colours come from a palette
   checked for colour-vision deficiency, and every series also has its own marker and line style, so
   the figures read in greyscale.
+  Up to four base models per figure (fourth slot amber with diamond markers, added for ByteResNet); an
+  ensemble reuses its base model's colour with a dashed line.
+- Reliability figure: one row of square panels sized for five models (four base models and the
+  ensemble), 122 mm wide and about 33 mm high with three models (40 mm with five). With fewer models the
+  legend takes the free slots on the right. ECE before → after scaling is printed per panel; T is in
+  the calibration table. Reason: the 2 × 2 grid took about 120 mm of a full page.
+- Tables: mean±std without spaces ("78.67±0.08") and short headers (Acc., aECE = adaptive ECE, LTT cov./
+  acc., Emp. cov., Cov./Size/Worst for conformal, Abst.); the main-results CPU columns appear only when a
+  benchmark exists. The preview (`paper/src/build_preview.py`) prints the std on a small second line
+  and lists tables wider than 122 mm; the Word pipeline should do the same. Reason: at 8 pt the
+  "x ± y" cells wrapped mid-number and the selective table did not fit the text width.
 
 ## Engineering
 - Default thread counts follow the CPUs actually available (affinity mask and cgroup quota): on a

@@ -41,6 +41,9 @@ ft benchmark "$runs/smoke_lgbm_s0" "$runs/smoke_cnn_s0" "$runs/smoke_transformer
 step "paper figures and tables"
 ft report --config configs/smoke/paper.yaml
 
+step "robustness checks"
+python scripts/robustness.py --results results_smoke --tables results_smoke/paper/tables --reps 20
+
 step "status"
 ft status "${r[@]}"
 echo

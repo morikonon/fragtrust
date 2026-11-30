@@ -7,6 +7,7 @@ models:
   cnn_m: CNN
   transformer: Transformer
   cnn_m_ens: CNN ensemble
+  byteresnet: ByteResNet (pretrained)
 capacity:
   cnn_s: CNN-S
   cnn_m: CNN-M
