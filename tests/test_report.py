@@ -227,11 +227,18 @@ def test_reliability_is_one_row_at_text_width_without_overlapping_labels(tmp_pat
     labels = [t.get_window_extent(renderer) for ax in panels for t in (ax.title, *ax.texts)]
     labels += [legend.get_window_extent(renderer) for legend in fig.legends]
     assert not any(a.overlaps(b) for i, a in enumerate(labels) for b in labels[i + 1:])
+    legend = {t.get_text(): h for t, h in zip(fig.legends[0].get_texts(), fig.legends[0].legend_handles)}
+    assert list(legend) == ["Before TS (open)", "After TS (filled)", "Perfect calibration"]
+    assert legend["Before TS (open)"].get_markerfacecolor() == "white"
+    assert [h.get_linestyle() for h in legend.values()] == ["-", "-", "--"]
+    assert [line.get_linestyle() for line in panels[0].lines] == ["-", "-", "--"]
 
 
-def test_mean_std_cells_are_compact_and_single_seed_cells_have_no_std():
+def test_mean_std_cells_are_compact_show_a_nonzero_std_and_single_seed_cells_have_no_std():
     assert tables.fmt(0.78671, 0.00082) == "78.67±0.08"
-    assert tables.fmt(0.032, 0.0001, tables.DEC3) == "0.032±0.000"
+    assert tables.fmt(0.032, 0.00031, tables.DEC3) == "0.032±0.0003"
+    assert tables.fmt(0.9015, 0.00004) == "90.15±0.004"
+    assert tables.fmt(0.911, 0.0, tables.DEC3) == "0.911"
     assert tables.fmt(0.7962, None) == "79.62"
 
 
@@ -242,10 +249,36 @@ def test_main_results_shows_cpu_columns_only_with_a_benchmark(tmp_path):
         write_json(run / "metrics.json", {"accuracy": 0.8, "macro_f1": 0.79})
         (run / "DONE").write_text("done\n")
     ctx = Context(Results(tmp_path), {"models": {"a": "A", "b": "B"}}, tmp_path, [])
-    assert not any(c.startswith("CPU") for c in tables.main_results(ctx)[0].columns)
+    columns = tables.main_results(ctx)[0].columns
+    assert not any(c.startswith("CPU") for c in columns) and "Train (min, GPU; LightGBM CPU)" in columns
 
     write_json(tmp_path / "benchmarks" / "host" / "a_s0.onnx.json",
                {"results": [{"threads": 1, "mb_per_s": 12.34}, {"threads": 8, "mb_per_s": 80.0}]})
     table = tables.main_results(Context(Results(tmp_path), ctx.cfg, tmp_path, []))[0].set_index("Model")
     assert table.loc["A", "CPU MB/s (1 thr.)"] == "12.3" and table.loc["A", "CPU MB/s (all thr.)"] == "80.0 (8)"
     assert table.loc["B", "CPU MB/s (1 thr.)"] == "–"
+
+
+def _rates(violation: float, shortfall: float, coverage: float) -> dict:
+    return {"violation_rate": violation, "violation_ci": [violation / 2, violation * 2], "test_shortfall_rate": shortfall,
+            "mean_coverage": coverage}
+
+
+def test_violations_table_uses_the_full_calibration_size_and_names_seeds_only_for_several_runs(tmp_path):
+    full = {t: {"ltt": _rates(0.02, 0.03, 0.774), "margin": _rates(0.029, 0.052, 0.7745), "empirical": _rates(0.53, 0.53, 0.776)}
+            for t in ("0.95", "0.99")}
+    small = {t: {m: _rates(0.5, 0.5, 0.1) for m in ("ltt", "margin", "empirical")} for t in ("0.95", "0.99")}
+    for model, seeds in (("a", (0, 1)), ("b", (0,))):
+        for seed in seeds:
+            run = tmp_path / "runs" / f"{model}_s{seed}"
+            write_json(run / "meta.json", {"model": model, "seed": seed})
+            write_json(run / "analysis" / "trust.json", {})
+            write_json(run / "analysis" / "robustness.json", {"resampling": {"1000": small, "150000": full}})
+            (run / "DONE").write_text("done\n")
+    df, sources = tables.violations(Context(Results(tmp_path), {"models": {"a": "A", "b": "B"}}, tmp_path, []))
+
+    assert list(df["Model"]) == ["A s0"] * 3 + ["A s1"] * 3 + ["B"] * 3
+    assert list(df["Method"][:3]) == ["LTT", "Margin", "Emp."]
+    row = df.iloc[1]
+    assert (row["Viol. 95% [CI]"], row["Short. 99%"], row["Cov. 95%"]) == ("2.9 [1.5, 5.8]", "5.2", "77.5")
+    assert len(sources) == 3

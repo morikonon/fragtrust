@@ -19,20 +19,29 @@ Table = tuple[pd.DataFrame, list[str]]
 
 PCT, DEC3, DEC2, INT, MB = "pct", "dec3", "dec2", "int", "mb"
 NO_ANSWERS = "no answers"
+STD_ZERO = 1e-12  # float noise of np.std over equal values
 
 
 def _missing(value: float | None) -> bool:
     return value is None or math.isnan(value)
 
 
+def _std_text(std: float, digits: int, scale: float) -> str:
+    """The std at the mean's precision, or at its first significant digit if that rounds to zero:
+    "0.032±0.000" would read as identical seeds."""
+    exponent = math.floor(math.log10(std * scale))
+    return rounded(std, max(digits, -exponent), scale)
+
+
 def fmt(mean: float | None, std: float | None = None, kind: str = PCT) -> str:
+    """mean±std; no std for one seed or identical values (a model-free score is the same for every run)."""
     if _missing(mean):
         return "–"
     if kind == INT:
         return f"{mean:,.0f}"
     scale, digits = {PCT: (100, 2), DEC3: (1, 3), DEC2: (1, 2), MB: (1e-6, 2)}[kind]
     text = rounded(mean, digits, scale)
-    return text if _missing(std) else f"{text}±{rounded(std, digits, scale)}"
+    return text if _missing(std) or std <= STD_ZERO else f"{text}±{_std_text(std, digits, scale)}"
 
 
 def fmt_answers(accuracy: float | None, std: float | None = None) -> str:
@@ -134,7 +143,7 @@ def main_results(ctx: Context) -> Table | None:
             "Macro-F1 (%)": _cell(ctx, model, "metrics", ("macro_f1",)),
             "Params": _cell(ctx, model, "meta", ("params",), INT),
             "Size (MB)": fmt(mean_std(ctx.results.values(model, "meta", ("model_bytes",)))[0], kind=MB),
-            "Train (min)": fmt(mean_std([v / 60 if v else None for v in ctx.results.values(model, "meta", ("train_seconds",))])[0], kind=DEC2),
+            "Train (min, GPU; LightGBM CPU)": fmt(mean_std([v / 60 if v else None for v in ctx.results.values(model, "meta", ("train_seconds",))])[0], kind=DEC2),
         }
         if any(benches.values()):
             speeds = sorted(benches[model]["results"], key=lambda r: r["threads"]) if benches[model] else []
@@ -243,6 +252,40 @@ def ood(ctx: Context) -> Table | None:
     return pd.DataFrame(rows), _trust_sources(ctx, models)
 
 
+VIOLATION_METHODS = {"ltt": "LTT", "margin": "Margin", "empirical": "Emp."}
+
+
+def _pct1(value: float) -> str:
+    return rounded(value, 1, 100)
+
+
+def violations(ctx: Context) -> Table | None:
+    """Redraws of the val_b/test partition at the full calibration size (robustness.json): how often each
+    threshold misses the target on the pool (Clopper-Pearson CI) and on the redrawn test split."""
+    rows, sources = [], []
+    for model, label in _with_runs(ctx).items():
+        reports = [(run, ctx.results.doc(run, "robustness")) for run in ctx.results.runs(model)]
+        reports = [(run, report) for run, report in reports if report]
+        for run, report in reports:
+            full = report["resampling"][max(report["resampling"], key=int)]
+            name = f"{label} s{ctx.results.doc(run, 'meta').get('seed', 0)}" if len(reports) > 1 else label
+            for method, method_label in VIOLATION_METHODS.items():
+                row = {"Model": name, "Method": method_label}
+                for target, rates in full.items():
+                    m, pct = rates[method], f"{float(target):.0%}"
+                    low, high = m["violation_ci"]
+                    row |= {
+                        f"Viol. {pct} [CI]": f"{_pct1(m['violation_rate'])} [{_pct1(low)}, {_pct1(high)}]",
+                        f"Short. {pct}": _pct1(m["test_shortfall_rate"]),
+                        f"Cov. {pct}": _pct1(m["mean_coverage"]),
+                    }
+                rows.append(row)
+            sources.append(str(run.path / "analysis" / "robustness.json"))
+    if not rows:
+        return None
+    return pd.DataFrame(rows), sources
+
+
 def _case_reports(ctx: Context) -> list[tuple[str, dict, str]]:
     spec = ctx.cfg.get("case_study") or {}
     base = ctx.results.root / "case_study" / str(spec.get("image"))
@@ -322,6 +365,7 @@ TABLES: dict[str, Callable[[Context], Table | None]] = {
     "main_results": main_results,
     "calibration": calibration,
     "selective": selective,
+    "violations": violations,
     "conformal": conformal,
     "ood": ood,
     "case_study": case_study,

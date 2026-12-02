@@ -4,9 +4,9 @@ dataset: fft75_4096_s1_v1
 groups: configs/data/fft75_groups.yaml
 models:
   lgbm: LightGBM
-  cnn_m: CNN
+  cnn_m: CNN-M
   transformer: Transformer
-  cnn_m_ens: CNN ensemble
+  cnn_m_ens: CNN-M ensemble
   byteresnet: ByteResNet (pretrained)
 capacity:
   cnn_s: CNN-S
@@ -19,5 +19,5 @@ case_study:
   run: cnn_m_s0
   runs:
     lgbm_s0: LightGBM
-    cnn_m_s0: CNN
+    cnn_m_s0: CNN-M
     transformer_s0: Transformer

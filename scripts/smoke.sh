@@ -38,11 +38,11 @@ fi
 ft benchmark "$runs/smoke_lgbm_s0" "$runs/smoke_cnn_s0" "$runs/smoke_transformer_s0" \
     --n-blocks 1000 --threads 1 2 --backend "$backend" "${r[@]}"
 
-step "paper figures and tables"
-ft report --config configs/smoke/paper.yaml
-
 step "robustness checks"
 python scripts/robustness.py --results results_smoke --tables results_smoke/paper/tables --reps 20
+
+step "paper figures and tables (the violations table needs the robustness checks)"
+ft report --config configs/smoke/paper.yaml
 
 step "status"
 ft status "${r[@]}"

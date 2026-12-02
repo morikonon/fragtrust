@@ -5,7 +5,7 @@ from scipy.special import softmax
 from scipy.stats import binom
 
 from fragtrust.trust.calibration import brier, ece, fit_temperature, reliability
-from fragtrust.trust.analyze import duplicate_effect
+from fragtrust.trust.analyze import duplicate_effect, entropy_bin_selective
 from fragtrust.trust.conformal import METHODS, ConformalPredictor, conformal_quantile, set_metrics
 from fragtrust.trust.ood import anomaly_score, auroc
 from fragtrust.trust.selective import (
@@ -210,3 +210,16 @@ def test_duplicate_effect_splits_test_metrics_by_duplicate_mask():
     assert subset["without"] == subset["all"] and subset["all_minus_without"]["accuracy"] == 0.0
     with pytest.raises(ValueError):
         duplicate_effect(y, pred, conf, {"official_train": np.zeros(5, bool)}, n_bins=10)
+
+
+def test_entropy_bins_report_what_the_ltt_threshold_labels_inside_each_bin():
+    entropy = np.array([0.5, 0.5, 7.96, 7.97, 7.98, 8.0, 7.95])
+    conf = np.array([0.99, 0.4, 0.99, 0.99, 0.2, 0.99, 0.99])
+    correct = np.array([1, 0, 1, 0, 0, 0, 1], bool)
+    report = entropy_bin_selective(entropy, conf, correct, (0, 1, 7.95, 8.001), {"0.99": 0.9, "0.95": None})
+    assert list(report) == ["0", "7.95"]  # the empty bin [1, 7.95) is left out
+    top = report["7.95"]
+    assert (top["lower"], top["upper"], top["n"], top["accuracy"]) == (7.95, 8.001, 5, 0.4)
+    assert top["ltt"]["0.99"] == {"answered": 4, "coverage": 0.8, "selective_accuracy": 0.5}
+    assert top["ltt"]["0.95"] == {"answered": 0, "coverage": 0.0, "selective_accuracy": None}
+    assert report["0"]["ltt"]["0.99"]["selective_accuracy"] == 1.0

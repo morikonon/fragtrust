@@ -8,6 +8,27 @@ Status of inputs: no real results yet except CNN-M seed 0 training (about 77 % v
 written yet; every claim that depends on the novelty check is marked [NOVELTY]; every missing
 reference is `[CITE: ...]`.
 
+## W5 update (2026-11-30): draft v4 after review V1 and coder C11
+
+- New Table 3 = `violations.md` (LTT / margin / empirical violation rate with CI, test shortfall,
+  mean coverage, n_cal = 150k); the text no longer lists those numbers. Table `selective` cut (its
+  original-split coverages stay in the text; AURC dropped). Numbering now: Table 1 main_results,
+  2 calibration, 3 violations, 4 case_study, 5 recalibration; Fig. 1 reliability, 2 disk_map.
+  `build_preview.py` reserve box relabelled "Tables 4–5, Fig. 2" and placed after the 6.4 heading.
+- N1: contribution 2 and abstract say "a threshold placed exactly at / read off validation data
+  without a guarantee", [7] dropped from that claim. N2: accuracy of LTT-labelled blocks above
+  7.95 bits (trust.json `entropy_bins/7.95/ltt/<t>`), plus "holds on average, not within this bin".
+  N3: population-vs-finite-test sentence in 4.3, single-case consequence in §7. N4: sweep points
+  above δ commented; margin "close to δ but unbounded". N6: val_a/val_b tagged from trust.json
+  (95.12 vs 95.12 is genuine); overall vs labelled-block p-values separated. N7: "five random
+  skewed mixes, not realistic"; worst mix's top-3 types tagged (zip, djvu, m4a). N8, N9 and all
+  caption items applied (aECE, TS, NLL, AURC gone, Fig. 1 legend, CNN-M naming, Table 1 devices).
+- Cut for length: CNN-S/L and CPU [PENDING]s, ECE bootstrap CI numbers, T in the text, LightGBM
+  AUROC sentence, duplicate accuracy pair, ref Lipton (label shift). Preview: 11 pp (p. 11 full),
+  12 pp with --reserve-case-study (p. 12: 41 lines). No slack left: next cuts if the case study
+  needs more than the reserved box: Related Work "Confidence and rejection" into two sentences,
+  contribution 5 into §3 only, Table 2 (ECE values are in the text).
+
 ## W4 update (2026-11-30): draft v3 after review V0 and research note R2
 
 - Source of new numbers: `results/runs/*/analysis/robustness.json` (C9), all tagged; 163 tags, 0 errors.

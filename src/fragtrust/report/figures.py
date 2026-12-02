@@ -48,6 +48,7 @@ GROUP_GAP = 3  # minimum space between group names in one row, in points
 MAX_PANELS = 5  # reliability panels per row: four base models and one ensemble
 RELIABILITY_HEIGHT = 1.35  # inches; the panels are width-limited at MAX_PANELS, so more height is empty space
 PANEL_TITLE_CHARS = 12  # a reliability panel is ~22 mm wide at five models
+DIAGONAL = (0, (3, 2))  # dashed: the only dashed line in the panel, both curves are solid
 RELIABILITY_STATS_PAD = 12  # room for the ECE line under a panel title, in points (T is in the calibration table)
 
 
@@ -72,7 +73,7 @@ def reliability(ctx: Context) -> Figure | None:
     for ax, (model, label, run) in zip(axes.flat, runs):
         trust = ctx.results.doc(run, "trust")
         for kind, style in (
-            ("uncalibrated", {"color": MUTED, "marker": "o", "markerfacecolor": "white", "linestyle": "--"}),
+            ("uncalibrated", {"color": MUTED, "marker": "o", "markerfacecolor": "white", "linestyle": "-"}),
             ("temperature_scaled", {k: styles[model][k] for k in ("color", "marker", "markerfacecolor")} | {"linestyle": "-"}),
         ):
             path = run.path / "analysis" / f"reliability_{kind}.csv"
@@ -80,7 +81,7 @@ def reliability(ctx: Context) -> Figure | None:
             table = table[table["count"] > 0]
             ax.plot(table["confidence"], table["accuracy"], markersize=2.5, linewidth=1.0, **style)
             sources.append(str(path))
-        ax.plot([0, 1], [0, 1], color=AXIS, linewidth=0.8, zorder=0)
+        ax.plot([0, 1], [0, 1], color=AXIS, linewidth=0.8, linestyle=DIAGONAL, zorder=0)
         before, after = (trust["calibration"][k]["ece"] for k in ("uncalibrated", "temperature_scaled"))
         ax.set_title(textwrap.fill(label, PANEL_TITLE_CHARS), loc="left", fontsize=7.5, pad=RELIABILITY_STATS_PAD)
         ax.text(0, 1.03, f"ECE {before:.3f}→{after:.3f}", transform=ax.transAxes, fontsize=6.5, color=INK_2, va="bottom")
@@ -96,9 +97,9 @@ def reliability(ctx: Context) -> Figure | None:
     xlabel = fig.supxlabel("Confidence (max. softmax probability)", fontsize=8)
     fig.supylabel("Accuracy", fontsize=8)
     handles = [
-        Line2D([], [], color=MUTED, marker="o", markerfacecolor="white", linestyle="--", label="Uncalibrated"),
-        Line2D([], [], color=INK_2, marker="o", linestyle="-", label="Temperature-scaled"),
-        Line2D([], [], color=AXIS, linestyle="-", label="Perfect calibration"),
+        Line2D([], [], color=MUTED, marker="o", markerfacecolor="white", linestyle="-", label="Before TS (open)"),
+        Line2D([], [], color=INK_2, marker="o", linestyle="-", label="After TS (filled)"),
+        Line2D([], [], color=AXIS, linestyle=DIAGONAL, label="Perfect calibration"),
     ]
     if len(runs) == MAX_PANELS:
         _legend_on_top(fig, handles, 3)

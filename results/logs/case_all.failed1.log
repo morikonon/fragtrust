@@ -1,0 +1,23 @@
+== build Wed Dec  2 16:42:35 +05 2026
+2026-12-02 16:56:29 | INFO    | 1528 evidence files, 302.6 MB; labels: json 262, html 200, mach-o 194, csv 134, png 129, txt 120, md 114, ttf 84, zip 34, jpg 33, gz 32, xml 27, exe 25, wav 18, gif 17, pdf 17, dll 14, bz2 14, tiff 11, mp4 5, bmp 4, elf 4, log 3, tex 3, encrypted 3, mp3 3, aiff 3, eps 2, avi 2, jar 2, rtf 2, unknown 2, dmg 2, xz 1, 7z 1, epub 1, pcap 1, ogg 1, pptx 1, flac 1, rar 1, m4a 1
+python(8135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8411) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8519) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8594) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8639) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8661) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8735) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8769) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8784) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8829) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8841) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8893) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(8900) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9043) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9125) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9144) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9148) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9153) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9186) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(9313) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

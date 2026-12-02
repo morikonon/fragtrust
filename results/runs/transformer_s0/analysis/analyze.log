@@ -20,3 +20,13 @@
 2026-11-30 12:43:35 | INFO    | transformer_s0: ood_aes_ctr AUROC msp 0.9360, entropy 0.9257, energy 0.9058, byte entropy 0.9113
 2026-11-30 12:43:36 | INFO    | transformer_s0: ood_random AUROC msp 0.9367, entropy 0.9265, energy 0.9067, byte entropy 0.9113
 2026-11-30 12:43:36 | INFO    | transformer_s0 | ECE 0.0248 -> 0.0021 | coverage at 99% target 0.706 (accuracy 0.9903) | aps@0.95 coverage 0.9503, mean size 4.12
+2026-11-30 13:28:30 | INFO    | transformer_s0: temperature 1.3166 fitted on val_a
+2026-11-30 13:28:33 | INFO    | transformer_s0: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7962 / 0.8480 / 0.7951 | ECE (TS) 0.0021 / 0.0118 / 0.0021
+2026-11-30 13:28:33 | INFO    | transformer_s0: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7962 / 0.8099 / 0.7961 | ECE (TS) 0.0021 / 0.0251 / 0.0022
+2026-11-30 13:28:34 | INFO    | transformer_s0: LTT 95% on val_b over 999 val_a confidence quantiles: threshold 0.4889 | accuracy of answers val_a / val_b / test 0.9514 / 0.9511 / 0.9511 | test coverage 0.7902
+2026-11-30 13:28:34 | INFO    | transformer_s0: LTT 99% on val_b over 996 val_a confidence quantiles: threshold 0.8001 | accuracy of answers val_a / val_b / test 0.9906 / 0.9907 / 0.9903 | test coverage 0.7056
+2026-11-30 13:28:45 | INFO    | transformer_s0: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3135): LTT 0.95 labels 29,561, accuracy of answers 0.8069
+2026-11-30 13:28:45 | INFO    | transformer_s0: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3135): LTT 0.99 labels 17,497, accuracy of answers 0.9548
+2026-11-30 13:28:47 | INFO    | transformer_s0: ood_aes_ctr AUROC msp 0.9360, entropy 0.9257, energy 0.9058, byte entropy 0.9113
+2026-11-30 13:28:48 | INFO    | transformer_s0: ood_random AUROC msp 0.9367, entropy 0.9265, energy 0.9067, byte entropy 0.9113
+2026-11-30 13:28:48 | INFO    | transformer_s0 | ECE 0.0248 -> 0.0021 | coverage at 99% target 0.706 (accuracy 0.9903) | aps@0.95 coverage 0.9503, mean size 4.12

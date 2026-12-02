@@ -110,8 +110,8 @@ def build(reserve: bool) -> Path:
                  r'<div class="abstract">\1</div>', doc, count=1, flags=re.S)
     doc = re.sub(r"(<h2>References</h2>)(.*)$", r'\1<div class="refs">\2</div>', doc, flags=re.S)
     if reserve:
-        doc = doc.replace("<h3>6.4 RQ4", '<div class="reserve">case study: tables 6–7, fig. 4'
-                          ' (reserved)</div><h3>6.4 RQ4', 1)
+        doc = re.sub(r"(<h3>6\.4 RQ4.*?</h3>)", r'\1<div class="reserve">case study: Tables 4–5, Fig. 2'
+                     ' (reserved)</div>', doc, count=1)
     OUT.mkdir(exist_ok=True)
     stem = "preview_reserved" if reserve else "preview"
     html_path = OUT / f"{stem}.html"

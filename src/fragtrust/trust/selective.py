@@ -85,7 +85,7 @@ def apply_threshold(conf: np.ndarray, correct: np.ndarray, threshold: float | No
     }
 
 
-def _at_threshold(conf: np.ndarray, correct: np.ndarray, threshold: float | None) -> dict[str, Any]:
+def at_threshold(conf: np.ndarray, correct: np.ndarray, threshold: float | None) -> dict[str, Any]:
     return {k: v for k, v in apply_threshold(conf, correct, threshold).items() if k != "threshold"}
 
 
@@ -116,7 +116,7 @@ def selective_report(
             entry[method] = {
                 **result,
                 "meets_target": meets_target(result["selective_accuracy"], target),
-                **{split: _at_threshold(conf[split], correct[split], threshold) for split in ("val_a", "val_b")},
+                **{split: at_threshold(conf[split], correct[split], threshold) for split in ("val_a", "val_b")},
             }
         entry["ltt"] |= {"m_min": ltt_min_size(target, delta), "grid_size": len(grid)}
         report["targets"][f"{target:.2f}"] = entry

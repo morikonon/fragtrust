@@ -45,7 +45,12 @@ class Results:
         return runs[0] if runs else None
 
     def doc(self, run: RunDir, source: str) -> dict[str, Any]:
-        path = {"metrics": run.path / "metrics.json", "meta": run.path / "meta.json", "trust": run.path / "analysis" / "trust.json"}[source]
+        path = {
+            "metrics": run.path / "metrics.json",
+            "meta": run.path / "meta.json",
+            "trust": run.path / "analysis" / "trust.json",
+            "robustness": run.path / "analysis" / "robustness.json",
+        }[source]
         return read_json(path) if path.exists() else {}
 
     def values(self, model: str, source: str, path: tuple[str, ...]) -> list[Any]:

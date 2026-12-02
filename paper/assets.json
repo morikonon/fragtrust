@@ -1,6 +1,6 @@
 {
-  "created": "2026-11-30T08:12:48+00:00",
-  "git_commit": "62d4495bcbcf33bcedc2f4194a3e78088e8bbba3-dirty",
+  "created": "2026-11-30T08:29:05+00:00",
+  "git_commit": "f4ba3381a1419266e26072a39a5e4714d1edc2dd-dirty",
   "config": "configs/paper.yaml",
   "assets": {
     "figure:reliability": {
@@ -121,6 +121,18 @@
         "results/runs/cnn_m_s1/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
         "results/runs/transformer_s0/analysis/trust.json"
+      ]
+    },
+    "table:violations": {
+      "files": [
+        "paper/tables/violations.md",
+        "paper/tables/violations.csv"
+      ],
+      "sources": [
+        "results/runs/cnn_m_s0/analysis/robustness.json",
+        "results/runs/cnn_m_s1/analysis/robustness.json",
+        "results/runs/lgbm_s0/analysis/robustness.json",
+        "results/runs/transformer_s0/analysis/robustness.json"
       ]
     },
     "table:conformal": {

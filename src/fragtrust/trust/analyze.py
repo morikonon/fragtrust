@@ -24,7 +24,7 @@ from ..runtime import setup_logging, write_json
 from .calibration import calibration_report, ece, fit_temperature, probs, reliability
 from .conformal import ConformalPredictor, set_metrics
 from .ood import anomaly_score, auroc
-from .selective import risk_coverage, selective_report
+from .selective import at_threshold, risk_coverage, selective_report
 
 log = logging.getLogger(__name__)
 
@@ -90,6 +90,27 @@ def duplicate_effect(
             "all_minus_without": {
                 k: None if without[k] is None else every[k] - without[k] for k in ("accuracy", "macro_f1", "ece")
             },
+        }
+    return report
+
+
+def entropy_bin_selective(
+    entropy: np.ndarray, conf: np.ndarray, correct: np.ndarray, edges: tuple[float, ...], thresholds: dict[str, float | None]
+) -> dict[str, Any]:
+    """Per byte-entropy bin [lower, upper), keyed by its lower edge: accuracy and, per target, what the
+    LTT threshold labels. The guarantee is marginal over bins, so a bin can fall far below the target."""
+    bins = np.digitize(entropy, edges) - 1
+    report = {}
+    for i, (lower, upper) in enumerate(zip(edges[:-1], edges[1:])):
+        inside = bins == i
+        if not inside.any():
+            continue
+        report[f"{lower:g}"] = {
+            "lower": lower,
+            "upper": upper,
+            "n": int(inside.sum()),
+            "accuracy": float(correct[inside].mean()),
+            "ltt": {target: at_threshold(conf[inside], correct[inside], t) for target, t in thresholds.items()},
         }
     return report
 
@@ -184,6 +205,13 @@ def analyze(run_path: Path, opts: AnalysisOptions = AnalysisOptions()) -> dict[s
     )
     entropy_bins["bin"] = entropy_bins["bin"].astype(str)
     entropy_bins.to_csv(out / "entropy_bins.csv", index=False)
+    ltt_thresholds = {f"{t:.2f}": _ltt_threshold(report["selective"], t) for t in opts.targets}
+    report["entropy_bins"] = entropy_bin_selective(test_entropy, conf["test"], correct["test"], opts.entropy_edges, ltt_thresholds)
+    top_name, top = list(report["entropy_bins"].items())[-1]
+    for target, labelled in top["ltt"].items():
+        log.info("%s: entropy >= %s bits (%s test blocks, accuracy %.4f): LTT %s labels %s, accuracy of answers %s",
+                 run.id, top_name, f"{top['n']:,}", top["accuracy"], target, f"{labelled['answered']:,}",
+                 _dec4(labelled["selective_accuracy"]))
 
     kinds = ("msp", "entropy", "energy") if has_logits else ("msp", "entropy")
     id_scores = {k: anomaly_score(logits["test"], temperature, k) for k in kinds}
