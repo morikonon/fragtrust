@@ -1,0 +1,796 @@
+
+==> [2026-12-02 23:03:50] data
+2026-12-02 23:03:50 | INFO    | data/raw/4k_1/train.npz: 6,144,000 rows, 75 classes, keys x='x' y='y'
+2026-12-02 23:03:50 | INFO    | data/raw/4k_1/val.npz: 768,000 rows, 75 classes, keys x='x' y='y'
+2026-12-02 23:03:50 | INFO    | data/raw/4k_1/test.npz: 768,000 rows, 75 classes, keys x='x' y='y'
+2026-12-02 23:04:12 | INFO    | train.npz:  10.1% (622,592 rows, 29635 rows/s, eta 3.1 min)
+2026-12-02 23:04:33 | INFO    | train.npz:  20.3% (1,245,184 rows, 29951 rows/s, eta 2.7 min)
+2026-12-02 23:04:54 | INFO    | train.npz:  30.4% (1,867,776 rows, 29878 rows/s, eta 2.4 min)
+2026-12-02 23:05:13 | INFO    | train.npz:  40.0% (2,457,600 rows, 30016 rows/s, eta 2.0 min)
+2026-12-02 23:05:33 | INFO    | train.npz:  50.1% (3,080,192 rows, 30130 rows/s, eta 1.7 min)
+2026-12-02 23:05:54 | INFO    | train.npz:  60.3% (3,702,784 rows, 30244 rows/s, eta 1.3 min)
+2026-12-02 23:06:14 | INFO    | train.npz:  70.4% (4,325,376 rows, 30271 rows/s, eta 1.0 min)
+2026-12-02 23:06:33 | INFO    | train.npz:  80.0% (4,915,200 rows, 30357 rows/s, eta 0.7 min)
+2026-12-02 23:06:53 | INFO    | train.npz:  90.1% (5,537,792 rows, 30420 rows/s, eta 0.3 min)
+2026-12-02 23:07:13 | INFO    | train.npz: 100.0% (6,144,000 rows, 30509 rows/s, eta 0.0 min)
+2026-12-02 23:07:17 | INFO    | val.npz:  12.8% (98,304 rows, 27449 rows/s, eta 0.4 min)
+2026-12-02 23:07:19 | INFO    | val.npz:  21.3% (163,840 rows, 28480 rows/s, eta 0.4 min)
+2026-12-02 23:07:22 | INFO    | val.npz:  34.1% (262,144 rows, 29172 rows/s, eta 0.3 min)
+2026-12-02 23:07:24 | INFO    | val.npz:  42.7% (327,680 rows, 29360 rows/s, eta 0.2 min)
+2026-12-02 23:07:26 | INFO    | val.npz:  51.2% (393,216 rows, 29531 rows/s, eta 0.2 min)
+2026-12-02 23:07:30 | INFO    | val.npz:  64.0% (491,520 rows, 29669 rows/s, eta 0.2 min)
+2026-12-02 23:07:32 | INFO    | val.npz:  72.5% (557,056 rows, 29758 rows/s, eta 0.1 min)
+2026-12-02 23:07:34 | INFO    | val.npz:  81.1% (622,592 rows, 29832 rows/s, eta 0.1 min)
+2026-12-02 23:07:37 | INFO    | val.npz:  93.9% (720,896 rows, 29814 rows/s, eta 0.0 min)
+2026-12-02 23:07:39 | INFO    | val.npz: 100.0% (768,000 rows, 29851 rows/s, eta 0.0 min)
+2026-12-02 23:07:43 | INFO    | test.npz:  12.8% (98,304 rows, 24772 rows/s, eta 0.5 min)
+2026-12-02 23:07:46 | INFO    | test.npz:  21.3% (163,840 rows, 26034 rows/s, eta 0.4 min)
+2026-12-02 23:07:49 | INFO    | test.npz:  34.1% (262,144 rows, 26931 rows/s, eta 0.3 min)
+2026-12-02 23:07:51 | INFO    | test.npz:  42.7% (327,680 rows, 27153 rows/s, eta 0.3 min)
+2026-12-02 23:07:54 | INFO    | test.npz:  51.2% (393,216 rows, 27241 rows/s, eta 0.2 min)
+2026-12-02 23:07:57 | INFO    | test.npz:  64.0% (491,520 rows, 27444 rows/s, eta 0.2 min)
+2026-12-02 23:08:00 | INFO    | test.npz:  72.5% (557,056 rows, 27468 rows/s, eta 0.1 min)
+2026-12-02 23:08:02 | INFO    | test.npz:  81.1% (622,592 rows, 27510 rows/s, eta 0.1 min)
+2026-12-02 23:08:06 | INFO    | test.npz:  93.9% (720,896 rows, 27120 rows/s, eta 0.0 min)
+2026-12-02 23:08:08 | INFO    | test.npz: 100.0% (768,000 rows, 26692 rows/s, eta 0.0 min)
+2026-12-02 23:08:20 | INFO    | duplicates: 15942 of 768000 official test blocks also occur in official train
+2026-12-02 23:08:27 | INFO    | test blocks (of 768,000) also in official_train 15,942, subset_train 7,513 -> data/processed/fft75_4096_s1_v1/test_duplicates.npz
+2026-12-02 23:09:11 | INFO    | dataset fft75_4096_s1_v1 ready in 5.4 min: data/processed/fft75_4096_s1_v1
+
+==> [2026-12-02 23:09:12] pretrained ByteResNet (inference only)
+
+==> [2026-12-02 23:09:12] preflight
+
+==> [2026-12-02 23:09:15] archive present (data/external/byteresnet/checkpoints.tar.gz, 1887017520 bytes)
+
+==> [2026-12-02 23:09:15] listing the archive (one pass over 1.8 GB) -> data/external/byteresnet/listing.txt
+
+==> [2026-12-02 23:09:32] directories with 4k in their path (113 entries in the archive)
+checkpoints/Pool_wide_deep_4k
+checkpoints/Pool_wide_deep_4k/1
+checkpoints/Pool_wide_deep_4k/1/model
+checkpoints/Pool_wide_deep_4k/2
+checkpoints/Pool_wide_deep_4k/2/model
+checkpoints/Pool_wide_deep_4k/3
+checkpoints/Pool_wide_deep_4k/3/logs
+checkpoints/Pool_wide_deep_4k/3/model
+checkpoints/Pool_wide_deep_4k/4
+checkpoints/Pool_wide_deep_4k/4/logs
+checkpoints/Pool_wide_deep_4k/4/model
+checkpoints/Pool_wide_deep_4k/5
+checkpoints/Pool_wide_deep_4k/5/model
+checkpoints/Pool_wide_deep_4k/6
+checkpoints/Pool_wide_deep_4k/6/model
+checkpoints/ResNet_4k
+checkpoints/ResNet_4k/1
+checkpoints/ResNet_4k/1/logs
+checkpoints/ResNet_4k/1/model
+checkpoints/ResNet_4k/2
+checkpoints/ResNet_4k/2/logs
+checkpoints/ResNet_4k/2/model
+checkpoints/ResNet_4k/3
+checkpoints/ResNet_4k/3/logs
+checkpoints/ResNet_4k/3/model
+checkpoints/ResNet_4k/4
+checkpoints/ResNet_4k/4/model
+checkpoints/ResNet_4k/5
+checkpoints/ResNet_4k/5/logs
+checkpoints/ResNet_4k/5/model
+checkpoints/ResNet_4k/6
+checkpoints/ResNet_4k/6/model
+
+==> [2026-12-02 23:09:32] extracting 24 model_50 files -> data/external/byteresnet/extracted
+
+==> [2026-12-02 23:09:48] which of them is ByteResNet for 4096-byte blocks and 75 classes (keys and shapes)
+  no:  checkpoints/ResNet_4k/5/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_4k/5/model/model_50 does not match ByteResNet: missing [], unexpec)
+  no:  checkpoints/ResNet_4k/3/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_4k/3/model/model_50 does not match ByteResNet: missing [], unexpec)
+  yes: checkpoints/ResNet_4k/1/model/model_50
+  no:  checkpoints/ResNet_512/2/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/2/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/ResNet_512/6/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/6/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/ResNet_512/4/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/4/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/Pool_wide_deep_4k/5/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/5/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/Pool_wide_deep_4k/3/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/3/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/Pool_wide_deep_4k/6/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/6/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/Pool_wide_deep_4k/1/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/1/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/Pool_wide_deep_512/5/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/5/model/model_50 does not match ByteResNet: missing [')
+  no:  checkpoints/Pool_wide_deep_512/3/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/3/model/model_50 does not match ByteResNet: missing [')
+  no:  checkpoints/Pool_wide_deep_512/1/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/1/model/model_50 does not match ByteResNet: missing [')
+  no:  checkpoints/ResNet_4k/6/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_4k/6/model/model_50 does not match ByteResNet: missing [], unexpec)
+  no:  checkpoints/Pool_wide_deep_512/2/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/2/model/model_50 does not match ByteResNet: missing [')
+  no:  checkpoints/ResNet_4k/4/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_4k/4/model/model_50 does not match ByteResNet: missing [], unexpec)
+  no:  checkpoints/ResNet_4k/2/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_4k/2/model/model_50 does not match ByteResNet: missing [], unexpec)
+  no:  checkpoints/Pool_wide_deep_4k/2/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/2/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/Pool_wide_deep_512/4/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/4/model/model_50 does not match ByteResNet: missing [')
+  no:  checkpoints/Pool_wide_deep_4k/4/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_4k/4/model/model_50 does not match ByteResNet: missing ['C)
+  no:  checkpoints/ResNet_512/1/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/1/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/ResNet_512/3/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/3/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/ResNet_512/5/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/ResNet_512/5/model/model_50 does not match ByteResNet: missing ['CL1_.bia)
+  no:  checkpoints/Pool_wide_deep_512/6/model/model_50 (ValueError: data/external/byteresnet/extracted/checkpoints/Pool_wide_deep_512/6/model/model_50 does not match ByteResNet: missing [')
+checkpoint: checkpoints/ResNet_4k/1/model/model_50
+
+==> [2026-12-02 23:09:53] logits for val_a, val_b, test and the probes (GPU) -> results/runs/byteresnet_pre/
+2026-12-02 23:09:56 | INFO    | run byteresnet_pre | external pretrained byteresnet | dataset fft75_4096_s1_v1 | config results/runs/byteresnet_pre/config.yaml
+2026-12-02 23:09:56 | INFO    | sha256 of data/external/byteresnet/extracted/checkpoints/ResNet_4k/1/model/model_50
+2026-12-02 23:09:59 | INFO    | loaded data/external/byteresnet/extracted/checkpoints/ResNet_4k/1/model/model_50 (sha256 356af33731b5547ec88734e5e1471c02116c11f269203d4f96bd660e0af08bad), 11,777,067 parameters, on cuda; weights copied to results/runs/byteresnet_pre/best.pt
+2026-12-02 23:10:33 | INFO    | val_a: 65,536 / 150,000 blocks (1932 blocks/s)
+2026-12-02 23:11:06 | INFO    | val_a: 131,072 / 150,000 blocks (1958 blocks/s)
+2026-12-02 23:11:16 | INFO    | val_a: 150,000 / 150,000 blocks (1960 blocks/s)
+2026-12-02 23:12:05 | INFO    | val_b: 65,536 / 150,000 blocks (1341 blocks/s)
+2026-12-02 23:12:57 | INFO    | val_b: 131,072 / 150,000 blocks (1291 blocks/s)
+2026-12-02 23:13:07 | INFO    | val_b: 150,000 / 150,000 blocks (1349 blocks/s)
+2026-12-02 23:13:40 | INFO    | test: 65,536 / 768,000 blocks (1967 blocks/s)
+2026-12-02 23:14:13 | INFO    | test: 131,072 / 768,000 blocks (1970 blocks/s)
+2026-12-02 23:14:47 | INFO    | test: 196,608 / 768,000 blocks (1971 blocks/s)
+2026-12-02 23:15:20 | INFO    | test: 262,144 / 768,000 blocks (1971 blocks/s)
+2026-12-02 23:15:53 | INFO    | test: 327,680 / 768,000 blocks (1971 blocks/s)
+2026-12-02 23:16:26 | INFO    | test: 393,216 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:17:00 | INFO    | test: 458,752 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:17:33 | INFO    | test: 524,288 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:18:06 | INFO    | test: 589,824 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:18:39 | INFO    | test: 655,360 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:19:13 | INFO    | test: 720,896 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:19:36 | INFO    | test: 768,000 / 768,000 blocks (1972 blocks/s)
+2026-12-02 23:19:47 | INFO    | ood_aes_ctr: 20,000 / 20,000 blocks (1971 blocks/s)
+2026-12-02 23:19:57 | INFO    | ood_random: 20,000 / 20,000 blocks (1973 blocks/s)
+2026-12-02 23:19:57 | INFO    | saved logits for val_a, val_b, test, ood_aes_ctr, ood_random to results/runs/byteresnet_pre
+2026-12-02 23:19:57 | INFO    | byteresnet_pre test accuracy 0.8205 (published 0.8210) | macro-F1 0.8245
+2026-12-02 23:19:57 | INFO    | byteresnet_pre done -> results/runs/byteresnet_pre
+
+==> [2026-12-02 23:19:58] trust analysis, summary, paper figures and tables
+2026-12-02 23:20:01 | INFO    | byteresnet_pre: temperature 1.2135 fitted on val_a
+2026-12-02 23:20:05 | INFO    | byteresnet_pre: official_train duplicates 15,942 | accuracy all / duplicated / without 0.8205 / 0.8699 / 0.8195 | ECE (TS) 0.0037 / 0.0142 / 0.0039
+2026-12-02 23:20:05 | INFO    | byteresnet_pre: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.8205 / 0.8129 / 0.8206 | ECE (TS) 0.0037 / 0.0249 / 0.0039
+2026-12-02 23:20:06 | INFO    | byteresnet_pre: LTT 95% on val_b over 994 val_a confidence quantiles: threshold 0.4737 | accuracy of answers val_a / val_b / test 0.9510 / 0.9512 / 0.9509 | test coverage 0.8269
+2026-12-02 23:20:06 | INFO    | byteresnet_pre: LTT 99% on val_b over 994 val_a confidence quantiles: threshold 0.7876 | accuracy of answers val_a / val_b / test 0.9905 / 0.9906 / 0.9905 | test coverage 0.7447
+2026-12-02 23:20:19 | INFO    | byteresnet_pre: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3534): LTT 0.95 labels 36,658, accuracy of answers 0.8237
+2026-12-02 23:20:19 | INFO    | byteresnet_pre: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3534): LTT 0.99 labels 22,795, accuracy of answers 0.9666
+2026-12-02 23:20:22 | INFO    | byteresnet_pre: ood_aes_ctr AUROC msp 0.9394, entropy 0.9297, energy 0.8035, byte entropy 0.9113
+2026-12-02 23:20:24 | INFO    | byteresnet_pre: ood_random AUROC msp 0.9397, entropy 0.9299, energy 0.8032, byte entropy 0.9113
+2026-12-02 23:20:24 | INFO    | byteresnet_pre | ECE 0.0171 -> 0.0037 | coverage at 99% target 0.745 (accuracy 0.9905) | aps@0.95 coverage 0.9508, mean size 3.51
+2026-12-02 23:20:24 | INFO    | summary of 5 runs written to results/summary
+| model | runs | accuracy | macro_f1 | ece | ece_ts | nll_ts | aurc | coverage_at_95 | coverage_at_99 | aps95_coverage | aps95_set_size | auroc_aes | auroc_random | params | size_mb | train_min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| byteresnet | 1 | 0.8205 | 0.8245 | 0.0171 | 0.0037 | 0.5517 | 0.0223 | 0.8269 | 0.7447 | 0.9508 | 3.5076 | 0.9394 | 0.9397 | 11,777,067 | 47.2 | – |
+| cnn_m | 2 | 0.7867 ± 0.0008 | 0.7886 ± 0.0012 | 0.0198 ± 0.0141 | 0.0052 ± 0.0001 | 0.6920 ± 0.0009 | 0.0319 ± 0.0004 | 0.7774 ± 0.0014 | 0.6893 ± 0.0034 | 0.9506 ± 0.0000 | 4.4959 ± 0.1145 | 0.9299 ± 0.0007 | 0.9300 ± 0.0009 | 582,347 | 2.3 | 42.0 ± 8.1 |
+| lgbm | 1 | 0.7217 | 0.7254 | 0.0113 | 0.0113 | 0.9631 | 0.0542 | 0.6895 | 0.5905 | 0.9506 | 6.8825 | 0.9095 | 0.9096 | – | 455.7 | 101.1 |
+| transformer | 1 | 0.7962 | 0.7997 | 0.0248 | 0.0021 | 0.6483 | 0.0289 | 0.7902 | 0.7056 | 0.9503 | 4.1208 | 0.9360 | 0.9367 | 909,899 | 3.7 | 78.0 |
+
+2026-12-02 23:20:27 | INFO    | figure reliability    -> paper/figures/reliability.svg
+2026-12-02 23:20:27 | INFO    | figure risk_coverage  -> paper/figures/risk_coverage.svg
+2026-12-02 23:20:28 | INFO    | figure per_class_f1   -> paper/figures/per_class_f1.svg
+2026-12-02 23:20:29 | INFO    | figure entropy        -> paper/figures/entropy.svg
+2026-12-02 23:20:29 | INFO    | figure capacity       skipped (inputs not available yet)
+2026-12-02 23:20:29 | INFO    | figure shap           skipped (inputs not available yet)
+2026-12-02 23:20:29 | INFO    | figure disk_map       -> paper/figures/disk_map.svg
+2026-12-02 23:20:29 | INFO    | table  dataset        -> paper/tables/dataset.md
+2026-12-02 23:20:29 | INFO    | table  leakage        -> paper/tables/leakage.md
+2026-12-02 23:20:30 | INFO    | table  duplicates     -> paper/tables/duplicates.md
+2026-12-02 23:20:30 | INFO    | table  main_results   -> paper/tables/main_results.md
+2026-12-02 23:20:30 | INFO    | table  calibration    -> paper/tables/calibration.md
+2026-12-02 23:20:30 | INFO    | table  selective      -> paper/tables/selective.md
+2026-12-02 23:20:30 | INFO    | table  violations     -> paper/tables/violations.md
+2026-12-02 23:20:30 | INFO    | table  conformal      -> paper/tables/conformal.md
+2026-12-02 23:20:30 | INFO    | table  ood            -> paper/tables/ood.md
+2026-12-02 23:20:30 | INFO    | table  case_study     -> paper/tables/case_study.md
+2026-12-02 23:20:30 | INFO    | table  recalibration  -> paper/tables/recalibration.md
+
+ByteResNet finished: results/runs/byteresnet_pre/ (log: results/logs/byteresnet.log)
+
+==> [2026-12-02 23:20:30] LightGBM seeds 1 and 2 on the CPUs in the background (results/logs/lgbm.out)
+
+==> [2026-12-02 23:20:30] extra seeds on the GPU
+2026-12-02 23:20:32 | INFO    | run cnn_m_s2 | dataset fft75_4096_s1_v1 (75 classes) | git None
+2026-12-02 23:20:35 | INFO    | cnn on cuda: 582,347 parameters
+2026-12-02 23:20:36 | INFO    | train 1,500,000 blocks | val_a 150,000 blocks | 6.3 GB kept on cuda
+2026-12-02 23:20:54 | INFO    | resumed after epoch 7 (best val_a acc 0.7716 at epoch 6)
+2026-12-02 23:21:58 | INFO    | epoch 8 step 500/2929 | loss 0.6997 | acc 0.7833 | lr 1.78e-03 | 4012 blocks/s | epoch eta 5.2 min
+2026-12-02 23:22:49 | INFO    | epoch 8 step 1000/2929 | loss 0.7026 | acc 0.7828 | lr 1.77e-03 | 4437 blocks/s | epoch eta 3.7 min
+2026-12-02 23:23:25 | INFO    | epoch 8 step 1500/2929 | loss 0.7052 | acc 0.7821 | lr 1.76e-03 | 5087 blocks/s | epoch eta 2.4 min
+2026-12-02 23:23:58 | INFO    | epoch 8 step 2000/2929 | loss 0.7067 | acc 0.7817 | lr 1.75e-03 | 5557 blocks/s | epoch eta 1.4 min
+2026-12-02 23:24:31 | INFO    | epoch 8 step 2500/2929 | loss 0.7083 | acc 0.7812 | lr 1.74e-03 | 5883 blocks/s | epoch eta 0.6 min
+2026-12-02 23:25:11 | INFO    | epoch 8/30 | train loss 0.7092 acc 0.7811 | val_a loss 0.7439 acc 0.7734 (best) | 257s
+2026-12-02 23:25:44 | INFO    | epoch 9 step 500/2929 | loss 0.6904 | acc 0.7855 | lr 1.71e-03 | 7679 blocks/s | epoch eta 2.7 min
+2026-12-02 23:26:18 | INFO    | epoch 9 step 1000/2929 | loss 0.6918 | acc 0.7853 | lr 1.70e-03 | 7680 blocks/s | epoch eta 2.1 min
+2026-12-02 23:26:51 | INFO    | epoch 9 step 1500/2929 | loss 0.6933 | acc 0.7851 | lr 1.69e-03 | 7680 blocks/s | epoch eta 1.6 min
+2026-12-02 23:27:24 | INFO    | epoch 9 step 2000/2929 | loss 0.6965 | acc 0.7842 | lr 1.67e-03 | 7680 blocks/s | epoch eta 1.0 min
+2026-12-02 23:27:58 | INFO    | epoch 9 step 2500/2929 | loss 0.6985 | acc 0.7839 | lr 1.66e-03 | 7680 blocks/s | epoch eta 0.5 min
+2026-12-02 23:28:35 | INFO    | epoch 9/30 | train loss 0.7000 acc 0.7834 | val_a loss 0.7313 acc 0.7738 (best) | 204s
+2026-12-02 23:29:09 | INFO    | epoch 10 step 500/2929 | loss 0.6791 | acc 0.7894 | lr 1.63e-03 | 7686 blocks/s | epoch eta 2.7 min
+2026-12-02 23:29:42 | INFO    | epoch 10 step 1000/2929 | loss 0.6823 | acc 0.7883 | lr 1.62e-03 | 7682 blocks/s | epoch eta 2.1 min
+2026-12-02 23:30:16 | INFO    | epoch 10 step 1500/2929 | loss 0.6859 | acc 0.7873 | lr 1.60e-03 | 7680 blocks/s | epoch eta 1.6 min
+2026-12-02 23:30:49 | INFO    | epoch 10 step 2000/2929 | loss 0.6883 | acc 0.7866 | lr 1.59e-03 | 7680 blocks/s | epoch eta 1.0 min
+2026-12-02 23:31:22 | INFO    | epoch 10 step 2500/2929 | loss 0.6903 | acc 0.7860 | lr 1.57e-03 | 7679 blocks/s | epoch eta 0.5 min
+2026-12-02 23:32:00 | INFO    | epoch 10/30 | train loss 0.6910 acc 0.7858 | val_a loss 0.7213 acc 0.7781 (best) | 204s
+2026-12-02 23:32:33 | INFO    | epoch 11 step 500/2929 | loss 0.6730 | acc 0.7905 | lr 1.55e-03 | 7675 blocks/s | epoch eta 2.7 min
+2026-12-02 23:33:07 | INFO    | epoch 11 step 1000/2929 | loss 0.6756 | acc 0.7899 | lr 1.53e-03 | 7677 blocks/s | epoch eta 2.1 min
+2026-12-02 23:33:40 | INFO    | epoch 11 step 1500/2929 | loss 0.6774 | acc 0.7896 | lr 1.51e-03 | 7679 blocks/s | epoch eta 1.6 min
+2026-12-02 23:34:13 | INFO    | epoch 11 step 2000/2929 | loss 0.6796 | acc 0.7890 | lr 1.50e-03 | 7680 blocks/s | epoch eta 1.0 min
+2026-12-02 23:34:47 | INFO    | epoch 11 step 2500/2929 | loss 0.6806 | acc 0.7887 | lr 1.48e-03 | 7681 blocks/s | epoch eta 0.5 min
+2026-12-02 23:35:25 | INFO    | epoch 11/30 | train loss 0.6822 acc 0.7883 | val_a loss 0.7267 acc 0.7760 | 204s
+2026-12-02 23:35:58 | INFO    | epoch 12 step 500/2929 | loss 0.6597 | acc 0.7931 | lr 1.45e-03 | 7682 blocks/s | epoch eta 2.7 min
+2026-12-02 23:36:31 | INFO    | epoch 12 step 1000/2929 | loss 0.6620 | acc 0.7935 | lr 1.44e-03 | 7680 blocks/s | epoch eta 2.1 min
+2026-12-02 23:37:05 | INFO    | epoch 12 step 1500/2929 | loss 0.6643 | acc 0.7929 | lr 1.42e-03 | 7680 blocks/s | epoch eta 1.6 min
+2026-12-02 23:37:38 | INFO    | epoch 12 step 2000/2929 | loss 0.6674 | acc 0.7921 | lr 1.40e-03 | 7681 blocks/s | epoch eta 1.0 min
+2026-12-02 23:38:11 | INFO    | epoch 12 step 2500/2929 | loss 0.6696 | acc 0.7914 | lr 1.38e-03 | 7680 blocks/s | epoch eta 0.5 min
+2026-12-02 23:38:49 | INFO    | epoch 12/30 | train loss 0.6711 acc 0.7910 | val_a loss 0.7263 acc 0.7787 (best) | 204s
+2026-12-02 23:39:22 | INFO    | epoch 13 step 500/2929 | loss 0.6505 | acc 0.7963 | lr 1.35e-03 | 7680 blocks/s | epoch eta 2.7 min
+2026-12-02 23:39:56 | INFO    | epoch 13 step 1000/2929 | loss 0.6527 | acc 0.7957 | lr 1.34e-03 | 7683 blocks/s | epoch eta 2.1 min
+2026-12-02 23:40:29 | INFO    | epoch 13 step 1500/2929 | loss 0.6559 | acc 0.7946 | lr 1.32e-03 | 7683 blocks/s | epoch eta 1.6 min
+2026-12-02 23:41:02 | INFO    | epoch 13 step 2000/2929 | loss 0.6584 | acc 0.7940 | lr 1.30e-03 | 7683 blocks/s | epoch eta 1.0 min
+2026-12-02 23:41:36 | INFO    | epoch 13 step 2500/2929 | loss 0.6607 | acc 0.7934 | lr 1.28e-03 | 7683 blocks/s | epoch eta 0.5 min
+2026-12-02 23:42:14 | INFO    | epoch 13/30 | train loss 0.6616 acc 0.7931 | val_a loss 0.7102 acc 0.7808 (best) | 204s
+2026-12-02 23:42:47 | INFO    | epoch 14 step 500/2929 | loss 0.6355 | acc 0.8007 | lr 1.25e-03 | 7678 blocks/s | epoch eta 2.7 min
+2026-12-02 23:43:20 | INFO    | epoch 14 step 1000/2929 | loss 0.6422 | acc 0.7988 | lr 1.23e-03 | 7682 blocks/s | epoch eta 2.1 min
+2026-12-02 23:43:54 | INFO    | epoch 14 step 1500/2929 | loss 0.6457 | acc 0.7978 | lr 1.21e-03 | 7683 blocks/s | epoch eta 1.6 min
+2026-12-02 23:44:27 | INFO    | epoch 14 step 2000/2929 | loss 0.6476 | acc 0.7970 | lr 1.20e-03 | 7683 blocks/s | epoch eta 1.0 min
+2026-12-02 23:45:00 | INFO    | epoch 14 step 2500/2929 | loss 0.6509 | acc 0.7962 | lr 1.18e-03 | 7682 blocks/s | epoch eta 0.5 min
+2026-12-02 23:45:38 | INFO    | epoch 14/30 | train loss 0.6522 acc 0.7958 | val_a loss 0.6998 acc 0.7848 (best) | 204s
+2026-12-02 23:46:11 | INFO    | epoch 15 step 500/2929 | loss 0.6284 | acc 0.8021 | lr 1.14e-03 | 7678 blocks/s | epoch eta 2.7 min
+2026-12-02 23:46:45 | INFO    | epoch 15 step 1000/2929 | loss 0.6338 | acc 0.8006 | lr 1.13e-03 | 7681 blocks/s | epoch eta 2.1 min
+2026-12-02 23:47:18 | INFO    | epoch 15 step 1500/2929 | loss 0.6363 | acc 0.7998 | lr 1.11e-03 | 7681 blocks/s | epoch eta 1.6 min
+2026-12-02 23:47:51 | INFO    | epoch 15 step 2000/2929 | loss 0.6384 | acc 0.7992 | lr 1.09e-03 | 7681 blocks/s | epoch eta 1.0 min
+2026-12-02 23:48:25 | INFO    | epoch 15 step 2500/2929 | loss 0.6406 | acc 0.7986 | lr 1.07e-03 | 7681 blocks/s | epoch eta 0.5 min
+2026-12-02 23:49:03 | INFO    | epoch 15/30 | train loss 0.6422 acc 0.7982 | val_a loss 0.7016 acc 0.7832 | 204s
+2026-12-02 23:49:36 | INFO    | epoch 16 step 500/2929 | loss 0.6168 | acc 0.8054 | lr 1.04e-03 | 7680 blocks/s | epoch eta 2.7 min
+2026-12-02 23:50:09 | INFO    | epoch 16 step 1000/2929 | loss 0.6227 | acc 0.8039 | lr 1.02e-03 | 7682 blocks/s | epoch eta 2.1 min
+2026-12-02 23:50:43 | INFO    | epoch 16 step 1500/2929 | loss 0.6253 | acc 0.8030 | lr 9.99e-04 | 7682 blocks/s | epoch eta 1.6 min
+2026-12-02 23:51:16 | INFO    | epoch 16 step 2000/2929 | loss 0.6279 | acc 0.8023 | lr 9.80e-04 | 7684 blocks/s | epoch eta 1.0 min
+2026-12-02 23:51:49 | INFO    | epoch 16 step 2500/2929 | loss 0.6299 | acc 0.8019 | lr 9.62e-04 | 7684 blocks/s | epoch eta 0.5 min
+2026-12-02 23:52:27 | INFO    | epoch 16/30 | train loss 0.6317 acc 0.8014 | val_a loss 0.6897 acc 0.7873 (best) | 204s
+2026-12-02 23:53:00 | INFO    | epoch 17 step 500/2929 | loss 0.6065 | acc 0.8079 | lr 9.27e-04 | 7691 blocks/s | epoch eta 2.7 min
+2026-12-02 23:53:34 | INFO    | epoch 17 step 1000/2929 | loss 0.6112 | acc 0.8068 | lr 9.09e-04 | 7689 blocks/s | epoch eta 2.1 min
+2026-12-02 23:54:07 | INFO    | epoch 17 step 1500/2929 | loss 0.6154 | acc 0.8057 | lr 8.91e-04 | 7687 blocks/s | epoch eta 1.6 min
+2026-12-02 23:54:40 | INFO    | epoch 17 step 2000/2929 | loss 0.6169 | acc 0.8053 | lr 8.72e-04 | 7687 blocks/s | epoch eta 1.0 min
+2026-12-02 23:55:14 | INFO    | epoch 17 step 2500/2929 | loss 0.6192 | acc 0.8046 | lr 8.54e-04 | 7687 blocks/s | epoch eta 0.5 min
+2026-12-02 23:55:51 | INFO    | epoch 17/30 | train loss 0.6200 acc 0.8043 | val_a loss 0.6963 acc 0.7864 | 204s
+2026-12-02 23:56:25 | INFO    | epoch 18 step 500/2929 | loss 0.5931 | acc 0.8130 | lr 8.20e-04 | 7698 blocks/s | epoch eta 2.7 min
+2026-12-02 23:56:58 | INFO    | epoch 18 step 1000/2929 | loss 0.5966 | acc 0.8117 | lr 8.02e-04 | 7694 blocks/s | epoch eta 2.1 min
+2026-12-02 23:57:31 | INFO    | epoch 18 step 1500/2929 | loss 0.5995 | acc 0.8106 | lr 7.84e-04 | 7691 blocks/s | epoch eta 1.6 min
+2026-12-02 23:58:05 | INFO    | epoch 18 step 2000/2929 | loss 0.6024 | acc 0.8097 | lr 7.66e-04 | 7689 blocks/s | epoch eta 1.0 min
+2026-12-02 23:58:38 | INFO    | epoch 18 step 2500/2929 | loss 0.6052 | acc 0.8087 | lr 7.48e-04 | 7688 blocks/s | epoch eta 0.5 min
+2026-12-02 23:59:16 | INFO    | epoch 18/30 | train loss 0.6069 acc 0.8082 | val_a loss 0.6883 acc 0.7874 (best) | 204s
+2026-12-02 23:59:49 | INFO    | epoch 19 step 500/2929 | loss 0.5778 | acc 0.8169 | lr 7.15e-04 | 7683 blocks/s | epoch eta 2.7 min
+2026-12-03 00:00:22 | INFO    | epoch 19 step 1000/2929 | loss 0.5825 | acc 0.8154 | lr 6.97e-04 | 7682 blocks/s | epoch eta 2.1 min
+2026-12-03 00:00:56 | INFO    | epoch 19 step 1500/2929 | loss 0.5847 | acc 0.8149 | lr 6.79e-04 | 7682 blocks/s | epoch eta 1.6 min
+2026-12-03 00:01:29 | INFO    | epoch 19 step 2000/2929 | loss 0.5879 | acc 0.8137 | lr 6.62e-04 | 7683 blocks/s | epoch eta 1.0 min
+2026-12-03 00:02:02 | INFO    | epoch 19 step 2500/2929 | loss 0.5910 | acc 0.8127 | lr 6.45e-04 | 7683 blocks/s | epoch eta 0.5 min
+2026-12-03 00:02:40 | INFO    | epoch 19/30 | train loss 0.5935 acc 0.8120 | val_a loss 0.6908 acc 0.7865 | 204s
+2026-12-03 00:03:13 | INFO    | epoch 20 step 500/2929 | loss 0.5608 | acc 0.8211 | lr 6.13e-04 | 7683 blocks/s | epoch eta 2.7 min
+2026-12-03 00:03:47 | INFO    | epoch 20 step 1000/2929 | loss 0.5676 | acc 0.8190 | lr 5.96e-04 | 7685 blocks/s | epoch eta 2.1 min
+2026-12-03 00:04:20 | INFO    | epoch 20 step 1500/2929 | loss 0.5717 | acc 0.8180 | lr 5.79e-04 | 7686 blocks/s | epoch eta 1.6 min
+2026-12-03 00:04:53 | INFO    | epoch 20 step 2000/2929 | loss 0.5741 | acc 0.8174 | lr 5.62e-04 | 7687 blocks/s | epoch eta 1.0 min
+2026-12-03 00:05:27 | INFO    | epoch 20 step 2500/2929 | loss 0.5763 | acc 0.8168 | lr 5.46e-04 | 7686 blocks/s | epoch eta 0.5 min
+2026-12-03 00:06:04 | INFO    | epoch 20/30 | train loss 0.5784 acc 0.8162 | val_a loss 0.6875 acc 0.7875 (best) | 204s
+2026-12-03 00:06:38 | INFO    | epoch 21 step 500/2929 | loss 0.5445 | acc 0.8265 | lr 5.15e-04 | 7695 blocks/s | epoch eta 2.7 min
+2026-12-03 00:07:11 | INFO    | epoch 21 step 1000/2929 | loss 0.5492 | acc 0.8248 | lr 4.99e-04 | 7691 blocks/s | epoch eta 2.1 min
+2026-12-03 00:07:44 | INFO    | epoch 21 step 1500/2929 | loss 0.5545 | acc 0.8234 | lr 4.83e-04 | 7689 blocks/s | epoch eta 1.6 min
+2026-12-03 00:08:18 | INFO    | epoch 21 step 2000/2929 | loss 0.5576 | acc 0.8225 | lr 4.68e-04 | 7690 blocks/s | epoch eta 1.0 min
+2026-12-03 00:08:51 | INFO    | epoch 21 step 2500/2929 | loss 0.5609 | acc 0.8217 | lr 4.52e-04 | 7689 blocks/s | epoch eta 0.5 min
+2026-12-03 00:09:29 | INFO    | epoch 21/30 | train loss 0.5622 acc 0.8212 | val_a loss 0.6900 acc 0.7876 (best) | 204s
+2026-12-03 00:10:02 | INFO    | epoch 22 step 500/2929 | loss 0.5286 | acc 0.8317 | lr 4.24e-04 | 7690 blocks/s | epoch eta 2.7 min
+2026-12-03 00:10:35 | INFO    | epoch 22 step 1000/2929 | loss 0.5341 | acc 0.8301 | lr 4.09e-04 | 7689 blocks/s | epoch eta 2.1 min
+2026-12-03 00:11:09 | INFO    | epoch 22 step 1500/2929 | loss 0.5400 | acc 0.8281 | lr 3.94e-04 | 7689 blocks/s | epoch eta 1.6 min
+2026-12-03 00:11:42 | INFO    | epoch 22 step 2000/2929 | loss 0.5415 | acc 0.8276 | lr 3.79e-04 | 7690 blocks/s | epoch eta 1.0 min
+2026-12-03 00:12:15 | INFO    | epoch 22 step 2500/2929 | loss 0.5439 | acc 0.8267 | lr 3.65e-04 | 7690 blocks/s | epoch eta 0.5 min
+2026-12-03 00:12:53 | INFO    | epoch 22/30 | train loss 0.5452 acc 0.8263 | val_a loss 0.6951 acc 0.7881 (best) | 204s
+2026-12-03 00:13:26 | INFO    | epoch 23 step 500/2929 | loss 0.5123 | acc 0.8367 | lr 3.39e-04 | 7681 blocks/s | epoch eta 2.7 min
+2026-12-03 00:14:00 | INFO    | epoch 23 step 1000/2929 | loss 0.5176 | acc 0.8348 | lr 3.25e-04 | 7683 blocks/s | epoch eta 2.1 min
+2026-12-03 00:14:33 | INFO    | epoch 23 step 1500/2929 | loss 0.5208 | acc 0.8339 | lr 3.11e-04 | 7684 blocks/s | epoch eta 1.6 min
+2026-12-03 00:15:06 | INFO    | epoch 23 step 2000/2929 | loss 0.5230 | acc 0.8332 | lr 2.98e-04 | 7686 blocks/s | epoch eta 1.0 min
+2026-12-03 00:15:40 | INFO    | epoch 23 step 2500/2929 | loss 0.5249 | acc 0.8325 | lr 2.85e-04 | 7687 blocks/s | epoch eta 0.5 min
+2026-12-03 00:16:17 | INFO    | epoch 23/30 | train loss 0.5267 acc 0.8319 | val_a loss 0.6971 acc 0.7882 (best) | 204s
+2026-12-03 00:16:51 | INFO    | epoch 24 step 500/2929 | loss 0.4948 | acc 0.8433 | lr 2.61e-04 | 7681 blocks/s | epoch eta 2.7 min
+2026-12-03 00:17:24 | INFO    | epoch 24 step 1000/2929 | loss 0.4997 | acc 0.8407 | lr 2.49e-04 | 7683 blocks/s | epoch eta 2.1 min
+2026-12-03 00:17:57 | INFO    | epoch 24 step 1500/2929 | loss 0.5030 | acc 0.8396 | lr 2.37e-04 | 7686 blocks/s | epoch eta 1.6 min
+2026-12-03 00:18:31 | INFO    | epoch 24 step 2000/2929 | loss 0.5049 | acc 0.8389 | lr 2.25e-04 | 7687 blocks/s | epoch eta 1.0 min
+2026-12-03 00:19:04 | INFO    | epoch 24 step 2500/2929 | loss 0.5071 | acc 0.8382 | lr 2.14e-04 | 7688 blocks/s | epoch eta 0.5 min
+2026-12-03 00:19:42 | INFO    | epoch 24/30 | train loss 0.5087 acc 0.8376 | val_a loss 0.7072 acc 0.7865 | 204s
+2026-12-03 00:20:15 | INFO    | epoch 25 step 500/2929 | loss 0.4790 | acc 0.8478 | lr 1.93e-04 | 7689 blocks/s | epoch eta 2.7 min
+2026-12-03 00:20:48 | INFO    | epoch 25 step 1000/2929 | loss 0.4827 | acc 0.8465 | lr 1.82e-04 | 7690 blocks/s | epoch eta 2.1 min
+2026-12-03 00:21:22 | INFO    | epoch 25 step 1500/2929 | loss 0.4856 | acc 0.8455 | lr 1.72e-04 | 7693 blocks/s | epoch eta 1.6 min
+2026-12-03 00:21:55 | INFO    | epoch 25 step 2000/2929 | loss 0.4879 | acc 0.8446 | lr 1.61e-04 | 7691 blocks/s | epoch eta 1.0 min
+2026-12-03 00:22:28 | INFO    | epoch 25 step 2500/2929 | loss 0.4898 | acc 0.8438 | lr 1.51e-04 | 7691 blocks/s | epoch eta 0.5 min
+2026-12-03 00:23:06 | INFO    | epoch 25/30 | train loss 0.4913 acc 0.8433 | val_a loss 0.7118 acc 0.7873 | 204s
+2026-12-03 00:23:39 | INFO    | epoch 26 step 500/2929 | loss 0.4676 | acc 0.8512 | lr 1.34e-04 | 7683 blocks/s | epoch eta 2.7 min
+2026-12-03 00:24:13 | INFO    | epoch 26 step 1000/2929 | loss 0.4696 | acc 0.8505 | lr 1.25e-04 | 7686 blocks/s | epoch eta 2.1 min
+2026-12-03 00:24:46 | INFO    | epoch 26 step 1500/2929 | loss 0.4715 | acc 0.8497 | lr 1.16e-04 | 7687 blocks/s | epoch eta 1.6 min
+2026-12-03 00:25:19 | INFO    | epoch 26 step 2000/2929 | loss 0.4740 | acc 0.8490 | lr 1.07e-04 | 7687 blocks/s | epoch eta 1.0 min
+2026-12-03 00:25:53 | INFO    | epoch 26 step 2500/2929 | loss 0.4748 | acc 0.8487 | lr 9.92e-05 | 7688 blocks/s | epoch eta 0.5 min
+2026-12-03 00:26:30 | INFO    | epoch 26/30 | train loss 0.4755 acc 0.8484 | val_a loss 0.7189 acc 0.7862 | 204s
+2026-12-03 00:27:04 | INFO    | epoch 27 step 500/2929 | loss 0.4590 | acc 0.8541 | lr 8.48e-05 | 7689 blocks/s | epoch eta 2.7 min
+2026-12-03 00:27:37 | INFO    | epoch 27 step 1000/2929 | loss 0.4582 | acc 0.8542 | lr 7.75e-05 | 7689 blocks/s | epoch eta 2.1 min
+2026-12-03 00:28:10 | INFO    | epoch 27 step 1500/2929 | loss 0.4604 | acc 0.8536 | lr 7.05e-05 | 7688 blocks/s | epoch eta 1.6 min
+2026-12-03 00:28:44 | INFO    | epoch 27 step 2000/2929 | loss 0.4611 | acc 0.8533 | lr 6.39e-05 | 7688 blocks/s | epoch eta 1.0 min
+2026-12-03 00:29:17 | INFO    | epoch 27 step 2500/2929 | loss 0.4617 | acc 0.8530 | lr 5.75e-05 | 7687 blocks/s | epoch eta 0.5 min
+2026-12-03 00:29:55 | INFO    | epoch 27/30 | train loss 0.4623 acc 0.8528 | val_a loss 0.7248 acc 0.7862 | 204s
+2026-12-03 00:30:28 | INFO    | epoch 28 step 500/2929 | loss 0.4484 | acc 0.8574 | lr 4.66e-05 | 7674 blocks/s | epoch eta 2.7 min
+2026-12-03 00:31:01 | INFO    | epoch 28 step 1000/2929 | loss 0.4493 | acc 0.8573 | lr 4.12e-05 | 7683 blocks/s | epoch eta 2.1 min
+2026-12-03 00:31:35 | INFO    | epoch 28 step 1500/2929 | loss 0.4502 | acc 0.8570 | lr 3.61e-05 | 7684 blocks/s | epoch eta 1.6 min
+2026-12-03 00:32:08 | INFO    | epoch 28 step 2000/2929 | loss 0.4510 | acc 0.8569 | lr 3.13e-05 | 7686 blocks/s | epoch eta 1.0 min
+2026-12-03 00:32:41 | INFO    | epoch 28 step 2500/2929 | loss 0.4516 | acc 0.8566 | lr 2.69e-05 | 7687 blocks/s | epoch eta 0.5 min
+2026-12-03 00:33:19 | INFO    | epoch 28/30 | train loss 0.4520 acc 0.8564 | val_a loss 0.7284 acc 0.7859 | 204s
+2026-12-03 00:33:19 | INFO    | training ended (early stop) after 28 epochs; best val_a acc 0.7882 at epoch 23
+2026-12-03 00:34:29 | INFO    | saved logits for val_a, val_b, test, ood_aes_ctr, ood_random
+2026-12-03 00:34:30 | INFO    | cnn_m_s2 done | test accuracy 0.7884 | macro-F1 0.7911
+2026-12-03 00:34:33 | INFO    | run transformer_s1 | dataset fft75_4096_s1_v1 (75 classes) | git None
+2026-12-03 00:34:36 | INFO    | transformer on cuda: 909,899 parameters
+2026-12-03 00:34:36 | INFO    | train 1,500,000 blocks | val_a 150,000 blocks | 6.3 GB kept on cuda
+2026-12-03 00:35:45 | INFO    | epoch 1 step 500/2929 | loss 3.4490 | acc 0.2146 | lr 8.55e-05 | 3871 blocks/s | epoch eta 5.4 min
+2026-12-03 00:36:51 | INFO    | epoch 1 step 1000/2929 | loss 2.8702 | acc 0.3265 | lr 1.71e-04 | 3883 blocks/s | epoch eta 4.2 min
+2026-12-03 00:37:57 | INFO    | epoch 1 step 1500/2929 | loss 2.5372 | acc 0.3912 | lr 2.56e-04 | 3887 blocks/s | epoch eta 3.1 min
+2026-12-03 00:39:02 | INFO    | epoch 1 step 2000/2929 | loss 2.3120 | acc 0.4356 | lr 3.42e-04 | 3889 blocks/s | epoch eta 2.0 min
+2026-12-03 00:40:08 | INFO    | epoch 1 step 2500/2929 | loss 2.1501 | acc 0.4675 | lr 4.27e-04 | 3890 blocks/s | epoch eta 0.9 min
+2026-12-03 00:41:23 | INFO    | epoch 1/30 | train loss 2.0409 acc 0.4893 | val_a loss 1.2945 acc 0.6396 (best) | 404s
+2026-12-03 00:42:28 | INFO    | epoch 2 step 500/2929 | loss 1.3172 | acc 0.6365 | lr 5.86e-04 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 00:43:34 | INFO    | epoch 2 step 1000/2929 | loss 1.2891 | acc 0.6427 | lr 6.71e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 00:44:40 | INFO    | epoch 2 step 1500/2929 | loss 1.2644 | acc 0.6476 | lr 7.56e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 00:45:45 | INFO    | epoch 2 step 2000/2929 | loss 1.2409 | acc 0.6527 | lr 8.42e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 00:46:51 | INFO    | epoch 2 step 2500/2929 | loss 1.2193 | acc 0.6574 | lr 9.27e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 00:48:06 | INFO    | epoch 2/30 | train loss 1.2036 acc 0.6608 | val_a loss 1.0420 acc 0.6953 (best) | 403s
+2026-12-03 00:49:11 | INFO    | epoch 3 step 500/2929 | loss 1.0765 | acc 0.6887 | lr 1.00e-03 | 3903 blocks/s | epoch eta 5.3 min
+2026-12-03 00:50:17 | INFO    | epoch 3 step 1000/2929 | loss 1.0643 | acc 0.6917 | lr 1.00e-03 | 3900 blocks/s | epoch eta 4.2 min
+2026-12-03 00:51:23 | INFO    | epoch 3 step 1500/2929 | loss 1.0527 | acc 0.6946 | lr 9.99e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 00:52:29 | INFO    | epoch 3 step 2000/2929 | loss 1.0417 | acc 0.6969 | lr 9.99e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 00:53:34 | INFO    | epoch 3 step 2500/2929 | loss 1.0315 | acc 0.6994 | lr 9.98e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 00:54:49 | INFO    | epoch 3/30 | train loss 1.0238 acc 0.7012 | val_a loss 0.9223 acc 0.7251 (best) | 403s
+2026-12-03 00:55:55 | INFO    | epoch 4 step 500/2929 | loss 0.9509 | acc 0.7187 | lr 9.96e-04 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 00:57:00 | INFO    | epoch 4 step 1000/2929 | loss 0.9459 | acc 0.7200 | lr 9.94e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 00:58:06 | INFO    | epoch 4 step 1500/2929 | loss 0.9410 | acc 0.7214 | lr 9.93e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 00:59:12 | INFO    | epoch 4 step 2000/2929 | loss 0.9347 | acc 0.7227 | lr 9.91e-04 | 3896 blocks/s | epoch eta 2.0 min
+2026-12-03 01:00:17 | INFO    | epoch 4 step 2500/2929 | loss 0.9292 | acc 0.7237 | lr 9.89e-04 | 3896 blocks/s | epoch eta 0.9 min
+2026-12-03 01:01:32 | INFO    | epoch 4/30 | train loss 0.9241 acc 0.7249 | val_a loss 0.8572 acc 0.7400 (best) | 403s
+2026-12-03 01:02:38 | INFO    | epoch 5 step 500/2929 | loss 0.8739 | acc 0.7371 | lr 9.85e-04 | 3895 blocks/s | epoch eta 5.3 min
+2026-12-03 01:03:44 | INFO    | epoch 5 step 1000/2929 | loss 0.8732 | acc 0.7372 | lr 9.83e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 01:04:49 | INFO    | epoch 5 step 1500/2929 | loss 0.8708 | acc 0.7376 | lr 9.80e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 01:05:55 | INFO    | epoch 5 step 2000/2929 | loss 0.8685 | acc 0.7383 | lr 9.78e-04 | 3894 blocks/s | epoch eta 2.0 min
+2026-12-03 01:07:01 | INFO    | epoch 5 step 2500/2929 | loss 0.8648 | acc 0.7393 | lr 9.75e-04 | 3894 blocks/s | epoch eta 0.9 min
+2026-12-03 01:08:15 | INFO    | epoch 5/30 | train loss 0.8621 acc 0.7400 | val_a loss 0.8175 acc 0.7509 (best) | 403s
+2026-12-03 01:09:21 | INFO    | epoch 6 step 500/2929 | loss 0.8250 | acc 0.7488 | lr 9.69e-04 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 01:10:27 | INFO    | epoch 6 step 1000/2929 | loss 0.8264 | acc 0.7487 | lr 9.65e-04 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 01:11:33 | INFO    | epoch 6 step 1500/2929 | loss 0.8255 | acc 0.7489 | lr 9.62e-04 | 3896 blocks/s | epoch eta 3.1 min
+2026-12-03 01:12:38 | INFO    | epoch 6 step 2000/2929 | loss 0.8256 | acc 0.7490 | lr 9.58e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 01:13:44 | INFO    | epoch 6 step 2500/2929 | loss 0.8252 | acc 0.7490 | lr 9.54e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 01:14:59 | INFO    | epoch 6/30 | train loss 0.8246 acc 0.7492 | val_a loss 0.8068 acc 0.7537 (best) | 403s
+2026-12-03 01:16:05 | INFO    | epoch 7 step 500/2929 | loss 0.7992 | acc 0.7542 | lr 9.46e-04 | 3896 blocks/s | epoch eta 5.3 min
+2026-12-03 01:17:10 | INFO    | epoch 7 step 1000/2929 | loss 0.7990 | acc 0.7552 | lr 9.42e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 01:18:16 | INFO    | epoch 7 step 1500/2929 | loss 0.8011 | acc 0.7545 | lr 9.37e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 01:19:22 | INFO    | epoch 7 step 2000/2929 | loss 0.7989 | acc 0.7553 | lr 9.33e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 01:20:27 | INFO    | epoch 7 step 2500/2929 | loss 0.7979 | acc 0.7557 | lr 9.28e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 01:21:42 | INFO    | epoch 7/30 | train loss 0.7975 acc 0.7558 | val_a loss 0.7753 acc 0.7636 (best) | 403s
+2026-12-03 01:22:48 | INFO    | epoch 8 step 500/2929 | loss 0.7746 | acc 0.7617 | lr 9.18e-04 | 3898 blocks/s | epoch eta 5.3 min
+2026-12-03 01:23:54 | INFO    | epoch 8 step 1000/2929 | loss 0.7763 | acc 0.7616 | lr 9.13e-04 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 01:24:59 | INFO    | epoch 8 step 1500/2929 | loss 0.7778 | acc 0.7612 | lr 9.07e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 01:26:05 | INFO    | epoch 8 step 2000/2929 | loss 0.7771 | acc 0.7614 | lr 9.02e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 01:27:11 | INFO    | epoch 8 step 2500/2929 | loss 0.7768 | acc 0.7613 | lr 8.96e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 01:28:25 | INFO    | epoch 8/30 | train loss 0.7763 acc 0.7613 | val_a loss 0.7467 acc 0.7695 (best) | 403s
+2026-12-03 01:29:31 | INFO    | epoch 9 step 500/2929 | loss 0.7550 | acc 0.7672 | lr 8.85e-04 | 3896 blocks/s | epoch eta 5.3 min
+2026-12-03 01:30:37 | INFO    | epoch 9 step 1000/2929 | loss 0.7558 | acc 0.7667 | lr 8.79e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 01:31:43 | INFO    | epoch 9 step 1500/2929 | loss 0.7560 | acc 0.7666 | lr 8.72e-04 | 3894 blocks/s | epoch eta 3.1 min
+2026-12-03 01:32:48 | INFO    | epoch 9 step 2000/2929 | loss 0.7581 | acc 0.7660 | lr 8.66e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 01:33:54 | INFO    | epoch 9 step 2500/2929 | loss 0.7590 | acc 0.7658 | lr 8.59e-04 | 3894 blocks/s | epoch eta 0.9 min
+2026-12-03 01:35:09 | INFO    | epoch 9/30 | train loss 0.7589 acc 0.7658 | val_a loss 0.7463 acc 0.7681 | 403s
+2026-12-03 01:36:15 | INFO    | epoch 10 step 500/2929 | loss 0.7388 | acc 0.7700 | lr 8.47e-04 | 3898 blocks/s | epoch eta 5.3 min
+2026-12-03 01:37:20 | INFO    | epoch 10 step 1000/2929 | loss 0.7417 | acc 0.7694 | lr 8.40e-04 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 01:38:26 | INFO    | epoch 10 step 1500/2929 | loss 0.7426 | acc 0.7696 | lr 8.33e-04 | 3896 blocks/s | epoch eta 3.1 min
+2026-12-03 01:39:32 | INFO    | epoch 10 step 2000/2929 | loss 0.7430 | acc 0.7695 | lr 8.25e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 01:40:38 | INFO    | epoch 10 step 2500/2929 | loss 0.7435 | acc 0.7694 | lr 8.18e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 01:41:52 | INFO    | epoch 10/30 | train loss 0.7429 acc 0.7696 | val_a loss 0.7271 acc 0.7744 (best) | 403s
+2026-12-03 01:42:58 | INFO    | epoch 11 step 500/2929 | loss 0.7199 | acc 0.7748 | lr 8.04e-04 | 3894 blocks/s | epoch eta 5.3 min
+2026-12-03 01:44:04 | INFO    | epoch 11 step 1000/2929 | loss 0.7244 | acc 0.7742 | lr 7.97e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 01:45:09 | INFO    | epoch 11 step 1500/2929 | loss 0.7273 | acc 0.7733 | lr 7.89e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 01:46:15 | INFO    | epoch 11 step 2000/2929 | loss 0.7293 | acc 0.7729 | lr 7.81e-04 | 3894 blocks/s | epoch eta 2.0 min
+2026-12-03 01:47:21 | INFO    | epoch 11 step 2500/2929 | loss 0.7295 | acc 0.7728 | lr 7.73e-04 | 3894 blocks/s | epoch eta 0.9 min
+2026-12-03 01:48:35 | INFO    | epoch 11/30 | train loss 0.7291 acc 0.7731 | val_a loss 0.7346 acc 0.7737 | 403s
+2026-12-03 01:50:03 | INFO    | epoch 12 step 500/2929 | loss 0.7116 | acc 0.7770 | lr 7.58e-04 | 2927 blocks/s | epoch eta 7.1 min
+2026-12-03 01:51:43 | INFO    | epoch 12 step 1000/2929 | loss 0.7136 | acc 0.7767 | lr 7.50e-04 | 2727 blocks/s | epoch eta 6.0 min
+2026-12-03 01:53:24 | INFO    | epoch 12 step 1500/2929 | loss 0.7151 | acc 0.7761 | lr 7.41e-04 | 2662 blocks/s | epoch eta 4.6 min
+2026-12-03 01:55:06 | INFO    | epoch 12 step 2000/2929 | loss 0.7160 | acc 0.7760 | lr 7.33e-04 | 2625 blocks/s | epoch eta 3.0 min
+2026-12-03 01:56:47 | INFO    | epoch 12 step 2500/2929 | loss 0.7165 | acc 0.7760 | lr 7.24e-04 | 2603 blocks/s | epoch eta 1.4 min
+2026-12-03 01:58:37 | INFO    | epoch 12/30 | train loss 0.7169 acc 0.7759 | val_a loss 0.7263 acc 0.7752 (best) | 602s
+2026-12-03 02:00:20 | INFO    | epoch 13 step 500/2929 | loss 0.6950 | acc 0.7820 | lr 7.08e-04 | 2512 blocks/s | epoch eta 8.3 min
+2026-12-03 02:01:58 | INFO    | epoch 13 step 1000/2929 | loss 0.7005 | acc 0.7805 | lr 7.00e-04 | 2554 blocks/s | epoch eta 6.4 min
+2026-12-03 02:03:39 | INFO    | epoch 13 step 1500/2929 | loss 0.7029 | acc 0.7798 | lr 6.91e-04 | 2547 blocks/s | epoch eta 4.8 min
+2026-12-03 02:05:20 | INFO    | epoch 13 step 2000/2929 | loss 0.7033 | acc 0.7797 | lr 6.82e-04 | 2546 blocks/s | epoch eta 3.1 min
+2026-12-03 02:07:00 | INFO    | epoch 13 step 2500/2929 | loss 0.7039 | acc 0.7797 | lr 6.73e-04 | 2546 blocks/s | epoch eta 1.4 min
+2026-12-03 02:08:49 | INFO    | epoch 13/30 | train loss 0.7042 acc 0.7797 | val_a loss 0.7033 acc 0.7808 (best) | 612s
+2026-12-03 02:10:31 | INFO    | epoch 14 step 500/2929 | loss 0.6857 | acc 0.7838 | lr 6.56e-04 | 2510 blocks/s | epoch eta 8.3 min
+2026-12-03 02:12:13 | INFO    | epoch 14 step 1000/2929 | loss 0.6875 | acc 0.7833 | lr 6.47e-04 | 2520 blocks/s | epoch eta 6.5 min
+2026-12-03 02:13:50 | INFO    | epoch 14 step 1500/2929 | loss 0.6902 | acc 0.7826 | lr 6.38e-04 | 2555 blocks/s | epoch eta 4.8 min
+2026-12-03 02:15:30 | INFO    | epoch 14 step 2000/2929 | loss 0.6915 | acc 0.7825 | lr 6.29e-04 | 2555 blocks/s | epoch eta 3.1 min
+2026-12-03 02:17:11 | INFO    | epoch 14 step 2500/2929 | loss 0.6914 | acc 0.7826 | lr 6.19e-04 | 2554 blocks/s | epoch eta 1.4 min
+2026-12-03 02:19:00 | INFO    | epoch 14/30 | train loss 0.6924 acc 0.7823 | val_a loss 0.6959 acc 0.7821 (best) | 610s
+2026-12-03 02:20:41 | INFO    | epoch 15 step 500/2929 | loss 0.6725 | acc 0.7873 | lr 6.02e-04 | 2537 blocks/s | epoch eta 8.2 min
+2026-12-03 02:22:21 | INFO    | epoch 15 step 1000/2929 | loss 0.6755 | acc 0.7866 | lr 5.93e-04 | 2545 blocks/s | epoch eta 6.5 min
+2026-12-03 02:24:02 | INFO    | epoch 15 step 1500/2929 | loss 0.6776 | acc 0.7861 | lr 5.83e-04 | 2547 blocks/s | epoch eta 4.8 min
+2026-12-03 02:25:42 | INFO    | epoch 15 step 2000/2929 | loss 0.6795 | acc 0.7856 | lr 5.74e-04 | 2550 blocks/s | epoch eta 3.1 min
+2026-12-03 02:27:22 | INFO    | epoch 15 step 2500/2929 | loss 0.6803 | acc 0.7854 | lr 5.64e-04 | 2551 blocks/s | epoch eta 1.4 min
+2026-12-03 02:29:10 | INFO    | epoch 15/30 | train loss 0.6806 acc 0.7855 | val_a loss 0.6869 acc 0.7849 (best) | 610s
+2026-12-03 02:30:51 | INFO    | epoch 16 step 500/2929 | loss 0.6603 | acc 0.7897 | lr 5.46e-04 | 2542 blocks/s | epoch eta 8.2 min
+2026-12-03 02:32:32 | INFO    | epoch 16 step 1000/2929 | loss 0.6661 | acc 0.7885 | lr 5.37e-04 | 2545 blocks/s | epoch eta 6.5 min
+2026-12-03 02:34:13 | INFO    | epoch 16 step 1500/2929 | loss 0.6682 | acc 0.7881 | lr 5.27e-04 | 2544 blocks/s | epoch eta 4.8 min
+2026-12-03 02:35:53 | INFO    | epoch 16 step 2000/2929 | loss 0.6688 | acc 0.7880 | lr 5.18e-04 | 2544 blocks/s | epoch eta 3.1 min
+2026-12-03 02:37:34 | INFO    | epoch 16 step 2500/2929 | loss 0.6693 | acc 0.7881 | lr 5.08e-04 | 2545 blocks/s | epoch eta 1.4 min
+2026-12-03 02:39:22 | INFO    | epoch 16/30 | train loss 0.6695 acc 0.7881 | val_a loss 0.6945 acc 0.7847 | 611s
+2026-12-03 02:41:04 | INFO    | epoch 17 step 500/2929 | loss 0.6504 | acc 0.7934 | lr 4.90e-04 | 2510 blocks/s | epoch eta 8.3 min
+2026-12-03 02:42:46 | INFO    | epoch 17 step 1000/2929 | loss 0.6547 | acc 0.7919 | lr 4.81e-04 | 2514 blocks/s | epoch eta 6.5 min
+2026-12-03 02:44:28 | INFO    | epoch 17 step 1500/2929 | loss 0.6549 | acc 0.7922 | lr 4.71e-04 | 2513 blocks/s | epoch eta 4.9 min
+2026-12-03 02:46:09 | INFO    | epoch 17 step 2000/2929 | loss 0.6559 | acc 0.7917 | lr 4.62e-04 | 2518 blocks/s | epoch eta 3.1 min
+2026-12-03 02:47:50 | INFO    | epoch 17 step 2500/2929 | loss 0.6570 | acc 0.7915 | lr 4.52e-04 | 2518 blocks/s | epoch eta 1.5 min
+2026-12-03 02:49:41 | INFO    | epoch 17/30 | train loss 0.6575 acc 0.7915 | val_a loss 0.6802 acc 0.7871 (best) | 619s
+2026-12-03 02:51:22 | INFO    | epoch 18 step 500/2929 | loss 0.6397 | acc 0.7964 | lr 4.35e-04 | 2522 blocks/s | epoch eta 8.2 min
+2026-12-03 02:53:03 | INFO    | epoch 18 step 1000/2929 | loss 0.6424 | acc 0.7956 | lr 4.25e-04 | 2533 blocks/s | epoch eta 6.5 min
+2026-12-03 02:54:44 | INFO    | epoch 18 step 1500/2929 | loss 0.6443 | acc 0.7951 | lr 4.16e-04 | 2533 blocks/s | epoch eta 4.8 min
+2026-12-03 02:56:26 | INFO    | epoch 18 step 2000/2929 | loss 0.6451 | acc 0.7948 | lr 4.06e-04 | 2530 blocks/s | epoch eta 3.1 min
+2026-12-03 02:58:07 | INFO    | epoch 18 step 2500/2929 | loss 0.6457 | acc 0.7946 | lr 3.97e-04 | 2530 blocks/s | epoch eta 1.4 min
+2026-12-03 02:59:56 | INFO    | epoch 18/30 | train loss 0.6463 acc 0.7943 | val_a loss 0.6709 acc 0.7901 (best) | 615s
+2026-12-03 03:01:37 | INFO    | epoch 19 step 500/2929 | loss 0.6245 | acc 0.8000 | lr 3.79e-04 | 2527 blocks/s | epoch eta 8.2 min
+2026-12-03 03:03:19 | INFO    | epoch 19 step 1000/2929 | loss 0.6299 | acc 0.7988 | lr 3.70e-04 | 2527 blocks/s | epoch eta 6.5 min
+2026-12-03 03:05:00 | INFO    | epoch 19 step 1500/2929 | loss 0.6323 | acc 0.7982 | lr 3.61e-04 | 2529 blocks/s | epoch eta 4.8 min
+2026-12-03 03:06:41 | INFO    | epoch 19 step 2000/2929 | loss 0.6337 | acc 0.7979 | lr 3.52e-04 | 2530 blocks/s | epoch eta 3.1 min
+2026-12-03 03:08:23 | INFO    | epoch 19 step 2500/2929 | loss 0.6347 | acc 0.7975 | lr 3.43e-04 | 2528 blocks/s | epoch eta 1.4 min
+2026-12-03 03:10:11 | INFO    | epoch 19/30 | train loss 0.6350 acc 0.7974 | val_a loss 0.6780 acc 0.7895 | 615s
+2026-12-03 03:11:53 | INFO    | epoch 20 step 500/2929 | loss 0.6189 | acc 0.8017 | lr 3.26e-04 | 2525 blocks/s | epoch eta 8.2 min
+2026-12-03 03:13:29 | INFO    | epoch 20 step 1000/2929 | loss 0.6215 | acc 0.8011 | lr 3.17e-04 | 2595 blocks/s | epoch eta 6.3 min
+2026-12-03 03:15:08 | INFO    | epoch 20 step 1500/2929 | loss 0.6222 | acc 0.8007 | lr 3.08e-04 | 2594 blocks/s | epoch eta 4.7 min
+2026-12-03 03:16:23 | INFO    | epoch 20 step 2000/2929 | loss 0.6216 | acc 0.8011 | lr 2.99e-04 | 2762 blocks/s | epoch eta 2.9 min
+2026-12-03 03:17:28 | INFO    | epoch 20 step 2500/2929 | loss 0.6228 | acc 0.8005 | lr 2.90e-04 | 2933 blocks/s | epoch eta 1.2 min
+2026-12-03 03:18:43 | INFO    | epoch 20/30 | train loss 0.6234 acc 0.8003 | val_a loss 0.6673 acc 0.7915 (best) | 511s
+2026-12-03 03:19:49 | INFO    | epoch 21 step 500/2929 | loss 0.6039 | acc 0.8055 | lr 2.74e-04 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 03:20:54 | INFO    | epoch 21 step 1000/2929 | loss 0.6061 | acc 0.8049 | lr 2.66e-04 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 03:22:00 | INFO    | epoch 21 step 1500/2929 | loss 0.6090 | acc 0.8040 | lr 2.58e-04 | 3896 blocks/s | epoch eta 3.1 min
+2026-12-03 03:23:06 | INFO    | epoch 21 step 2000/2929 | loss 0.6102 | acc 0.8038 | lr 2.49e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:24:12 | INFO    | epoch 21 step 2500/2929 | loss 0.6112 | acc 0.8035 | lr 2.41e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:25:26 | INFO    | epoch 21/30 | train loss 0.6121 acc 0.8033 | val_a loss 0.6671 acc 0.7927 (best) | 403s
+2026-12-03 03:26:32 | INFO    | epoch 22 step 500/2929 | loss 0.5951 | acc 0.8080 | lr 2.26e-04 | 3896 blocks/s | epoch eta 5.3 min
+2026-12-03 03:27:38 | INFO    | epoch 22 step 1000/2929 | loss 0.5967 | acc 0.8077 | lr 2.18e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 03:28:44 | INFO    | epoch 22 step 1500/2929 | loss 0.5973 | acc 0.8075 | lr 2.10e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 03:29:49 | INFO    | epoch 22 step 2000/2929 | loss 0.5981 | acc 0.8072 | lr 2.02e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:30:55 | INFO    | epoch 22 step 2500/2929 | loss 0.5990 | acc 0.8070 | lr 1.95e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:32:10 | INFO    | epoch 22/30 | train loss 0.6004 acc 0.8065 | val_a loss 0.6583 acc 0.7944 (best) | 403s
+2026-12-03 03:33:15 | INFO    | epoch 23 step 500/2929 | loss 0.5833 | acc 0.8115 | lr 1.81e-04 | 3896 blocks/s | epoch eta 5.3 min
+2026-12-03 03:34:21 | INFO    | epoch 23 step 1000/2929 | loss 0.5856 | acc 0.8105 | lr 1.74e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 03:35:27 | INFO    | epoch 23 step 1500/2929 | loss 0.5870 | acc 0.8102 | lr 1.66e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 03:36:33 | INFO    | epoch 23 step 2000/2929 | loss 0.5878 | acc 0.8099 | lr 1.59e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:37:38 | INFO    | epoch 23 step 2500/2929 | loss 0.5884 | acc 0.8096 | lr 1.52e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:38:53 | INFO    | epoch 23/30 | train loss 0.5892 acc 0.8094 | val_a loss 0.6592 acc 0.7951 (best) | 403s
+2026-12-03 03:39:59 | INFO    | epoch 24 step 500/2929 | loss 0.5717 | acc 0.8139 | lr 1.40e-04 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 03:41:04 | INFO    | epoch 24 step 1000/2929 | loss 0.5757 | acc 0.8130 | lr 1.33e-04 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 03:42:10 | INFO    | epoch 24 step 1500/2929 | loss 0.5771 | acc 0.8128 | lr 1.27e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 03:43:16 | INFO    | epoch 24 step 2000/2929 | loss 0.5773 | acc 0.8125 | lr 1.20e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:44:22 | INFO    | epoch 24 step 2500/2929 | loss 0.5775 | acc 0.8125 | lr 1.14e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:45:36 | INFO    | epoch 24/30 | train loss 0.5780 acc 0.8124 | val_a loss 0.6598 acc 0.7957 (best) | 403s
+2026-12-03 03:46:42 | INFO    | epoch 25 step 500/2929 | loss 0.5687 | acc 0.8151 | lr 1.03e-04 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 03:47:48 | INFO    | epoch 25 step 1000/2929 | loss 0.5698 | acc 0.8147 | lr 9.74e-05 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 03:48:53 | INFO    | epoch 25 step 1500/2929 | loss 0.5685 | acc 0.8152 | lr 9.18e-05 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 03:49:59 | INFO    | epoch 25 step 2000/2929 | loss 0.5690 | acc 0.8147 | lr 8.64e-05 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:51:05 | INFO    | epoch 25 step 2500/2929 | loss 0.5685 | acc 0.8150 | lr 8.11e-05 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:52:19 | INFO    | epoch 25/30 | train loss 0.5687 acc 0.8151 | val_a loss 0.6583 acc 0.7965 (best) | 403s
+2026-12-03 03:53:25 | INFO    | epoch 26 step 500/2929 | loss 0.5534 | acc 0.8199 | lr 7.16e-05 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 03:54:31 | INFO    | epoch 26 step 1000/2929 | loss 0.5581 | acc 0.8184 | lr 6.68e-05 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 03:55:37 | INFO    | epoch 26 step 1500/2929 | loss 0.5596 | acc 0.8181 | lr 6.21e-05 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 03:56:42 | INFO    | epoch 26 step 2000/2929 | loss 0.5604 | acc 0.8176 | lr 5.75e-05 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 03:57:48 | INFO    | epoch 26 step 2500/2929 | loss 0.5602 | acc 0.8176 | lr 5.31e-05 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 03:59:03 | INFO    | epoch 26/30 | train loss 0.5607 acc 0.8175 | val_a loss 0.6550 acc 0.7975 (best) | 403s
+2026-12-03 04:00:09 | INFO    | epoch 27 step 500/2929 | loss 0.5510 | acc 0.8195 | lr 4.54e-05 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 04:01:14 | INFO    | epoch 27 step 1000/2929 | loss 0.5512 | acc 0.8198 | lr 4.15e-05 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 04:02:20 | INFO    | epoch 27 step 1500/2929 | loss 0.5525 | acc 0.8196 | lr 3.78e-05 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 04:03:26 | INFO    | epoch 27 step 2000/2929 | loss 0.5526 | acc 0.8197 | lr 3.42e-05 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 04:04:31 | INFO    | epoch 27 step 2500/2929 | loss 0.5528 | acc 0.8196 | lr 3.08e-05 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:05:46 | INFO    | epoch 27/30 | train loss 0.5531 acc 0.8194 | val_a loss 0.6577 acc 0.7977 (best) | 403s
+2026-12-03 04:06:52 | INFO    | epoch 28 step 500/2929 | loss 0.5455 | acc 0.8216 | lr 2.50e-05 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 04:07:58 | INFO    | epoch 28 step 1000/2929 | loss 0.5471 | acc 0.8210 | lr 2.21e-05 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 04:09:03 | INFO    | epoch 28 step 1500/2929 | loss 0.5473 | acc 0.8211 | lr 1.94e-05 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 04:10:09 | INFO    | epoch 28 step 2000/2929 | loss 0.5481 | acc 0.8208 | lr 1.68e-05 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 04:11:15 | INFO    | epoch 28 step 2500/2929 | loss 0.5481 | acc 0.8208 | lr 1.44e-05 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:12:29 | INFO    | epoch 28/30 | train loss 0.5477 acc 0.8210 | val_a loss 0.6565 acc 0.7976 | 403s
+2026-12-03 04:13:35 | INFO    | epoch 29 step 500/2929 | loss 0.5465 | acc 0.8216 | lr 1.05e-05 | 3898 blocks/s | epoch eta 5.3 min
+2026-12-03 04:14:41 | INFO    | epoch 29 step 1000/2929 | loss 0.5458 | acc 0.8216 | lr 8.63e-06 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 04:15:47 | INFO    | epoch 29 step 1500/2929 | loss 0.5448 | acc 0.8217 | lr 6.95e-06 | 3896 blocks/s | epoch eta 3.1 min
+2026-12-03 04:16:52 | INFO    | epoch 29 step 2000/2929 | loss 0.5441 | acc 0.8219 | lr 5.45e-06 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 04:17:58 | INFO    | epoch 29 step 2500/2929 | loss 0.5443 | acc 0.8219 | lr 4.13e-06 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:19:13 | INFO    | epoch 29/30 | train loss 0.5444 acc 0.8218 | val_a loss 0.6566 acc 0.7979 (best) | 403s
+2026-12-03 04:20:18 | INFO    | epoch 30 step 500/2929 | loss 0.5417 | acc 0.8229 | lr 2.16e-06 | 3898 blocks/s | epoch eta 5.3 min
+2026-12-03 04:21:24 | INFO    | epoch 30 step 1000/2929 | loss 0.5414 | acc 0.8231 | lr 1.36e-06 | 3896 blocks/s | epoch eta 4.2 min
+2026-12-03 04:22:30 | INFO    | epoch 30 step 1500/2929 | loss 0.5417 | acc 0.8230 | lr 7.49e-07 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 04:23:36 | INFO    | epoch 30 step 2000/2929 | loss 0.5423 | acc 0.8228 | lr 3.17e-07 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 04:24:41 | INFO    | epoch 30 step 2500/2929 | loss 0.5422 | acc 0.8228 | lr 6.75e-08 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:25:56 | INFO    | epoch 30/30 | train loss 0.5425 acc 0.8226 | val_a loss 0.6569 acc 0.7981 (best) | 403s
+2026-12-03 04:25:56 | INFO    | training ended (max epochs) after 30 epochs; best val_a acc 0.7981 at epoch 30
+2026-12-03 04:28:13 | INFO    | saved logits for val_a, val_b, test, ood_aes_ctr, ood_random
+2026-12-03 04:28:13 | INFO    | transformer_s1 done | test accuracy 0.7980 | macro-F1 0.8015
+2026-12-03 04:28:13 | INFO    | run transformer_s2 | dataset fft75_4096_s1_v1 (75 classes) | git None
+2026-12-03 04:28:14 | INFO    | transformer on cuda: 909,899 parameters
+2026-12-03 04:28:14 | INFO    | train 1,500,000 blocks | val_a 150,000 blocks | 6.3 GB kept on cuda
+2026-12-03 04:29:22 | INFO    | epoch 1 step 500/2929 | loss 3.4565 | acc 0.2122 | lr 8.55e-05 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 04:30:28 | INFO    | epoch 1 step 1000/2929 | loss 2.9016 | acc 0.3187 | lr 1.71e-04 | 3897 blocks/s | epoch eta 4.2 min
+2026-12-03 04:31:33 | INFO    | epoch 1 step 1500/2929 | loss 2.5773 | acc 0.3815 | lr 2.56e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 04:32:39 | INFO    | epoch 1 step 2000/2929 | loss 2.3553 | acc 0.4258 | lr 3.42e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 04:33:45 | INFO    | epoch 1 step 2500/2929 | loss 2.1892 | acc 0.4592 | lr 4.27e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 04:34:59 | INFO    | epoch 1/30 | train loss 2.0767 acc 0.4820 | val_a loss 1.3250 acc 0.6356 (best) | 403s
+2026-12-03 04:36:05 | INFO    | epoch 2 step 500/2929 | loss 1.3364 | acc 0.6322 | lr 5.86e-04 | 3898 blocks/s | epoch eta 5.3 min
+2026-12-03 04:37:11 | INFO    | epoch 2 step 1000/2929 | loss 1.3045 | acc 0.6389 | lr 6.71e-04 | 3897 blocks/s | epoch eta 4.2 min
+2026-12-03 04:38:16 | INFO    | epoch 2 step 1500/2929 | loss 1.2735 | acc 0.6459 | lr 7.56e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 04:39:22 | INFO    | epoch 2 step 2000/2929 | loss 1.2496 | acc 0.6509 | lr 8.42e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 04:40:28 | INFO    | epoch 2 step 2500/2929 | loss 1.2263 | acc 0.6560 | lr 9.27e-04 | 3896 blocks/s | epoch eta 0.9 min
+2026-12-03 04:41:42 | INFO    | epoch 2/30 | train loss 1.2096 acc 0.6597 | val_a loss 1.0526 acc 0.6934 (best) | 403s
+2026-12-03 04:42:48 | INFO    | epoch 3 step 500/2929 | loss 1.0799 | acc 0.6892 | lr 1.00e-03 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 04:43:54 | INFO    | epoch 3 step 1000/2929 | loss 1.0623 | acc 0.6932 | lr 1.00e-03 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 04:45:00 | INFO    | epoch 3 step 1500/2929 | loss 1.0525 | acc 0.6953 | lr 9.99e-04 | 3896 blocks/s | epoch eta 3.1 min
+2026-12-03 04:46:05 | INFO    | epoch 3 step 2000/2929 | loss 1.0422 | acc 0.6976 | lr 9.99e-04 | 3896 blocks/s | epoch eta 2.0 min
+2026-12-03 04:47:11 | INFO    | epoch 3 step 2500/2929 | loss 1.0326 | acc 0.6998 | lr 9.98e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:48:26 | INFO    | epoch 3/30 | train loss 1.0241 acc 0.7018 | val_a loss 0.9252 acc 0.7256 (best) | 403s
+2026-12-03 04:49:31 | INFO    | epoch 4 step 500/2929 | loss 0.9547 | acc 0.7172 | lr 9.96e-04 | 3897 blocks/s | epoch eta 5.3 min
+2026-12-03 04:50:37 | INFO    | epoch 4 step 1000/2929 | loss 0.9482 | acc 0.7192 | lr 9.94e-04 | 3895 blocks/s | epoch eta 4.2 min
+2026-12-03 04:51:43 | INFO    | epoch 4 step 1500/2929 | loss 0.9423 | acc 0.7204 | lr 9.93e-04 | 3895 blocks/s | epoch eta 3.1 min
+2026-12-03 04:52:49 | INFO    | epoch 4 step 2000/2929 | loss 0.9353 | acc 0.7221 | lr 9.91e-04 | 3895 blocks/s | epoch eta 2.0 min
+2026-12-03 04:53:54 | INFO    | epoch 4 step 2500/2929 | loss 0.9294 | acc 0.7235 | lr 9.89e-04 | 3895 blocks/s | epoch eta 0.9 min
+2026-12-03 04:55:09 | INFO    | epoch 4/30 | train loss 0.9240 acc 0.7248 | val_a loss 0.8523 acc 0.7420 (best) | 403s
+2026-12-03 04:56:15 | INFO    | epoch 5 step 500/2929 | loss 0.8753 | acc 0.7360 | lr 9.85e-04 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 04:57:20 | INFO    | epoch 5 step 1000/2929 | loss 0.8715 | acc 0.7373 | lr 9.83e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 04:58:26 | INFO    | epoch 5 step 1500/2929 | loss 0.8707 | acc 0.7375 | lr 9.80e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 04:59:32 | INFO    | epoch 5 step 2000/2929 | loss 0.8685 | acc 0.7382 | lr 9.78e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 05:00:38 | INFO    | epoch 5 step 2500/2929 | loss 0.8661 | acc 0.7388 | lr 9.75e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 05:01:52 | INFO    | epoch 5/30 | train loss 0.8635 acc 0.7395 | val_a loss 0.8030 acc 0.7537 (best) | 403s
+2026-12-03 05:02:58 | INFO    | epoch 6 step 500/2929 | loss 0.8318 | acc 0.7461 | lr 9.69e-04 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 05:04:04 | INFO    | epoch 6 step 1000/2929 | loss 0.8312 | acc 0.7472 | lr 9.65e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 05:05:09 | INFO    | epoch 6 step 1500/2929 | loss 0.8287 | acc 0.7479 | lr 9.62e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 05:06:15 | INFO    | epoch 6 step 2000/2929 | loss 0.8287 | acc 0.7478 | lr 9.58e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 05:07:21 | INFO    | epoch 6 step 2500/2929 | loss 0.8277 | acc 0.7481 | lr 9.54e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 05:08:35 | INFO    | epoch 6/30 | train loss 0.8268 acc 0.7484 | val_a loss 0.8014 acc 0.7527 | 403s
+2026-12-03 05:09:41 | INFO    | epoch 7 step 500/2929 | loss 0.7993 | acc 0.7544 | lr 9.46e-04 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 05:10:47 | INFO    | epoch 7 step 1000/2929 | loss 0.8022 | acc 0.7545 | lr 9.42e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 05:11:52 | INFO    | epoch 7 step 1500/2929 | loss 0.8021 | acc 0.7544 | lr 9.37e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 05:12:58 | INFO    | epoch 7 step 2000/2929 | loss 0.8025 | acc 0.7546 | lr 9.33e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 05:14:04 | INFO    | epoch 7 step 2500/2929 | loss 0.8021 | acc 0.7548 | lr 9.28e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 05:15:18 | INFO    | epoch 7/30 | train loss 0.8015 acc 0.7550 | val_a loss 0.7831 acc 0.7594 (best) | 403s
+2026-12-03 05:16:24 | INFO    | epoch 8 step 500/2929 | loss 0.7827 | acc 0.7589 | lr 9.18e-04 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 05:17:30 | INFO    | epoch 8 step 1000/2929 | loss 0.7823 | acc 0.7597 | lr 9.13e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 05:18:35 | INFO    | epoch 8 step 1500/2929 | loss 0.7826 | acc 0.7597 | lr 9.07e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 05:19:41 | INFO    | epoch 8 step 2000/2929 | loss 0.7821 | acc 0.7597 | lr 9.02e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 05:20:47 | INFO    | epoch 8 step 2500/2929 | loss 0.7821 | acc 0.7594 | lr 8.96e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 05:22:01 | INFO    | epoch 8/30 | train loss 0.7815 acc 0.7596 | val_a loss 0.7739 acc 0.7630 (best) | 403s
+2026-12-03 05:23:07 | INFO    | epoch 9 step 500/2929 | loss 0.7633 | acc 0.7636 | lr 8.85e-04 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 05:24:13 | INFO    | epoch 9 step 1000/2929 | loss 0.7631 | acc 0.7642 | lr 8.79e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 05:25:19 | INFO    | epoch 9 step 1500/2929 | loss 0.7621 | acc 0.7645 | lr 8.72e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 05:26:24 | INFO    | epoch 9 step 2000/2929 | loss 0.7636 | acc 0.7645 | lr 8.66e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 05:28:04 | INFO    | epoch 9 step 2500/2929 | loss 0.7636 | acc 0.7644 | lr 8.59e-04 | 3535 blocks/s | epoch eta 1.0 min
+2026-12-03 05:29:52 | INFO    | epoch 9/30 | train loss 0.7637 acc 0.7643 | val_a loss 0.7478 acc 0.7691 (best) | 470s
+2026-12-03 05:31:32 | INFO    | epoch 10 step 500/2929 | loss 0.7467 | acc 0.7679 | lr 8.47e-04 | 2550 blocks/s | epoch eta 8.1 min
+2026-12-03 05:33:13 | INFO    | epoch 10 step 1000/2929 | loss 0.7464 | acc 0.7683 | lr 8.40e-04 | 2554 blocks/s | epoch eta 6.4 min
+2026-12-03 05:34:52 | INFO    | epoch 10 step 1500/2929 | loss 0.7473 | acc 0.7681 | lr 8.33e-04 | 2557 blocks/s | epoch eta 4.8 min
+2026-12-03 05:36:31 | INFO    | epoch 10 step 2000/2929 | loss 0.7482 | acc 0.7680 | lr 8.25e-04 | 2568 blocks/s | epoch eta 3.1 min
+2026-12-03 05:38:11 | INFO    | epoch 10 step 2500/2929 | loss 0.7491 | acc 0.7679 | lr 8.18e-04 | 2567 blocks/s | epoch eta 1.4 min
+2026-12-03 05:40:00 | INFO    | epoch 10/30 | train loss 0.7487 acc 0.7679 | val_a loss 0.7309 acc 0.7731 (best) | 608s
+2026-12-03 05:41:41 | INFO    | epoch 11 step 500/2929 | loss 0.7326 | acc 0.7723 | lr 8.04e-04 | 2547 blocks/s | epoch eta 8.1 min
+2026-12-03 05:43:20 | INFO    | epoch 11 step 1000/2929 | loss 0.7331 | acc 0.7719 | lr 7.97e-04 | 2555 blocks/s | epoch eta 6.4 min
+2026-12-03 05:45:00 | INFO    | epoch 11 step 1500/2929 | loss 0.7341 | acc 0.7718 | lr 7.89e-04 | 2565 blocks/s | epoch eta 4.8 min
+2026-12-03 05:46:40 | INFO    | epoch 11 step 2000/2929 | loss 0.7346 | acc 0.7716 | lr 7.81e-04 | 2564 blocks/s | epoch eta 3.1 min
+2026-12-03 05:48:20 | INFO    | epoch 11 step 2500/2929 | loss 0.7345 | acc 0.7716 | lr 7.73e-04 | 2561 blocks/s | epoch eta 1.4 min
+2026-12-03 05:50:09 | INFO    | epoch 11/30 | train loss 0.7349 acc 0.7715 | val_a loss 0.7264 acc 0.7740 (best) | 609s
+2026-12-03 05:51:50 | INFO    | epoch 12 step 500/2929 | loss 0.7180 | acc 0.7747 | lr 7.58e-04 | 2535 blocks/s | epoch eta 8.2 min
+2026-12-03 05:53:31 | INFO    | epoch 12 step 1000/2929 | loss 0.7176 | acc 0.7753 | lr 7.50e-04 | 2541 blocks/s | epoch eta 6.5 min
+2026-12-03 05:55:11 | INFO    | epoch 12 step 1500/2929 | loss 0.7182 | acc 0.7755 | lr 7.41e-04 | 2541 blocks/s | epoch eta 4.8 min
+2026-12-03 05:56:52 | INFO    | epoch 12 step 2000/2929 | loss 0.7195 | acc 0.7752 | lr 7.33e-04 | 2542 blocks/s | epoch eta 3.1 min
+2026-12-03 05:58:33 | INFO    | epoch 12 step 2500/2929 | loss 0.7209 | acc 0.7749 | lr 7.24e-04 | 2537 blocks/s | epoch eta 1.4 min
+2026-12-03 06:00:24 | INFO    | epoch 12/30 | train loss 0.7217 acc 0.7748 | val_a loss 0.7382 acc 0.7730 | 615s
+2026-12-03 06:02:05 | INFO    | epoch 13 step 500/2929 | loss 0.7106 | acc 0.7765 | lr 7.08e-04 | 2524 blocks/s | epoch eta 8.2 min
+2026-12-03 06:03:48 | INFO    | epoch 13 step 1000/2929 | loss 0.7090 | acc 0.7775 | lr 7.00e-04 | 2506 blocks/s | epoch eta 6.6 min
+2026-12-03 06:05:30 | INFO    | epoch 13 step 1500/2929 | loss 0.7088 | acc 0.7776 | lr 6.91e-04 | 2509 blocks/s | epoch eta 4.9 min
+2026-12-03 06:07:12 | INFO    | epoch 13 step 2000/2929 | loss 0.7091 | acc 0.7778 | lr 6.82e-04 | 2510 blocks/s | epoch eta 3.2 min
+2026-12-03 06:08:54 | INFO    | epoch 13 step 2500/2929 | loss 0.7101 | acc 0.7776 | lr 6.73e-04 | 2512 blocks/s | epoch eta 1.5 min
+2026-12-03 06:10:44 | INFO    | epoch 13/30 | train loss 0.7098 acc 0.7777 | val_a loss 0.7201 acc 0.7765 (best) | 620s
+2026-12-03 06:12:27 | INFO    | epoch 14 step 500/2929 | loss 0.6908 | acc 0.7824 | lr 6.56e-04 | 2473 blocks/s | epoch eta 8.4 min
+2026-12-03 06:14:09 | INFO    | epoch 14 step 1000/2929 | loss 0.6947 | acc 0.7814 | lr 6.47e-04 | 2495 blocks/s | epoch eta 6.6 min
+2026-12-03 06:15:51 | INFO    | epoch 14 step 1500/2929 | loss 0.6950 | acc 0.7814 | lr 6.38e-04 | 2502 blocks/s | epoch eta 4.9 min
+2026-12-03 06:17:33 | INFO    | epoch 14 step 2000/2929 | loss 0.6959 | acc 0.7812 | lr 6.29e-04 | 2505 blocks/s | epoch eta 3.2 min
+2026-12-03 06:19:14 | INFO    | epoch 14 step 2500/2929 | loss 0.6979 | acc 0.7806 | lr 6.19e-04 | 2511 blocks/s | epoch eta 1.5 min
+2026-12-03 06:21:03 | INFO    | epoch 14/30 | train loss 0.6979 acc 0.7808 | val_a loss 0.7028 acc 0.7811 (best) | 619s
+2026-12-03 06:22:45 | INFO    | epoch 15 step 500/2929 | loss 0.6812 | acc 0.7851 | lr 6.02e-04 | 2524 blocks/s | epoch eta 8.2 min
+2026-12-03 06:24:26 | INFO    | epoch 15 step 1000/2929 | loss 0.6837 | acc 0.7843 | lr 5.93e-04 | 2530 blocks/s | epoch eta 6.5 min
+2026-12-03 06:26:07 | INFO    | epoch 15 step 1500/2929 | loss 0.6839 | acc 0.7841 | lr 5.83e-04 | 2528 blocks/s | epoch eta 4.8 min
+2026-12-03 06:27:48 | INFO    | epoch 15 step 2000/2929 | loss 0.6843 | acc 0.7840 | lr 5.74e-04 | 2531 blocks/s | epoch eta 3.1 min
+2026-12-03 06:29:30 | INFO    | epoch 15 step 2500/2929 | loss 0.6854 | acc 0.7839 | lr 5.64e-04 | 2525 blocks/s | epoch eta 1.4 min
+2026-12-03 06:31:20 | INFO    | epoch 15/30 | train loss 0.6861 acc 0.7837 | val_a loss 0.7040 acc 0.7815 (best) | 616s
+2026-12-03 06:32:59 | INFO    | epoch 16 step 500/2929 | loss 0.6700 | acc 0.7877 | lr 5.46e-04 | 2594 blocks/s | epoch eta 8.0 min
+2026-12-03 06:34:40 | INFO    | epoch 16 step 1000/2929 | loss 0.6723 | acc 0.7873 | lr 5.37e-04 | 2568 blocks/s | epoch eta 6.4 min
+2026-12-03 06:36:07 | INFO    | epoch 16 step 1500/2929 | loss 0.6724 | acc 0.7872 | lr 5.27e-04 | 2682 blocks/s | epoch eta 4.5 min
+2026-12-03 06:37:12 | INFO    | epoch 16 step 2000/2929 | loss 0.6738 | acc 0.7869 | lr 5.18e-04 | 2908 blocks/s | epoch eta 2.7 min
+2026-12-03 06:38:18 | INFO    | epoch 16 step 2500/2929 | loss 0.6743 | acc 0.7869 | lr 5.08e-04 | 3064 blocks/s | epoch eta 1.2 min
+2026-12-03 06:39:33 | INFO    | epoch 16/30 | train loss 0.6749 acc 0.7868 | val_a loss 0.6899 acc 0.7847 (best) | 492s
+2026-12-03 06:40:38 | INFO    | epoch 17 step 500/2929 | loss 0.6592 | acc 0.7910 | lr 4.90e-04 | 3899 blocks/s | epoch eta 5.3 min
+2026-12-03 06:41:44 | INFO    | epoch 17 step 1000/2929 | loss 0.6619 | acc 0.7900 | lr 4.81e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 06:42:50 | INFO    | epoch 17 step 1500/2929 | loss 0.6634 | acc 0.7898 | lr 4.71e-04 | 3897 blocks/s | epoch eta 3.1 min
+2026-12-03 06:43:56 | INFO    | epoch 17 step 2000/2929 | loss 0.6630 | acc 0.7898 | lr 4.62e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 06:45:01 | INFO    | epoch 17 step 2500/2929 | loss 0.6638 | acc 0.7896 | lr 4.52e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 06:46:16 | INFO    | epoch 17/30 | train loss 0.6636 acc 0.7896 | val_a loss 0.6826 acc 0.7857 (best) | 403s
+2026-12-03 06:47:22 | INFO    | epoch 18 step 500/2929 | loss 0.6496 | acc 0.7938 | lr 4.35e-04 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 06:48:27 | INFO    | epoch 18 step 1000/2929 | loss 0.6484 | acc 0.7939 | lr 4.25e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 06:49:33 | INFO    | epoch 18 step 1500/2929 | loss 0.6489 | acc 0.7935 | lr 4.16e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 06:50:39 | INFO    | epoch 18 step 2000/2929 | loss 0.6502 | acc 0.7932 | lr 4.06e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 06:51:44 | INFO    | epoch 18 step 2500/2929 | loss 0.6516 | acc 0.7927 | lr 3.97e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 06:52:59 | INFO    | epoch 18/30 | train loss 0.6524 acc 0.7924 | val_a loss 0.6766 acc 0.7881 (best) | 403s
+2026-12-03 06:54:05 | INFO    | epoch 19 step 500/2929 | loss 0.6338 | acc 0.7972 | lr 3.79e-04 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 06:55:10 | INFO    | epoch 19 step 1000/2929 | loss 0.6366 | acc 0.7967 | lr 3.70e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 06:56:16 | INFO    | epoch 19 step 1500/2929 | loss 0.6364 | acc 0.7966 | lr 3.61e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 06:57:22 | INFO    | epoch 19 step 2000/2929 | loss 0.6375 | acc 0.7963 | lr 3.52e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 06:58:27 | INFO    | epoch 19 step 2500/2929 | loss 0.6392 | acc 0.7959 | lr 3.43e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 06:59:42 | INFO    | epoch 19/30 | train loss 0.6404 acc 0.7956 | val_a loss 0.6707 acc 0.7904 (best) | 403s
+2026-12-03 07:00:48 | INFO    | epoch 20 step 500/2929 | loss 0.6224 | acc 0.8006 | lr 3.26e-04 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 07:01:53 | INFO    | epoch 20 step 1000/2929 | loss 0.6261 | acc 0.7996 | lr 3.17e-04 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 07:02:59 | INFO    | epoch 20 step 1500/2929 | loss 0.6271 | acc 0.7993 | lr 3.08e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:04:05 | INFO    | epoch 20 step 2000/2929 | loss 0.6274 | acc 0.7989 | lr 2.99e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 07:05:11 | INFO    | epoch 20 step 2500/2929 | loss 0.6283 | acc 0.7989 | lr 2.90e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:06:25 | INFO    | epoch 20/30 | train loss 0.6291 acc 0.7986 | val_a loss 0.6654 acc 0.7916 (best) | 403s
+2026-12-03 07:07:31 | INFO    | epoch 21 step 500/2929 | loss 0.6119 | acc 0.8034 | lr 2.74e-04 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 07:08:36 | INFO    | epoch 21 step 1000/2929 | loss 0.6130 | acc 0.8030 | lr 2.66e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 07:09:42 | INFO    | epoch 21 step 1500/2929 | loss 0.6149 | acc 0.8023 | lr 2.58e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:10:48 | INFO    | epoch 21 step 2000/2929 | loss 0.6162 | acc 0.8018 | lr 2.49e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 07:11:54 | INFO    | epoch 21 step 2500/2929 | loss 0.6175 | acc 0.8016 | lr 2.41e-04 | 3898 blocks/s | epoch eta 0.9 min
+2026-12-03 07:13:08 | INFO    | epoch 21/30 | train loss 0.6177 acc 0.8016 | val_a loss 0.6648 acc 0.7924 (best) | 403s
+2026-12-03 07:14:14 | INFO    | epoch 22 step 500/2929 | loss 0.6025 | acc 0.8055 | lr 2.26e-04 | 3901 blocks/s | epoch eta 5.3 min
+2026-12-03 07:15:20 | INFO    | epoch 22 step 1000/2929 | loss 0.6022 | acc 0.8055 | lr 2.18e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 07:16:25 | INFO    | epoch 22 step 1500/2929 | loss 0.6053 | acc 0.8049 | lr 2.10e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:17:31 | INFO    | epoch 22 step 2000/2929 | loss 0.6053 | acc 0.8049 | lr 2.02e-04 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 07:18:37 | INFO    | epoch 22 step 2500/2929 | loss 0.6059 | acc 0.8048 | lr 1.95e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:19:51 | INFO    | epoch 22/30 | train loss 0.6062 acc 0.8048 | val_a loss 0.6626 acc 0.7939 (best) | 403s
+2026-12-03 07:20:57 | INFO    | epoch 23 step 500/2929 | loss 0.5909 | acc 0.8088 | lr 1.81e-04 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 07:22:03 | INFO    | epoch 23 step 1000/2929 | loss 0.5935 | acc 0.8078 | lr 1.74e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 07:23:08 | INFO    | epoch 23 step 1500/2929 | loss 0.5940 | acc 0.8079 | lr 1.66e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:24:14 | INFO    | epoch 23 step 2000/2929 | loss 0.5944 | acc 0.8078 | lr 1.59e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 07:25:20 | INFO    | epoch 23 step 2500/2929 | loss 0.5948 | acc 0.8077 | lr 1.52e-04 | 3898 blocks/s | epoch eta 0.9 min
+2026-12-03 07:26:34 | INFO    | epoch 23/30 | train loss 0.5957 acc 0.8075 | val_a loss 0.6553 acc 0.7943 (best) | 403s
+2026-12-03 07:27:40 | INFO    | epoch 24 step 500/2929 | loss 0.5796 | acc 0.8120 | lr 1.40e-04 | 3901 blocks/s | epoch eta 5.3 min
+2026-12-03 07:28:46 | INFO    | epoch 24 step 1000/2929 | loss 0.5823 | acc 0.8111 | lr 1.33e-04 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 07:29:51 | INFO    | epoch 24 step 1500/2929 | loss 0.5834 | acc 0.8106 | lr 1.27e-04 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:30:57 | INFO    | epoch 24 step 2000/2929 | loss 0.5838 | acc 0.8106 | lr 1.20e-04 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 07:32:03 | INFO    | epoch 24 step 2500/2929 | loss 0.5845 | acc 0.8105 | lr 1.14e-04 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:33:17 | INFO    | epoch 24/30 | train loss 0.5849 acc 0.8104 | val_a loss 0.6584 acc 0.7950 (best) | 403s
+2026-12-03 07:34:23 | INFO    | epoch 25 step 500/2929 | loss 0.5732 | acc 0.8138 | lr 1.03e-04 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 07:35:29 | INFO    | epoch 25 step 1000/2929 | loss 0.5739 | acc 0.8134 | lr 9.74e-05 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 07:36:35 | INFO    | epoch 25 step 1500/2929 | loss 0.5739 | acc 0.8135 | lr 9.18e-05 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:37:40 | INFO    | epoch 25 step 2000/2929 | loss 0.5741 | acc 0.8134 | lr 8.64e-05 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 07:38:46 | INFO    | epoch 25 step 2500/2929 | loss 0.5750 | acc 0.8130 | lr 8.11e-05 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:40:00 | INFO    | epoch 25/30 | train loss 0.5758 acc 0.8129 | val_a loss 0.6585 acc 0.7958 (best) | 403s
+2026-12-03 07:41:06 | INFO    | epoch 26 step 500/2929 | loss 0.5661 | acc 0.8155 | lr 7.16e-05 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 07:42:12 | INFO    | epoch 26 step 1000/2929 | loss 0.5658 | acc 0.8157 | lr 6.68e-05 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 07:43:18 | INFO    | epoch 26 step 1500/2929 | loss 0.5666 | acc 0.8153 | lr 6.21e-05 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:44:23 | INFO    | epoch 26 step 2000/2929 | loss 0.5677 | acc 0.8150 | lr 5.75e-05 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 07:45:29 | INFO    | epoch 26 step 2500/2929 | loss 0.5672 | acc 0.8152 | lr 5.31e-05 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:46:44 | INFO    | epoch 26/30 | train loss 0.5673 acc 0.8151 | val_a loss 0.6568 acc 0.7967 (best) | 403s
+2026-12-03 07:47:49 | INFO    | epoch 27 step 500/2929 | loss 0.5623 | acc 0.8171 | lr 4.54e-05 | 3900 blocks/s | epoch eta 5.3 min
+2026-12-03 07:48:55 | INFO    | epoch 27 step 1000/2929 | loss 0.5602 | acc 0.8175 | lr 4.15e-05 | 3898 blocks/s | epoch eta 4.2 min
+2026-12-03 07:50:01 | INFO    | epoch 27 step 1500/2929 | loss 0.5612 | acc 0.8171 | lr 3.78e-05 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:51:06 | INFO    | epoch 27 step 2000/2929 | loss 0.5607 | acc 0.8172 | lr 3.42e-05 | 3897 blocks/s | epoch eta 2.0 min
+2026-12-03 07:52:12 | INFO    | epoch 27 step 2500/2929 | loss 0.5601 | acc 0.8175 | lr 3.08e-05 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 07:53:27 | INFO    | epoch 27/30 | train loss 0.5603 acc 0.8174 | val_a loss 0.6583 acc 0.7969 (best) | 403s
+2026-12-03 07:54:32 | INFO    | epoch 28 step 500/2929 | loss 0.5537 | acc 0.8188 | lr 2.50e-05 | 3902 blocks/s | epoch eta 5.3 min
+2026-12-03 07:55:38 | INFO    | epoch 28 step 1000/2929 | loss 0.5548 | acc 0.8189 | lr 2.21e-05 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 07:56:44 | INFO    | epoch 28 step 1500/2929 | loss 0.5545 | acc 0.8191 | lr 1.94e-05 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 07:57:49 | INFO    | epoch 28 step 2000/2929 | loss 0.5544 | acc 0.8190 | lr 1.68e-05 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 07:58:55 | INFO    | epoch 28 step 2500/2929 | loss 0.5544 | acc 0.8188 | lr 1.44e-05 | 3898 blocks/s | epoch eta 0.9 min
+2026-12-03 08:00:10 | INFO    | epoch 28/30 | train loss 0.5550 acc 0.8188 | val_a loss 0.6556 acc 0.7976 (best) | 403s
+2026-12-03 08:01:15 | INFO    | epoch 29 step 500/2929 | loss 0.5511 | acc 0.8189 | lr 1.05e-05 | 3901 blocks/s | epoch eta 5.3 min
+2026-12-03 08:02:21 | INFO    | epoch 29 step 1000/2929 | loss 0.5514 | acc 0.8190 | lr 8.63e-06 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 08:03:27 | INFO    | epoch 29 step 1500/2929 | loss 0.5527 | acc 0.8189 | lr 6.95e-06 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 08:04:33 | INFO    | epoch 29 step 2000/2929 | loss 0.5526 | acc 0.8190 | lr 5.45e-06 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 08:05:38 | INFO    | epoch 29 step 2500/2929 | loss 0.5516 | acc 0.8194 | lr 4.13e-06 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 08:06:53 | INFO    | epoch 29/30 | train loss 0.5515 acc 0.8194 | val_a loss 0.6560 acc 0.7979 (best) | 403s
+2026-12-03 08:07:58 | INFO    | epoch 30 step 500/2929 | loss 0.5497 | acc 0.8203 | lr 2.16e-06 | 3901 blocks/s | epoch eta 5.3 min
+2026-12-03 08:09:04 | INFO    | epoch 30 step 1000/2929 | loss 0.5495 | acc 0.8203 | lr 1.36e-06 | 3899 blocks/s | epoch eta 4.2 min
+2026-12-03 08:10:10 | INFO    | epoch 30 step 1500/2929 | loss 0.5493 | acc 0.8202 | lr 7.49e-07 | 3898 blocks/s | epoch eta 3.1 min
+2026-12-03 08:11:16 | INFO    | epoch 30 step 2000/2929 | loss 0.5495 | acc 0.8201 | lr 3.17e-07 | 3898 blocks/s | epoch eta 2.0 min
+2026-12-03 08:12:21 | INFO    | epoch 30 step 2500/2929 | loss 0.5501 | acc 0.8199 | lr 6.75e-08 | 3897 blocks/s | epoch eta 0.9 min
+2026-12-03 08:13:36 | INFO    | epoch 30/30 | train loss 0.5496 acc 0.8202 | val_a loss 0.6565 acc 0.7975 | 403s
+2026-12-03 08:13:36 | INFO    | training ended (max epochs) after 30 epochs; best val_a acc 0.7979 at epoch 29
+2026-12-03 08:15:52 | INFO    | saved logits for val_a, val_b, test, ood_aes_ctr, ood_random
+2026-12-03 08:15:53 | INFO    | transformer_s2 done | test accuracy 0.7978 | macro-F1 0.8014
+
+==> [2026-12-03 08:15:55] waiting for LightGBM
+
+==> [2026-12-03 08:15:55] ensemble, analysis, report
+2026-12-03 08:16:07 | INFO    | cnn_m_ens (3 members) | test accuracy 0.8010 | macro-F1 0.8027
+byteresnet_pre: already analysed (use --force)
+2026-12-03 08:16:10 | INFO    | cnn_m_ens: temperature 0.9533 fitted on val_a
+2026-12-03 08:16:15 | INFO    | cnn_m_ens: official_train duplicates 15,942 | accuracy all / duplicated / without 0.8010 / 0.8506 / 0.7999 | ECE (TS) 0.0098 / 0.0163 / 0.0097
+2026-12-03 08:16:15 | INFO    | cnn_m_ens: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.8010 / 0.8139 / 0.8008 | ECE (TS) 0.0098 / 0.0307 / 0.0096
+2026-12-03 08:16:16 | INFO    | cnn_m_ens: LTT 95% on val_b over 792 val_a confidence quantiles: threshold 0.4498 | accuracy of answers val_a / val_b / test 0.9520 / 0.9515 / 0.9506 | test coverage 0.7977
+2026-12-03 08:16:16 | INFO    | cnn_m_ens: LTT 99% on val_b over 792 val_a confidence quantiles: threshold 0.7617 | accuracy of answers val_a / val_b / test 0.9905 / 0.9907 / 0.9905 | test coverage 0.7073
+2026-12-03 08:16:31 | INFO    | cnn_m_ens: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3455): LTT 0.95 labels 34,393, accuracy of answers 0.8397
+2026-12-03 08:16:31 | INFO    | cnn_m_ens: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3455): LTT 0.99 labels 20,647, accuracy of answers 0.9686
+2026-12-03 08:16:33 | INFO    | cnn_m_ens: ood_aes_ctr AUROC msp 0.9345, entropy 0.9205, byte entropy 0.9113
+2026-12-03 08:16:35 | INFO    | cnn_m_ens: ood_random AUROC msp 0.9347, entropy 0.9205, byte entropy 0.9113
+2026-12-03 08:16:35 | INFO    | cnn_m_ens | ECE 0.0132 -> 0.0098 | coverage at 99% target 0.707 (accuracy 0.9905) | aps@0.95 coverage 0.9507, mean size 3.98
+cnn_m_s0: already analysed (use --force)
+cnn_m_s1: already analysed (use --force)
+2026-12-03 08:16:36 | INFO    | cnn_m_s2: temperature 1.2196 fitted on val_a
+2026-12-03 08:16:40 | INFO    | cnn_m_s2: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7884 / 0.8434 / 0.7872 | ECE (TS) 0.0044 / 0.0209 / 0.0043
+2026-12-03 08:16:40 | INFO    | cnn_m_s2: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7884 / 0.8097 / 0.7882 | ECE (TS) 0.0044 / 0.0455 / 0.0043
+2026-12-03 08:16:41 | INFO    | cnn_m_s2: LTT 95% on val_b over 862 val_a confidence quantiles: threshold 0.4788 | accuracy of answers val_a / val_b / test 0.9503 / 0.9511 / 0.9499 | test coverage 0.7800
+2026-12-03 08:16:41 | INFO    | cnn_m_s2: LTT 99% on val_b over 862 val_a confidence quantiles: threshold 0.8057 | accuracy of answers val_a / val_b / test 0.9905 / 0.9908 / 0.9901 | test coverage 0.6921
+2026-12-03 08:16:56 | INFO    | cnn_m_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3245): LTT 0.95 labels 31,012, accuracy of answers 0.8367
+2026-12-03 08:16:56 | INFO    | cnn_m_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3245): LTT 0.99 labels 19,378, accuracy of answers 0.9649
+2026-12-03 08:17:00 | INFO    | cnn_m_s2: ood_aes_ctr AUROC msp 0.9311, entropy 0.9174, energy 0.7841, byte entropy 0.9113
+2026-12-03 08:17:01 | INFO    | cnn_m_s2: ood_random AUROC msp 0.9311, entropy 0.9168, energy 0.7826, byte entropy 0.9113
+2026-12-03 08:17:01 | INFO    | cnn_m_s2 | ECE 0.0221 -> 0.0044 | coverage at 99% target 0.692 (accuracy 0.9901) | aps@0.95 coverage 0.9500, mean size 4.50
+lgbm_s0: already analysed (use --force)
+2026-12-03 08:17:02 | INFO    | lgbm_s1: temperature 1.0617 fitted on val_a
+2026-12-03 08:17:07 | INFO    | lgbm_s1: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7220 / 0.8189 / 0.7199 | ECE (TS) 0.0115 / 0.0166 / 0.0115
+2026-12-03 08:17:07 | INFO    | lgbm_s1: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7220 / 0.8290 / 0.7209 | ECE (TS) 0.0115 / 0.0476 / 0.0114
+2026-12-03 08:17:08 | INFO    | lgbm_s1: LTT 95% on val_b over 872 val_a confidence quantiles: threshold 0.5075 | accuracy of answers val_a / val_b / test 0.9511 / 0.9514 / 0.9507 | test coverage 0.6893
+2026-12-03 08:17:08 | INFO    | lgbm_s1: LTT 99% on val_b over 871 val_a confidence quantiles: threshold 0.8990 | accuracy of answers val_a / val_b / test 0.9909 / 0.9906 / 0.9908 | test coverage 0.5889
+2026-12-03 08:17:23 | INFO    | lgbm_s1: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.1907): LTT 0.95 labels 9,019, accuracy of answers 0.8103
+2026-12-03 08:17:23 | INFO    | lgbm_s1: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.1907): LTT 0.99 labels 3,288, accuracy of answers 0.9431
+2026-12-03 08:17:25 | INFO    | lgbm_s1: ood_aes_ctr AUROC msp 0.9090, entropy 0.8879, byte entropy 0.9113
+2026-12-03 08:17:26 | INFO    | lgbm_s1: ood_random AUROC msp 0.9101, entropy 0.8883, byte entropy 0.9113
+2026-12-03 08:17:26 | INFO    | lgbm_s1 | ECE 0.0116 -> 0.0115 | coverage at 99% target 0.589 (accuracy 0.9908) | aps@0.95 coverage 0.9507, mean size 6.88
+2026-12-03 08:17:28 | INFO    | lgbm_s2: temperature 1.0302 fitted on val_a
+2026-12-03 08:17:32 | INFO    | lgbm_s2: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7211 / 0.8172 / 0.7191 | ECE (TS) 0.0112 / 0.0143 / 0.0112
+2026-12-03 08:17:32 | INFO    | lgbm_s2: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7211 / 0.8272 / 0.7201 | ECE (TS) 0.0112 / 0.0462 / 0.0111
+2026-12-03 08:17:33 | INFO    | lgbm_s2: LTT 95% on val_b over 874 val_a confidence quantiles: threshold 0.5155 | accuracy of answers val_a / val_b / test 0.9511 / 0.9514 / 0.9504 | test coverage 0.6880
+2026-12-03 08:17:33 | INFO    | lgbm_s2: LTT 99% on val_b over 873 val_a confidence quantiles: threshold 0.9013 | accuracy of answers val_a / val_b / test 0.9916 / 0.9907 / 0.9911 | test coverage 0.5859
+2026-12-03 08:17:48 | INFO    | lgbm_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.1905): LTT 0.95 labels 8,821, accuracy of answers 0.8132
+2026-12-03 08:17:48 | INFO    | lgbm_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.1905): LTT 0.99 labels 3,314, accuracy of answers 0.9433
+2026-12-03 08:17:51 | INFO    | lgbm_s2: ood_aes_ctr AUROC msp 0.9096, entropy 0.8880, byte entropy 0.9113
+2026-12-03 08:17:52 | INFO    | lgbm_s2: ood_random AUROC msp 0.9093, entropy 0.8881, byte entropy 0.9113
+2026-12-03 08:17:52 | INFO    | lgbm_s2 | ECE 0.0111 -> 0.0112 | coverage at 99% target 0.586 (accuracy 0.9911) | aps@0.95 coverage 0.9509, mean size 6.89
+transformer_s0: already analysed (use --force)
+2026-12-03 08:17:53 | INFO    | transformer_s1: temperature 1.3054 fitted on val_a
+2026-12-03 08:17:58 | INFO    | transformer_s1: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7980 / 0.8469 / 0.7970 | ECE (TS) 0.0024 / 0.0150 / 0.0025
+2026-12-03 08:17:58 | INFO    | transformer_s1: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7980 / 0.8079 / 0.7979 | ECE (TS) 0.0024 / 0.0290 / 0.0026
+2026-12-03 08:17:59 | INFO    | transformer_s1: LTT 95% on val_b over 999 val_a confidence quantiles: threshold 0.4898 | accuracy of answers val_a / val_b / test 0.9511 / 0.9513 / 0.9508 | test coverage 0.7935
+2026-12-03 08:17:59 | INFO    | transformer_s1: LTT 99% on val_b over 996 val_a confidence quantiles: threshold 0.8135 | accuracy of answers val_a / val_b / test 0.9910 / 0.9907 / 0.9910 | test coverage 0.7058
+2026-12-03 08:18:14 | INFO    | transformer_s1: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3152): LTT 0.95 labels 30,337, accuracy of answers 0.8046
+2026-12-03 08:18:14 | INFO    | transformer_s1: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3152): LTT 0.99 labels 17,595, accuracy of answers 0.9575
+2026-12-03 08:18:18 | INFO    | transformer_s1: ood_aes_ctr AUROC msp 0.9363, entropy 0.9264, energy 0.9066, byte entropy 0.9113
+2026-12-03 08:18:19 | INFO    | transformer_s1: ood_random AUROC msp 0.9370, entropy 0.9270, energy 0.9070, byte entropy 0.9113
+2026-12-03 08:18:19 | INFO    | transformer_s1 | ECE 0.0246 -> 0.0024 | coverage at 99% target 0.706 (accuracy 0.9910) | aps@0.95 coverage 0.9507, mean size 4.07
+2026-12-03 08:18:20 | INFO    | transformer_s2: temperature 1.2835 fitted on val_a
+2026-12-03 08:18:24 | INFO    | transformer_s2: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7978 / 0.8493 / 0.7967 | ECE (TS) 0.0021 / 0.0117 / 0.0021
+2026-12-03 08:18:24 | INFO    | transformer_s2: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7978 / 0.8107 / 0.7977 | ECE (TS) 0.0021 / 0.0271 / 0.0021
+2026-12-03 08:18:25 | INFO    | transformer_s2: LTT 95% on val_b over 999 val_a confidence quantiles: threshold 0.4862 | accuracy of answers val_a / val_b / test 0.9513 / 0.9516 / 0.9511 | test coverage 0.7923
+2026-12-03 08:18:25 | INFO    | transformer_s2: LTT 99% on val_b over 996 val_a confidence quantiles: threshold 0.7956 | accuracy of answers val_a / val_b / test 0.9906 / 0.9906 / 0.9903 | test coverage 0.7082
+2026-12-03 08:18:41 | INFO    | transformer_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3159): LTT 0.95 labels 29,656, accuracy of answers 0.8098
+2026-12-03 08:18:41 | INFO    | transformer_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3159): LTT 0.99 labels 17,545, accuracy of answers 0.9555
+2026-12-03 08:18:44 | INFO    | transformer_s2: ood_aes_ctr AUROC msp 0.9366, entropy 0.9263, energy 0.9079, byte entropy 0.9113
+2026-12-03 08:18:46 | INFO    | transformer_s2: ood_random AUROC msp 0.9372, entropy 0.9264, energy 0.9080, byte entropy 0.9113
+2026-12-03 08:18:46 | INFO    | transformer_s2 | ECE 0.0223 -> 0.0021 | coverage at 99% target 0.708 (accuracy 0.9903) | aps@0.95 coverage 0.9507, mean size 4.07
+2026-12-03 08:18:47 | INFO    | summary of 11 runs written to results/summary
+| model | runs | accuracy | macro_f1 | ece | ece_ts | nll_ts | aurc | coverage_at_95 | coverage_at_99 | aps95_coverage | aps95_set_size | auroc_aes | auroc_random | params | size_mb | train_min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| byteresnet | 1 | 0.8205 | 0.8245 | 0.0171 | 0.0037 | 0.5517 | 0.0223 | 0.8269 | 0.7447 | 0.9508 | 3.5076 | 0.9394 | 0.9397 | 11,777,067 | 47.2 | – |
+| cnn_m_ens | 1 | 0.8010 | 0.8027 | 0.0132 | 0.0098 | 0.6416 | 0.0277 | 0.7977 | 0.7073 | 0.9507 | 3.9842 | 0.9345 | 0.9347 | 1,747,041 | 7.0 | 167.9 |
+| cnn_m | 3 | 0.7872 ± 0.0011 | 0.7894 ± 0.0016 | 0.0206 ± 0.0101 | 0.0049 ± 0.0005 | 0.6900 ± 0.0035 | 0.0317 ± 0.0004 | 0.7783 ± 0.0018 | 0.6902 ± 0.0029 | 0.9504 ± 0.0003 | 4.4964 ± 0.0810 | 0.9303 ± 0.0009 | 0.9304 ± 0.0009 | 582,347 | 2.3 | 56.0 ± 24.8 |
+| lgbm | 3 | 0.7216 ± 0.0004 | 0.7252 ± 0.0007 | 0.0114 ± 0.0003 | 0.0113 ± 0.0001 | 0.9636 ± 0.0008 | 0.0543 ± 0.0002 | 0.6889 ± 0.0008 | 0.5884 ± 0.0023 | 0.9507 ± 0.0001 | 6.8841 ± 0.0096 | 0.9094 ± 0.0003 | 0.9096 ± 0.0004 | – | 439.9 | 126.1 ± 22.9 |
+| transformer | 3 | 0.7974 ± 0.0010 | 0.8009 ± 0.0010 | 0.0239 ± 0.0014 | 0.0022 ± 0.0002 | 0.6441 ± 0.0037 | 0.0286 ± 0.0003 | 0.7920 ± 0.0017 | 0.7065 ± 0.0014 | 0.9506 ± 0.0002 | 4.0870 ± 0.0295 | 0.9363 ± 0.0003 | 0.9370 ± 0.0003 | 909,899 | 3.7 | 178.2 ± 86.8 |
+
+2026-12-03 08:18:50 | INFO    | figure reliability    -> paper/figures/reliability.svg
+2026-12-03 08:18:50 | INFO    | figure risk_coverage  -> paper/figures/risk_coverage.svg
+2026-12-03 08:18:51 | INFO    | figure per_class_f1   -> paper/figures/per_class_f1.svg
+2026-12-03 08:18:52 | INFO    | figure entropy        -> paper/figures/entropy.svg
+2026-12-03 08:18:52 | INFO    | figure capacity       skipped (inputs not available yet)
+2026-12-03 08:18:52 | INFO    | figure shap           skipped (inputs not available yet)
+2026-12-03 08:18:53 | INFO    | figure disk_map       -> paper/figures/disk_map.svg
+2026-12-03 08:18:53 | INFO    | table  dataset        -> paper/tables/dataset.md
+2026-12-03 08:18:53 | INFO    | table  leakage        -> paper/tables/leakage.md
+2026-12-03 08:18:53 | INFO    | table  duplicates     -> paper/tables/duplicates.md
+2026-12-03 08:18:53 | INFO    | table  main_results   -> paper/tables/main_results.md
+2026-12-03 08:18:53 | INFO    | table  calibration    -> paper/tables/calibration.md
+2026-12-03 08:18:53 | INFO    | table  selective      -> paper/tables/selective.md
+2026-12-03 08:18:53 | INFO    | table  violations     -> paper/tables/violations.md
+2026-12-03 08:18:53 | INFO    | table  conformal      -> paper/tables/conformal.md
+2026-12-03 08:18:53 | INFO    | table  ood            -> paper/tables/ood.md
+2026-12-03 08:18:53 | INFO    | table  case_study     -> paper/tables/case_study.md
+2026-12-03 08:18:53 | INFO    | table  recalibration  -> paper/tables/recalibration.md
+           run state  epoch  val_a_acc  epoch_s  test_acc  analysed
+byteresnet_pre  done   <NA>        NaN      NaN  0.820536      True
+     cnn_m_ens  done   <NA>        NaN      NaN  0.800951      True
+      cnn_m_s0  done     22   0.786847     98.3  0.786100      True
+      cnn_m_s1  done     29   0.785840     98.3  0.787255      True
+      cnn_m_s2  done     28   0.785907    204.3  0.788366      True
+       lgbm_s0  done   <NA>        NaN      NaN  0.721654      True
+       lgbm_s1  done   <NA>        NaN      NaN  0.721962      True
+       lgbm_s2  done   <NA>        NaN      NaN  0.721133      True
+transformer_s0  done     30   0.796473    155.4  0.796245      True
+transformer_s1  done     30   0.798073    403.2  0.797996      True
+transformer_s2  done     30   0.797500    403.0  0.797819      True
+runpod plan finished

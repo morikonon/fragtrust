@@ -1,0 +1,55 @@
+
+==> [2026-12-03 02:57:54] preflight
+image: data/case_study/images/fat32_1g | runs: results/runs/lgbm_s0 results/runs/cnn_m_s0 results/runs/transformer_s0
+
+==> [2026-12-03 02:57:57] image exists (data/case_study/images/fat32_1g/build.json), not rebuilding
+
+==> [2026-12-03 02:57:57] scanning every cluster (device: cpu)
+2026-12-03 03:24:30 | INFO    | lgbm_s0: 261,627 clusters scanned in 1578.7s (0.7 MB/s)
+2026-12-03 03:24:35 | INFO    | cnn_m_s0: scan exists, skipping
+
+==> [2026-12-02 23:11:30] preflight
+image: data/case_study/images/fat32_1g | runs: results/runs/lgbm_s0 results/runs/cnn_m_s0 results/runs/transformer_s0
+
+==> [2026-12-02 23:11:30] image exists (data/case_study/images/fat32_1g/build.json), not rebuilding
+
+==> [2026-12-02 23:11:30] scanning every cluster (device: cuda)
+2026-12-02 23:11:31 | INFO    | lgbm_s0: scan exists, skipping
+2026-12-02 23:11:32 | INFO    | cnn_m_s0: scan exists, skipping
+2026-12-02 23:12:41 | INFO    | transformer_s0: 261,627 clusters scanned in 67.6s (15.9 MB/s)
+
+==> [2026-12-02 23:12:42] evaluation: transferred guarantees, signature baseline, recalibration
+/workspace/fragtrust/src/fragtrust/case_study/evaluate.py:174: DtypeWarning: Columns (5: position) have mixed types. Specify dtype option on import or set low_memory=False.
+  gt = pd.read_csv(Path(image_dir) / "ground_truth.csv")
+2026-12-02 23:12:58 | INFO    | lgbm_s0: wrote results/case_study/fat32_1g/lgbm_s0/case_study.json and copied the image record to results/case_study/fat32_1g/build.json
+2026-12-02 23:12:58 | INFO    | lgbm_s0 on fat32_1g | accuracy 0.3031 | coverage@0.99 0.347 (accuracy 0.6321) | aps@0.95 coverage 0.672 | signatures: coverage 0.357
+/workspace/fragtrust/src/fragtrust/case_study/evaluate.py:174: DtypeWarning: Columns (5: position) have mixed types. Specify dtype option on import or set low_memory=False.
+  gt = pd.read_csv(Path(image_dir) / "ground_truth.csv")
+2026-12-02 23:13:13 | INFO    | cnn_m_s0: wrote results/case_study/fat32_1g/cnn_m_s0/case_study.json and copied the image record to results/case_study/fat32_1g/build.json
+2026-12-02 23:13:13 | INFO    | cnn_m_s0 on fat32_1g | accuracy 0.2930 | coverage@0.99 0.446 (accuracy 0.5235) | aps@0.95 coverage 0.582 | signatures: coverage 0.357
+/workspace/fragtrust/src/fragtrust/case_study/evaluate.py:174: DtypeWarning: Columns (5: position) have mixed types. Specify dtype option on import or set low_memory=False.
+  gt = pd.read_csv(Path(image_dir) / "ground_truth.csv")
+2026-12-02 23:13:27 | INFO    | transformer_s0: wrote results/case_study/fat32_1g/transformer_s0/case_study.json and copied the image record to results/case_study/fat32_1g/build.json
+2026-12-02 23:13:27 | INFO    | transformer_s0 on fat32_1g | accuracy 0.3085 | coverage@0.99 0.458 (accuracy 0.5022) | aps@0.95 coverage 0.640 | signatures: coverage 0.357
+
+==> [2026-12-02 23:13:27] paper figures and tables (paper/)
+2026-12-02 23:13:30 | INFO    | figure reliability    -> paper/figures/reliability.svg
+2026-12-02 23:13:30 | INFO    | figure risk_coverage  -> paper/figures/risk_coverage.svg
+2026-12-02 23:13:31 | INFO    | figure per_class_f1   -> paper/figures/per_class_f1.svg
+2026-12-02 23:13:31 | INFO    | figure entropy        -> paper/figures/entropy.svg
+2026-12-02 23:13:31 | INFO    | figure capacity       skipped (inputs not available yet)
+2026-12-02 23:13:31 | INFO    | figure shap           skipped (inputs not available yet)
+2026-12-02 23:13:32 | INFO    | figure disk_map       -> paper/figures/disk_map.svg
+2026-12-02 23:13:32 | INFO    | table  dataset        -> paper/tables/dataset.md
+2026-12-02 23:13:32 | INFO    | table  leakage        -> paper/tables/leakage.md
+2026-12-02 23:13:32 | INFO    | table  duplicates     -> paper/tables/duplicates.md
+2026-12-02 23:13:32 | INFO    | table  main_results   -> paper/tables/main_results.md
+2026-12-02 23:13:32 | INFO    | table  calibration    -> paper/tables/calibration.md
+2026-12-02 23:13:32 | INFO    | table  selective      -> paper/tables/selective.md
+2026-12-02 23:13:32 | INFO    | table  violations     -> paper/tables/violations.md
+2026-12-02 23:13:32 | INFO    | table  conformal      -> paper/tables/conformal.md
+2026-12-02 23:13:32 | INFO    | table  ood            -> paper/tables/ood.md
+2026-12-02 23:13:32 | INFO    | table  case_study     -> paper/tables/case_study.md
+2026-12-02 23:13:32 | INFO    | table  recalibration  -> paper/tables/recalibration.md
+
+case study finished: results/case_study/fat32_1g/

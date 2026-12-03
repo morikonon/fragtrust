@@ -1,0 +1,10 @@
+2026-12-03 08:18:20 | INFO    | transformer_s2: temperature 1.2835 fitted on val_a
+2026-12-03 08:18:24 | INFO    | transformer_s2: official_train duplicates 15,942 | accuracy all / duplicated / without 0.7978 / 0.8493 / 0.7967 | ECE (TS) 0.0021 / 0.0117 / 0.0021
+2026-12-03 08:18:24 | INFO    | transformer_s2: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.7978 / 0.8107 / 0.7977 | ECE (TS) 0.0021 / 0.0271 / 0.0021
+2026-12-03 08:18:25 | INFO    | transformer_s2: LTT 95% on val_b over 999 val_a confidence quantiles: threshold 0.4862 | accuracy of answers val_a / val_b / test 0.9513 / 0.9516 / 0.9511 | test coverage 0.7923
+2026-12-03 08:18:25 | INFO    | transformer_s2: LTT 99% on val_b over 996 val_a confidence quantiles: threshold 0.7956 | accuracy of answers val_a / val_b / test 0.9906 / 0.9906 / 0.9903 | test coverage 0.7082
+2026-12-03 08:18:41 | INFO    | transformer_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3159): LTT 0.95 labels 29,656, accuracy of answers 0.8098
+2026-12-03 08:18:41 | INFO    | transformer_s2: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3159): LTT 0.99 labels 17,545, accuracy of answers 0.9555
+2026-12-03 08:18:44 | INFO    | transformer_s2: ood_aes_ctr AUROC msp 0.9366, entropy 0.9263, energy 0.9079, byte entropy 0.9113
+2026-12-03 08:18:46 | INFO    | transformer_s2: ood_random AUROC msp 0.9372, entropy 0.9264, energy 0.9080, byte entropy 0.9113
+2026-12-03 08:18:46 | INFO    | transformer_s2 | ECE 0.0223 -> 0.0021 | coverage at 99% target 0.708 (accuracy 0.9903) | aps@0.95 coverage 0.9507, mean size 4.07

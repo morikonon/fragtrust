@@ -1,0 +1,30 @@
+2026-12-03 10:07:25 | INFO    | cnn_m_ens: robustness analysis, temperature 0.9533 from trust.json, 1000 draws
+2026-12-03 10:07:27 | INFO    | cnn_m_ens: fixed split, target 0.95: ltt coverage 0.7977, empirical coverage 0.8004, margin coverage 0.7986
+2026-12-03 10:07:27 | INFO    | cnn_m_ens: fixed split, target 0.99: ltt coverage 0.7073, empirical coverage 0.7105, margin coverage 0.7082
+2026-12-03 10:07:27 | INFO    | cnn_m_ens: resampling val_b/test (1000 draws, calibration sizes [1000, 5000, 20000, 75000] + full)
+2026-12-03 10:07:56 | INFO    | resampling: 100/1000 draws (29 s)
+2026-12-03 10:08:26 | INFO    | resampling: 200/1000 draws (59 s)
+2026-12-03 10:08:56 | INFO    | resampling: 300/1000 draws (89 s)
+2026-12-03 10:09:27 | INFO    | resampling: 400/1000 draws (120 s)
+2026-12-03 10:09:59 | INFO    | resampling: 500/1000 draws (152 s)
+2026-12-03 10:10:30 | INFO    | resampling: 600/1000 draws (183 s)
+2026-12-03 10:11:02 | INFO    | resampling: 700/1000 draws (215 s)
+2026-12-03 10:11:33 | INFO    | resampling: 800/1000 draws (246 s)
+2026-12-03 10:12:04 | INFO    | resampling: 900/1000 draws (277 s)
+2026-12-03 10:12:35 | INFO    | resampling: 1000/1000 draws (308 s)
+2026-12-03 10:12:35 | INFO    | cnn_m_ens: at 95% (full val_b) violation rate / test shortfall rate: ltt 0.003 / 0.043, empirical 0.562 / 0.563, margin 0.031 / 0.056
+2026-12-03 10:12:35 | INFO    | cnn_m_ens: at 99% (full val_b) violation rate / test shortfall rate: ltt 0.023 / 0.023, empirical 0.519 / 0.519, margin 0.034 / 0.069
+2026-12-03 10:12:35 | INFO    | cnn_m_ens: conformal classes below target, naive / significant (Holm): lac@0.90 25/23, lac@0.95 22/21, aps@0.90 23/19, aps@0.95 24/16, raps@0.90 19/17, raps@0.95 22/20
+2026-12-03 10:12:35 | INFO    | cnn_m_ens: selective classes below target, naive / significant (Holm): ltt@0.95 24/24, ltt@0.99 28/22
+2026-12-03 10:12:35 | INFO    | cnn_m_ens: AES-CTR probe vs high-entropy test blocks, 1000 bootstrap draws
+2026-12-03 10:13:01 | INFO    | cnn_m_ens: AUROC vs all (768000 blocks): msp 0.9345, byte_entropy 0.9113
+2026-12-03 10:13:11 | INFO    | cnn_m_ens: AUROC vs compressed_types (317369 blocks): msp 0.8785, byte_entropy 0.8345
+2026-12-03 10:13:21 | INFO    | cnn_m_ens: AUROC vs entropy>=7.9 (340937 blocks): msp 0.8530, byte_entropy 0.8002
+2026-12-03 10:13:25 | INFO    | cnn_m_ens: AUROC vs entropy>=7.95 (128981 blocks): msp 0.6822, byte_entropy 0.4975
+2026-12-03 10:13:25 | INFO    | cnn_m_ens: Zipf priors at 0.95: LTT accuracy of answers [0.9365954633262451, 0.8934382160128008, 0.9334701389647934, 0.9444544666457199, 0.9494750430670446]
+2026-12-03 10:13:26 | INFO    | cnn_m_ens: Zipf priors at 0.99: LTT accuracy of answers [0.9864644832567331, 0.9746521697796765, 0.9863036006877748, 0.987896129237947, 0.9890114808743127]
+2026-12-03 10:13:26 | INFO    | cnn_m_ens: bootstrap CIs over 768000 test blocks, 1000 draws
+2026-12-03 10:16:46 | INFO    | cnn_m_ens: accuracy val_a 0.8014, val_b 0.8010, test 0.8010; val - test 0.0002 (p = 0.78)
+2026-12-03 10:16:46 | INFO    | cnn_m_ens: answered at LTT 0.95: accuracy val_a 0.9520, val_b 0.9515, test 0.9506; val - test p = 0.025
+2026-12-03 10:16:46 | INFO    | cnn_m_ens: answered at LTT 0.99: accuracy val_a 0.9905, val_b 0.9907, test 0.9905; val - test p = 0.67
+2026-12-03 10:16:46 | INFO    | cnn_m_ens: wrote results/runs/cnn_m_ens/analysis/robustness.json

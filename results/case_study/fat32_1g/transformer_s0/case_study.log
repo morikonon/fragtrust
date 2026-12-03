@@ -1,0 +1,2 @@
+2026-12-02 23:13:27 | INFO    | transformer_s0: wrote results/case_study/fat32_1g/transformer_s0/case_study.json and copied the image record to results/case_study/fat32_1g/build.json
+2026-12-02 23:13:27 | INFO    | transformer_s0 on fat32_1g | accuracy 0.3085 | coverage@0.99 0.458 (accuracy 0.5022) | aps@0.95 coverage 0.640 | signatures: coverage 0.357

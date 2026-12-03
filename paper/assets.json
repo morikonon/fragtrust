@@ -1,6 +1,6 @@
 {
-  "created": "2026-11-30T08:29:05+00:00",
-  "git_commit": "f4ba3381a1419266e26072a39a5e4714d1edc2dd-dirty",
+  "created": "2026-12-03T10:51:01+00:00",
+  "git_commit": "f9fe9d56274f381254191d43246d4ce0e9c738a8-dirty",
   "config": "configs/paper.yaml",
   "assets": {
     "figure:reliability": {
@@ -9,6 +9,10 @@
         "paper/figures/reliability.png"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/reliability_temperature_scaled.csv",
+        "results/runs/byteresnet_pre/analysis/reliability_uncalibrated.csv",
+        "results/runs/cnn_m_ens/analysis/reliability_temperature_scaled.csv",
+        "results/runs/cnn_m_ens/analysis/reliability_uncalibrated.csv",
         "results/runs/cnn_m_s0/analysis/reliability_temperature_scaled.csv",
         "results/runs/cnn_m_s0/analysis/reliability_uncalibrated.csv",
         "results/runs/lgbm_s0/analysis/reliability_temperature_scaled.csv",
@@ -23,6 +27,8 @@
         "paper/figures/risk_coverage.png"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/risk_coverage.csv",
+        "results/runs/cnn_m_ens/analysis/risk_coverage.csv",
         "results/runs/cnn_m_s0/analysis/risk_coverage.csv",
         "results/runs/lgbm_s0/analysis/risk_coverage.csv",
         "results/runs/transformer_s0/analysis/risk_coverage.csv"
@@ -34,10 +40,16 @@
         "paper/figures/per_class_f1.png"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/per_class_test.csv",
         "results/runs/cnn_m_s0/per_class_test.csv",
         "results/runs/cnn_m_s1/per_class_test.csv",
+        "results/runs/cnn_m_s2/per_class_test.csv",
         "results/runs/lgbm_s0/per_class_test.csv",
-        "results/runs/transformer_s0/per_class_test.csv"
+        "results/runs/lgbm_s1/per_class_test.csv",
+        "results/runs/lgbm_s2/per_class_test.csv",
+        "results/runs/transformer_s0/per_class_test.csv",
+        "results/runs/transformer_s1/per_class_test.csv",
+        "results/runs/transformer_s2/per_class_test.csv"
       ]
     },
     "figure:entropy": {
@@ -46,10 +58,26 @@
         "paper/figures/entropy.png"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/entropy_bins.csv",
+        "results/runs/cnn_m_ens/analysis/entropy_bins.csv",
         "results/runs/cnn_m_s0/analysis/entropy_bins.csv",
         "results/runs/cnn_m_s1/analysis/entropy_bins.csv",
+        "results/runs/cnn_m_s2/analysis/entropy_bins.csv",
         "results/runs/lgbm_s0/analysis/entropy_bins.csv",
-        "results/runs/transformer_s0/analysis/entropy_bins.csv"
+        "results/runs/lgbm_s1/analysis/entropy_bins.csv",
+        "results/runs/lgbm_s2/analysis/entropy_bins.csv",
+        "results/runs/transformer_s0/analysis/entropy_bins.csv",
+        "results/runs/transformer_s1/analysis/entropy_bins.csv",
+        "results/runs/transformer_s2/analysis/entropy_bins.csv"
+      ]
+    },
+    "figure:disk_map": {
+      "files": [
+        "paper/figures/disk_map.svg",
+        "paper/figures/disk_map.png"
+      ],
+      "sources": [
+        "results/case_study/fat32_1g/cnn_m_s0/disk_map.npz"
       ]
     },
     "table:dataset": {
@@ -77,10 +105,17 @@
         "paper/tables/duplicates.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/trust.json",
+        "results/runs/cnn_m_ens/analysis/trust.json",
         "results/runs/cnn_m_s0/analysis/trust.json",
         "results/runs/cnn_m_s1/analysis/trust.json",
+        "results/runs/cnn_m_s2/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
-        "results/runs/transformer_s0/analysis/trust.json"
+        "results/runs/lgbm_s1/analysis/trust.json",
+        "results/runs/lgbm_s2/analysis/trust.json",
+        "results/runs/transformer_s0/analysis/trust.json",
+        "results/runs/transformer_s1/analysis/trust.json",
+        "results/runs/transformer_s2/analysis/trust.json"
       ]
     },
     "table:main_results": {
@@ -89,14 +124,28 @@
         "paper/tables/main_results.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/meta.json",
+        "results/runs/byteresnet_pre/metrics.json",
+        "results/runs/cnn_m_ens/meta.json",
+        "results/runs/cnn_m_ens/metrics.json",
         "results/runs/cnn_m_s0/meta.json",
         "results/runs/cnn_m_s0/metrics.json",
         "results/runs/cnn_m_s1/meta.json",
         "results/runs/cnn_m_s1/metrics.json",
+        "results/runs/cnn_m_s2/meta.json",
+        "results/runs/cnn_m_s2/metrics.json",
         "results/runs/lgbm_s0/meta.json",
         "results/runs/lgbm_s0/metrics.json",
+        "results/runs/lgbm_s1/meta.json",
+        "results/runs/lgbm_s1/metrics.json",
+        "results/runs/lgbm_s2/meta.json",
+        "results/runs/lgbm_s2/metrics.json",
         "results/runs/transformer_s0/meta.json",
-        "results/runs/transformer_s0/metrics.json"
+        "results/runs/transformer_s0/metrics.json",
+        "results/runs/transformer_s1/meta.json",
+        "results/runs/transformer_s1/metrics.json",
+        "results/runs/transformer_s2/meta.json",
+        "results/runs/transformer_s2/metrics.json"
       ]
     },
     "table:calibration": {
@@ -105,10 +154,17 @@
         "paper/tables/calibration.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/trust.json",
+        "results/runs/cnn_m_ens/analysis/trust.json",
         "results/runs/cnn_m_s0/analysis/trust.json",
         "results/runs/cnn_m_s1/analysis/trust.json",
+        "results/runs/cnn_m_s2/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
-        "results/runs/transformer_s0/analysis/trust.json"
+        "results/runs/lgbm_s1/analysis/trust.json",
+        "results/runs/lgbm_s2/analysis/trust.json",
+        "results/runs/transformer_s0/analysis/trust.json",
+        "results/runs/transformer_s1/analysis/trust.json",
+        "results/runs/transformer_s2/analysis/trust.json"
       ]
     },
     "table:selective": {
@@ -117,10 +173,17 @@
         "paper/tables/selective.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/trust.json",
+        "results/runs/cnn_m_ens/analysis/trust.json",
         "results/runs/cnn_m_s0/analysis/trust.json",
         "results/runs/cnn_m_s1/analysis/trust.json",
+        "results/runs/cnn_m_s2/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
-        "results/runs/transformer_s0/analysis/trust.json"
+        "results/runs/lgbm_s1/analysis/trust.json",
+        "results/runs/lgbm_s2/analysis/trust.json",
+        "results/runs/transformer_s0/analysis/trust.json",
+        "results/runs/transformer_s1/analysis/trust.json",
+        "results/runs/transformer_s2/analysis/trust.json"
       ]
     },
     "table:violations": {
@@ -129,10 +192,17 @@
         "paper/tables/violations.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/robustness.json",
+        "results/runs/cnn_m_ens/analysis/robustness.json",
         "results/runs/cnn_m_s0/analysis/robustness.json",
         "results/runs/cnn_m_s1/analysis/robustness.json",
+        "results/runs/cnn_m_s2/analysis/robustness.json",
         "results/runs/lgbm_s0/analysis/robustness.json",
-        "results/runs/transformer_s0/analysis/robustness.json"
+        "results/runs/lgbm_s1/analysis/robustness.json",
+        "results/runs/lgbm_s2/analysis/robustness.json",
+        "results/runs/transformer_s0/analysis/robustness.json",
+        "results/runs/transformer_s1/analysis/robustness.json",
+        "results/runs/transformer_s2/analysis/robustness.json"
       ]
     },
     "table:conformal": {
@@ -141,10 +211,17 @@
         "paper/tables/conformal.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/trust.json",
+        "results/runs/cnn_m_ens/analysis/trust.json",
         "results/runs/cnn_m_s0/analysis/trust.json",
         "results/runs/cnn_m_s1/analysis/trust.json",
+        "results/runs/cnn_m_s2/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
-        "results/runs/transformer_s0/analysis/trust.json"
+        "results/runs/lgbm_s1/analysis/trust.json",
+        "results/runs/lgbm_s2/analysis/trust.json",
+        "results/runs/transformer_s0/analysis/trust.json",
+        "results/runs/transformer_s1/analysis/trust.json",
+        "results/runs/transformer_s2/analysis/trust.json"
       ]
     },
     "table:ood": {
@@ -153,10 +230,39 @@
         "paper/tables/ood.csv"
       ],
       "sources": [
+        "results/runs/byteresnet_pre/analysis/trust.json",
+        "results/runs/cnn_m_ens/analysis/trust.json",
         "results/runs/cnn_m_s0/analysis/trust.json",
         "results/runs/cnn_m_s1/analysis/trust.json",
+        "results/runs/cnn_m_s2/analysis/trust.json",
         "results/runs/lgbm_s0/analysis/trust.json",
-        "results/runs/transformer_s0/analysis/trust.json"
+        "results/runs/lgbm_s1/analysis/trust.json",
+        "results/runs/lgbm_s2/analysis/trust.json",
+        "results/runs/transformer_s0/analysis/trust.json",
+        "results/runs/transformer_s1/analysis/trust.json",
+        "results/runs/transformer_s2/analysis/trust.json"
+      ]
+    },
+    "table:case_study": {
+      "files": [
+        "paper/tables/case_study.md",
+        "paper/tables/case_study.csv"
+      ],
+      "sources": [
+        "results/case_study/fat32_1g/cnn_m_s0/case_study.json",
+        "results/case_study/fat32_1g/lgbm_s0/case_study.json",
+        "results/case_study/fat32_1g/transformer_s0/case_study.json"
+      ]
+    },
+    "table:recalibration": {
+      "files": [
+        "paper/tables/recalibration.md",
+        "paper/tables/recalibration.csv"
+      ],
+      "sources": [
+        "results/case_study/fat32_1g/cnn_m_s0/case_study.json",
+        "results/case_study/fat32_1g/lgbm_s0/case_study.json",
+        "results/case_study/fat32_1g/transformer_s0/case_study.json"
       ]
     }
   }

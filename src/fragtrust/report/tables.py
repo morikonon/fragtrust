@@ -309,20 +309,18 @@ def case_study(ctx: Context) -> Table | None:
             "Accuracy, all blocks (%)": fmt(t["all"]["accuracy"]),
             "Answered (%)": fmt(t["all"]["coverage@0.99"]),
             "Accuracy of answers (%)": fmt_answers(t["all"]["selective_accuracy@0.99"]),
-            "Answered, middle blocks (%)": fmt(lookup(t, ("middle", "coverage@0.99"))),
             "Accuracy, fragmented files (%)": fmt(lookup(t, ("fragmented", "accuracy"))),
             "APS 95% coverage (%)": fmt(t["all"]["aps@0.95_coverage"]),
             "APS 95% set size": fmt(t["all"]["aps@0.95_size"], kind=DEC2),
         })
     sig = reports[0][1]["signatures"]
-    for variant, name in (("header", "Signatures, header only"), ("propagated", "Signatures + contiguous carving")):
+    for variant, name in (("header", "Carver, header only"), ("propagated", "Carver, propagated")):
         s = sig[variant]
         rows.append({
             "Method": name,
             "Accuracy, all blocks (%)": fmt(s["all"]["correct_overall"]),
             "Answered (%)": fmt(s["all"]["coverage"]),
             "Accuracy of answers (%)": fmt_answers(s["all"]["accuracy_answered"]),
-            "Answered, middle blocks (%)": fmt(lookup(s, ("middle", "coverage"))),
             "Accuracy, fragmented files (%)": fmt(lookup(s, ("fragmented", "correct_overall"))),
             "APS 95% coverage (%)": "–",
             "APS 95% set size": "–",
@@ -339,22 +337,21 @@ def recalibration(ctx: Context) -> Table | None:
     reports = [(label, r, src) for label, r, src in _case_reports(ctx) if "transferred" in r["recalibration"]]
     if not reports:
         return None
+    # Refitted rows only: the transferred parameters are in Table case_study (page limit); the caption
+    # gives the transferred temperatures. "meets@0.99" is 0 in every split and is stated in the caption.
     rows = []
     for label, r, _ in reports:
-        rec = r["recalibration"]
-        for params in ("transferred", "recalibrated"):
-            m = rec[params]
-            rows.append({
-                "Model": label,
-                "Fitted on": "FFT-75 (transferred)" if params == "transferred" else f"{rec['cal_fraction']:.0%} of image files",
-                "T": _split_stat(m, "temperature", DEC2),
-                "Answered at 99% (%)": _split_stat(m, "coverage@0.99"),
-                "Accuracy of answers (%)": fmt_answers(m["selective_accuracy@0.99"]["mean"], m["selective_accuracy@0.99"]["std"]),
-                "Splits meeting 99% (%)": fmt(m["meets@0.99"]["mean"]),
-                "Splits with no answers at 99% (%)": fmt(lookup(m, ("no_answers@0.99", "mean"))),
-                "APS 95% coverage (%)": _split_stat(m, "aps@0.95_coverage"),
-                "APS 95% set size": _split_stat(m, "aps@0.95_size", DEC2),
-            })
+        m = r["recalibration"]["recalibrated"]
+        rows.append({
+            "Model": label,
+            "T": _split_stat(m, "temperature", DEC2),
+            "Answered at 99% (%)": _split_stat(m, "coverage@0.99"),
+            "No answers at 99% (% of splits)": fmt(lookup(m, ("no_answers@0.99", "mean"))),
+            "Answered at 95% (%)": _split_stat(m, "coverage@0.95"),
+            "Meeting 95% (% of splits)": fmt(lookup(m, ("meets@0.95", "mean"))),
+            "APS 95% coverage (%)": _split_stat(m, "aps@0.95_coverage"),
+            "APS 95% set size": _split_stat(m, "aps@0.95_size", DEC2),
+        })
     return pd.DataFrame(rows), [src for _, _, src in reports]
 
 

@@ -4,36 +4,64 @@
   "seed": 1,
   "dataset": "fft75_4096_s1_v1",
   "started": "2026-11-27T19:58:32+00:00",
-  "git_commit": "a9af5ea53656c3ddb62ddc33cf0921269e13a72f-dirty",
+  "git_commit": null,
   "hardware": {
-    "host": "vm-tesla",
-    "platform": "Linux-6.5.0-1017-gcp-x86_64-with-glibc2.35",
-    "python": "3.10.12",
-    "cpu": "Intel(R) Xeon(R) Gold 6354 CPU @ 3.00GHz",
-    "cpu_count": 40,
-    "cpus_available": 40,
-    "ram_gb": 503.7,
-    "cuda": "12.4",
+    "host": "6113301db229",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "AMD EPYC 7702 64-Core Processor",
+    "cpu_count": 128,
+    "cpus_available": 15,
+    "ram_gb": 503.5,
+    "cuda": "12.9",
     "mps": false,
     "gpus": [
       {
-        "name": "NVIDIA A100-PCIE-40GB",
-        "memory_gb": 39.4
+        "name": "NVIDIA RTX 4000 Ada Generation",
+        "memory_gb": 19.6
       }
     ],
     "packages": {
-      "numpy": "2.2.6",
-      "pandas": "2.3.3",
-      "scipy": "1.15.3",
-      "scikit-learn": "1.7.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
       "lightgbm": "4.7.0",
-      "torch": "2.6.0+cu124",
-      "cryptography": "50.0.2",
+      "torch": "2.8.0+cu129",
+      "cryptography": "51.0.0",
       "pyyaml": "6.0.4",
-      "matplotlib": "3.10.9",
+      "matplotlib": "3.11.2",
       "onnx": "1.23.2",
-      "onnxruntime": "1.23.2"
+      "onnxruntime": "1.32.0"
     },
-    "cudnn": 90100
+    "cudnn": 91002
+  },
+  "finished": "2026-12-03T03:15:35+00:00",
+  "wall_seconds": 14101.7,
+  "logits_kind": "log_probs",
+  "best_iteration": 877,
+  "model_bytes": 466377317,
+  "train_blocks": 1500000,
+  "train_seconds": 8776.4,
+  "lightgbm_params": {
+    "objective": "multiclass",
+    "num_class": 75,
+    "metric": [
+      "multi_logloss",
+      "multi_error"
+    ],
+    "seed": 1,
+    "num_threads": 14,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbosity": -1,
+    "max_bin": 63,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_leaves": 63,
+    "learning_rate": 0.05
   }
 }

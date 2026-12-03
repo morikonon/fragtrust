@@ -1,0 +1,40 @@
+2026-12-03 03:15:35 | INFO    | run lgbm_s2 | dataset fft75_4096_s1_v1 (75 classes) | git None
+2026-12-03 03:15:35 | INFO    | LightGBM params: {'objective': 'multiclass', 'num_class': 75, 'metric': ['multi_logloss', 'multi_error'], 'seed': 2, 'num_threads': 14, 'deterministic': True, 'force_row_wise': True, 'verbosity': -1, 'max_bin': 63, 'min_data_in_leaf': 50, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'num_leaves': 63, 'learning_rate': 0.05}
+2026-12-03 03:15:35 | INFO    | train 1,500,000 blocks x 262 features
+2026-12-03 03:15:48 | INFO    | Training until validation scores don't improve for 50 rounds
+2026-12-03 03:19:33 | INFO    | [25]	val_a's multi_logloss: 1.42795	val_a's multi_error: 0.336373
+2026-12-03 03:23:45 | INFO    | [50]	val_a's multi_logloss: 1.19954	val_a's multi_error: 0.320433
+2026-12-03 03:28:16 | INFO    | [75]	val_a's multi_logloss: 1.12232	val_a's multi_error: 0.311007
+2026-12-03 03:32:43 | INFO    | [100]	val_a's multi_logloss: 1.08317	val_a's multi_error: 0.304553
+2026-12-03 03:37:20 | INFO    | [125]	val_a's multi_logloss: 1.0583	val_a's multi_error: 0.300093
+2026-12-03 03:41:52 | INFO    | [150]	val_a's multi_logloss: 1.04036	val_a's multi_error: 0.296513
+2026-12-03 03:46:24 | INFO    | [175]	val_a's multi_logloss: 1.02667	val_a's multi_error: 0.293453
+2026-12-03 03:50:51 | INFO    | [200]	val_a's multi_logloss: 1.0157	val_a's multi_error: 0.291087
+2026-12-03 03:55:21 | INFO    | [225]	val_a's multi_logloss: 1.00693	val_a's multi_error: 0.289567
+2026-12-03 03:59:44 | INFO    | [250]	val_a's multi_logloss: 0.999724	val_a's multi_error: 0.287907
+2026-12-03 04:04:11 | INFO    | [275]	val_a's multi_logloss: 0.993979	val_a's multi_error: 0.286887
+2026-12-03 04:08:30 | INFO    | [300]	val_a's multi_logloss: 0.9888	val_a's multi_error: 0.285507
+2026-12-03 04:12:48 | INFO    | [325]	val_a's multi_logloss: 0.984572	val_a's multi_error: 0.28496
+2026-12-03 04:17:01 | INFO    | [350]	val_a's multi_logloss: 0.980971	val_a's multi_error: 0.28422
+2026-12-03 04:21:20 | INFO    | [375]	val_a's multi_logloss: 0.977863	val_a's multi_error: 0.283873
+2026-12-03 04:25:26 | INFO    | [400]	val_a's multi_logloss: 0.975383	val_a's multi_error: 0.28336
+2026-12-03 04:29:16 | INFO    | [425]	val_a's multi_logloss: 0.972944	val_a's multi_error: 0.282533
+2026-12-03 04:33:01 | INFO    | [450]	val_a's multi_logloss: 0.971041	val_a's multi_error: 0.2821
+2026-12-03 04:36:46 | INFO    | [475]	val_a's multi_logloss: 0.969301	val_a's multi_error: 0.28162
+2026-12-03 04:40:37 | INFO    | [500]	val_a's multi_logloss: 0.967799	val_a's multi_error: 0.2813
+2026-12-03 04:44:44 | INFO    | [525]	val_a's multi_logloss: 0.966504	val_a's multi_error: 0.280773
+2026-12-03 04:49:00 | INFO    | [550]	val_a's multi_logloss: 0.965393	val_a's multi_error: 0.280587
+2026-12-03 04:53:08 | INFO    | [575]	val_a's multi_logloss: 0.964532	val_a's multi_error: 0.28006
+2026-12-03 04:56:55 | INFO    | [600]	val_a's multi_logloss: 0.963747	val_a's multi_error: 0.279653
+2026-12-03 05:00:37 | INFO    | [625]	val_a's multi_logloss: 0.96309	val_a's multi_error: 0.27952
+2026-12-03 05:04:18 | INFO    | [650]	val_a's multi_logloss: 0.962553	val_a's multi_error: 0.279507
+2026-12-03 05:08:05 | INFO    | [675]	val_a's multi_logloss: 0.962086	val_a's multi_error: 0.279407
+2026-12-03 05:11:52 | INFO    | [700]	val_a's multi_logloss: 0.961685	val_a's multi_error: 0.278933
+2026-12-03 05:15:34 | INFO    | [725]	val_a's multi_logloss: 0.961482	val_a's multi_error: 0.278787
+2026-12-03 05:19:12 | INFO    | [750]	val_a's multi_logloss: 0.961245	val_a's multi_error: 0.278633
+2026-12-03 05:22:55 | INFO    | [775]	val_a's multi_logloss: 0.961285	val_a's multi_error: 0.27848
+2026-12-03 05:26:20 | INFO    | Early stopping, best iteration is:
+[748]	val_a's multi_logloss: 0.961213	val_a's multi_error: 0.278653
+2026-12-03 05:26:20 | INFO    | Evaluated only: multi_logloss
+2026-12-03 06:35:41 | INFO    | best iteration 748, 56100 trees, 130.8 min
+2026-12-03 06:35:42 | INFO    | lgbm_s2 done | test accuracy 0.7211 | macro-F1 0.7244

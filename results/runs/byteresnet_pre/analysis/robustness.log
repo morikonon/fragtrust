@@ -1,0 +1,30 @@
+2026-12-03 09:58:01 | INFO    | byteresnet_pre: robustness analysis, temperature 1.2135 from trust.json, 1000 draws
+2026-12-03 09:58:03 | INFO    | byteresnet_pre: fixed split, target 0.95: ltt coverage 0.8269, empirical coverage 0.8290, margin coverage 0.8272
+2026-12-03 09:58:03 | INFO    | byteresnet_pre: fixed split, target 0.99: ltt coverage 0.7447, empirical coverage 0.7470, margin coverage 0.7452
+2026-12-03 09:58:03 | INFO    | byteresnet_pre: resampling val_b/test (1000 draws, calibration sizes [1000, 5000, 20000, 75000] + full)
+2026-12-03 09:58:35 | INFO    | resampling: 100/1000 draws (32 s)
+2026-12-03 09:59:07 | INFO    | resampling: 200/1000 draws (64 s)
+2026-12-03 09:59:38 | INFO    | resampling: 300/1000 draws (95 s)
+2026-12-03 10:00:10 | INFO    | resampling: 400/1000 draws (126 s)
+2026-12-03 10:00:42 | INFO    | resampling: 500/1000 draws (158 s)
+2026-12-03 10:01:14 | INFO    | resampling: 600/1000 draws (191 s)
+2026-12-03 10:01:47 | INFO    | resampling: 700/1000 draws (224 s)
+2026-12-03 10:02:18 | INFO    | resampling: 800/1000 draws (254 s)
+2026-12-03 10:02:49 | INFO    | resampling: 900/1000 draws (285 s)
+2026-12-03 10:03:20 | INFO    | resampling: 1000/1000 draws (317 s)
+2026-12-03 10:03:20 | INFO    | byteresnet_pre: at 95% (full val_b) violation rate / test shortfall rate: ltt 0.010 / 0.010, empirical 0.519 / 0.519, margin 0.021 / 0.052
+2026-12-03 10:03:20 | INFO    | byteresnet_pre: at 99% (full val_b) violation rate / test shortfall rate: ltt 0.011 / 0.011, empirical 0.519 / 0.520, margin 0.030 / 0.056
+2026-12-03 10:03:20 | INFO    | byteresnet_pre: conformal classes below target, naive / significant (Holm): lac@0.90 24/23, lac@0.95 22/21, aps@0.90 27/16, aps@0.95 26/17, raps@0.90 20/17, raps@0.95 22/20
+2026-12-03 10:03:20 | INFO    | byteresnet_pre: selective classes below target, naive / significant (Holm): ltt@0.95 24/24, ltt@0.99 24/23
+2026-12-03 10:03:20 | INFO    | byteresnet_pre: AES-CTR probe vs high-entropy test blocks, 1000 bootstrap draws
+2026-12-03 10:03:43 | INFO    | byteresnet_pre: AUROC vs all (768000 blocks): msp 0.9394, byte_entropy 0.9113
+2026-12-03 10:03:52 | INFO    | byteresnet_pre: AUROC vs compressed_types (317369 blocks): msp 0.8863, byte_entropy 0.8345
+2026-12-03 10:04:01 | INFO    | byteresnet_pre: AUROC vs entropy>=7.9 (340937 blocks): msp 0.8639, byte_entropy 0.8002
+2026-12-03 10:04:05 | INFO    | byteresnet_pre: AUROC vs entropy>=7.95 (128981 blocks): msp 0.6941, byte_entropy 0.4975
+2026-12-03 10:04:05 | INFO    | byteresnet_pre: Zipf priors at 0.95: LTT accuracy of answers [0.9349556691758197, 0.8935595514253285, 0.9426512456399156, 0.9446069915432093, 0.9530107963767788]
+2026-12-03 10:04:05 | INFO    | byteresnet_pre: Zipf priors at 0.99: LTT accuracy of answers [0.9879743714689275, 0.9808569814119588, 0.9854684251518437, 0.9898963688945089, 0.9903064266945693]
+2026-12-03 10:04:05 | INFO    | byteresnet_pre: bootstrap CIs over 768000 test blocks, 1000 draws
+2026-12-03 10:07:25 | INFO    | byteresnet_pre: accuracy val_a 0.8205, val_b 0.8202, test 0.8205; val - test -0.0002 (p = 0.79)
+2026-12-03 10:07:25 | INFO    | byteresnet_pre: answered at LTT 0.95: accuracy val_a 0.9510, val_b 0.9512, test 0.9509; val - test p = 0.71
+2026-12-03 10:07:25 | INFO    | byteresnet_pre: answered at LTT 0.99: accuracy val_a 0.9905, val_b 0.9906, test 0.9905; val - test p = 0.73
+2026-12-03 10:07:25 | INFO    | byteresnet_pre: wrote results/runs/byteresnet_pre/analysis/robustness.json

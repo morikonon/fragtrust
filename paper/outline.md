@@ -8,6 +8,23 @@ Status of inputs: no real results yet except CNN-M seed 0 training (about 77 % v
 written yet; every claim that depends on the novelty check is marked [NOVELTY]; every missing
 reference is `[CITE: ...]`.
 
+## W6 update (2026-12-03): case study filled
+
+- RQ4 written from results/case_study/fat32_1g (lgbm_s0, cnn_m_s0, transformer_s0; groups.json;
+  build.json copy under results/). Negative transfer result: accuracy 29.3–30.9 %, answers at the 99 % LTT
+  threshold 50.2–63.2 % correct, meets = False in every group; group accuracy 69.4–71.4 % (zip -> other
+  deflate containers, Mach-O (mostly arm64) -> elf/dll, png -> office/apk); refit on 20 % of files: no answers
+  at 99 % in 85–100 % of splits, APS 93–94 % coverage with 25–31 types; carver header-only 1.1 % at 99.4 %,
+  propagated 35.7 % at 79.8 %; encrypted clusters abstained >= 98.3 % at 99 %.
+- Numbering: Table 1 main_results, 2 violations, 3 case_study, 4 recalibration; Fig. 1 reliability.
+- Cut for space: Table calibration (aECE range now in the text), Fig. disk_map, contribution 5 (in Sect. 3),
+  Related Work "Confidence and rejection" to two sentences, several prose trims (6.2, 6.3, Sect. 5).
+- Generators changed (tables.py): recalibration = refitted rows only, 8 columns; case_study without the
+  "Answered, middle blocks" column, carver rows "Carver, header only / propagated".
+- Preview: 12 pp, last page ends at y = 512 of 606 pt; a simulated ByteResNet row plus ~140 words for the
+  ByteResNet and seed text still gives 12 pp at the same end point (float gap absorbs it).
+  Float positions matter in the HTML preview: Table 2 marker sits before "Per type and under a skewed".
+
 ## W5 update (2026-11-30): draft v4 after review V1 and coder C11
 
 - New Table 3 = `violations.md` (LTT / margin / empirical violation rate with CI, test shortfall,

@@ -1,31 +1,63 @@
 
-==> [2026-11-27 21:43:00] system packages
-WARNING: missing mtools; install them as root (dosfstools and mtools are only needed to build the case-study image)
+==> [2026-12-02 22:45:38] system packages
+dosfstools, mtools, tmux, wget: present
 
-==> [2026-11-27 21:43:00] python environment (.venv isolated)
-ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
-fragtrust 0.1.0 requires cryptography>=42, which is not installed.
-fragtrust 0.1.0 requires lightgbm>=4.3, which is not installed.
-fragtrust 0.1.0 requires matplotlib>=3.8, which is not installed.
-fragtrust 0.1.0 requires numpy>=1.26, which is not installed.
-fragtrust 0.1.0 requires pandas>=2.1, which is not installed.
-fragtrust 0.1.0 requires pyyaml>=6.0, which is not installed.
-fragtrust 0.1.0 requires scikit-learn>=1.4, which is not installed.
-fragtrust 0.1.0 requires scipy>=1.11, which is not installed.
+==> [2026-12-02 22:45:41] python environment (.venv --system-site-packages)
 
-==> [2026-11-27 21:45:00] PyTorch and GPU
-torch 2.6.0+cu124 | CUDA build 12.4 | GPU visible: True
-GPU: NVIDIA A100-PCIE-40GB
+==> [2026-12-02 22:45:50] PyTorch and GPU
+torch 2.8.0+cu129 | CUDA build 12.9 | GPU visible: True
+GPU: NVIDIA RTX 4000 Ada Generation
 
-==> [2026-11-27 21:45:02] tests (on Linux with the bench extra nothing should be skipped)
-..........s.......................................                       [100%]
-=========================== short test summary info ============================
-SKIPPED [1] tests/test_case_study.py:146: needs dosfstools and mtools (Linux)
-49 passed, 1 skipped in 16.40s
+==> [2026-12-02 22:45:53] tests (on Linux with the bench and external extras nothing should be skipped)
+..............F......................................................... [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+_____________ test_build_image_fragments_and_survives_quick_format _____________
 
-==> [2026-11-27 21:45:20] hardware record
-Intel(R) Xeon(R) Gold 6354 CPU @ 3.00GHz | 40 of 40 cores available | 503.7 GB RAM | GPU: NVIDIA A100-PCIE-40GB
-written: results/hardware.json, results/environment.txt
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_build_image_fragments_and0')
 
-setup finished
-EXIT=0
+    @pytest.mark.skipif(not _have_fat_tools(), reason="needs dosfstools and mtools (Linux)")
+    def test_build_image_fragments_and_survives_quick_format(tmp_path):
+        files = tmp_path / "files"
+        rng = np.random.default_rng(0)
+        for i, (ext, kb) in enumerate([("jpg", 300), ("pdf", 200), ("txt", 40), ("bin", 120), ("png", 500)] * 2):
+            (files / f"d{i % 3}").mkdir(parents=True, exist_ok=True)
+            (files / f"d{i % 3}" / f"file{i}.{ext}").write_bytes(rng.integers(1, 256, kb * 1024, dtype=np.uint8).tobytes())
+        (files / "labels.csv").write_text("path,label\nd0/file3.bin,encrypted\n")
+        cfg = {"name": "tiny", "files_dir": str(files), "out_dir": str(tmp_path / "image"), "size_mb": 40, "cluster_size": 512,
+               "volume_label": "TEST", "seed": 0, "filler_kb": [4, 64], "tail_mb": 2, "keep_preformat": True}
+        out = build_image(cfg, ["jpg", "pdf", "txt", "png"])
+    
+        report = json.loads((out / "build.json").read_text())
+        assert report["verification"]["files_reassembled"] == 10
+        assert report["verification"]["evidence_clusters_changed_by_format"] == 0
+        assert report["verification"]["files_after_format"] == 0
+>       assert report["evidence"]["fragmented_files"] > 0
+E       assert 0 > 0
+
+tests/test_case_study.py:196: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 22:46:02 | INFO    | 10 evidence files, 2.3 MB; labels: pdf 2, txt 2, png 2, jpg 2, unknown 1, encrypted 1
+2026-12-02 22:46:03 | INFO    | 1084 fillers written, 542 deleted; 20.4 MB free for 2.3 MB of evidence
+2026-12-02 22:46:03 | INFO    | image ready: /tmp/pytest-of-root/pytest-0/test_build_image_fragments_and0/image/image.img (4640 evidence clusters, 0 fragmented files, 0 clusters changed by format)
+------------------------------ Captured log call -------------------------------
+INFO     fragtrust.case_study.build:build.py:133 10 evidence files, 2.3 MB; labels: pdf 2, txt 2, png 2, jpg 2, unknown 1, encrypted 1
+INFO     fragtrust.case_study.build:build.py:139 1084 fillers written, 542 deleted; 20.4 MB free for 2.3 MB of evidence
+INFO     fragtrust.case_study.build:build.py:188 image ready: /tmp/pytest-of-root/pytest-0/test_build_image_fragments_and0/image/image.img (4640 evidence clusters, 0 fragmented files, 0 clusters changed by format)
+=============================== warnings summary ===============================
+tests/test_external.py::test_external_run_is_a_normal_run
+tests/test_pipeline.py::test_full_pipeline
+  /workspace/fragtrust/src/fragtrust/summarize.py:67: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+    by_model = grouped.mean().join(grouped.std(), rsuffix="_std").join(runs.groupby("model").size().rename("n_runs"))
+
+tests/test_report.py::test_report_builds_every_available_asset
+  /workspace/fragtrust/src/fragtrust/report/figures.py:328: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    type_cmap.set_bad(EMPTY)
+
+tests/test_report.py::test_report_builds_every_available_asset
+  /workspace/fragtrust/src/fragtrust/report/figures.py:330: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    share_cmap.set_bad(EMPTY)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 96 passed, 4 warnings in 65.02s (0:01:05)
+FAILED (exit 1): python -m pytest -rs

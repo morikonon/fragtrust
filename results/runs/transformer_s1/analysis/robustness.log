@@ -1,0 +1,30 @@
+2026-12-03 09:39:59 | INFO    | transformer_s1: robustness analysis, temperature 1.3054 from trust.json, 1000 draws
+2026-12-03 09:40:00 | INFO    | transformer_s1: fixed split, target 0.95: ltt coverage 0.7935, empirical coverage 0.7955, margin coverage 0.7940
+2026-12-03 09:40:00 | INFO    | transformer_s1: fixed split, target 0.99: ltt coverage 0.7058, empirical coverage 0.7088, margin coverage 0.7067
+2026-12-03 09:40:00 | INFO    | transformer_s1: resampling val_b/test (1000 draws, calibration sizes [1000, 5000, 20000, 75000] + full)
+2026-12-03 09:40:29 | INFO    | resampling: 100/1000 draws (29 s)
+2026-12-03 09:40:58 | INFO    | resampling: 200/1000 draws (57 s)
+2026-12-03 09:41:26 | INFO    | resampling: 300/1000 draws (86 s)
+2026-12-03 09:41:56 | INFO    | resampling: 400/1000 draws (116 s)
+2026-12-03 09:42:25 | INFO    | resampling: 500/1000 draws (145 s)
+2026-12-03 09:42:54 | INFO    | resampling: 600/1000 draws (174 s)
+2026-12-03 09:43:23 | INFO    | resampling: 700/1000 draws (203 s)
+2026-12-03 09:43:52 | INFO    | resampling: 800/1000 draws (232 s)
+2026-12-03 09:44:21 | INFO    | resampling: 900/1000 draws (261 s)
+2026-12-03 09:44:50 | INFO    | resampling: 1000/1000 draws (290 s)
+2026-12-03 09:44:50 | INFO    | transformer_s1: at 95% (full val_b) violation rate / test shortfall rate: ltt 0.004 / 0.013, empirical 0.527 / 0.529, margin 0.024 / 0.053
+2026-12-03 09:44:50 | INFO    | transformer_s1: at 99% (full val_b) violation rate / test shortfall rate: ltt 0.005 / 0.027, empirical 0.512 / 0.512, margin 0.035 / 0.070
+2026-12-03 09:44:50 | INFO    | transformer_s1: conformal classes below target, naive / significant (Holm): lac@0.90 26/24, lac@0.95 22/22, aps@0.90 35/17, aps@0.95 34/16, raps@0.90 23/21, raps@0.95 24/21
+2026-12-03 09:44:50 | INFO    | transformer_s1: selective classes below target, naive / significant (Holm): ltt@0.95 24/24, ltt@0.99 25/21
+2026-12-03 09:44:50 | INFO    | transformer_s1: AES-CTR probe vs high-entropy test blocks, 1000 bootstrap draws
+2026-12-03 09:45:14 | INFO    | transformer_s1: AUROC vs all (768000 blocks): msp 0.9363, byte_entropy 0.9113
+2026-12-03 09:45:22 | INFO    | transformer_s1: AUROC vs compressed_types (317369 blocks): msp 0.8807, byte_entropy 0.8345
+2026-12-03 09:45:31 | INFO    | transformer_s1: AUROC vs entropy>=7.9 (340937 blocks): msp 0.8575, byte_entropy 0.8002
+2026-12-03 09:45:35 | INFO    | transformer_s1: AUROC vs entropy>=7.95 (128981 blocks): msp 0.6826, byte_entropy 0.4975
+2026-12-03 09:45:35 | INFO    | transformer_s1: Zipf priors at 0.95: LTT accuracy of answers [0.9346564135265989, 0.896077842414669, 0.933992133041195, 0.945944376131446, 0.9555109105670331]
+2026-12-03 09:45:35 | INFO    | transformer_s1: Zipf priors at 0.99: LTT accuracy of answers [0.9875422438037885, 0.9807149969114488, 0.9844846290843027, 0.9898025301681109, 0.9919778383941121]
+2026-12-03 09:45:35 | INFO    | transformer_s1: bootstrap CIs over 768000 test blocks, 1000 draws
+2026-12-03 09:48:56 | INFO    | transformer_s1: accuracy val_a 0.7981, val_b 0.7967, test 0.7980; val - test -0.0006 (p = 0.48)
+2026-12-03 09:48:56 | INFO    | transformer_s1: answered at LTT 0.95: accuracy val_a 0.9511, val_b 0.9513, test 0.9508; val - test p = 0.44
+2026-12-03 09:48:56 | INFO    | transformer_s1: answered at LTT 0.99: accuracy val_a 0.9910, val_b 0.9907, test 0.9910; val - test p = 0.56
+2026-12-03 09:48:56 | INFO    | transformer_s1: wrote results/runs/transformer_s1/analysis/robustness.json

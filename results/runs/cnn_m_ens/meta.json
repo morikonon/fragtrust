@@ -1,0 +1,15 @@
+{
+  "run_id": "cnn_m_ens",
+  "model": "cnn_m_ens",
+  "members": [
+    "cnn_m_s0",
+    "cnn_m_s1",
+    "cnn_m_s2"
+  ],
+  "logits_kind": "log_probs",
+  "params": 1747041,
+  "model_bytes": 7025023,
+  "train_seconds": 10075.260373189114,
+  "finished": "2026-12-03T08:16:07+00:00",
+  "git_commit": null
+}

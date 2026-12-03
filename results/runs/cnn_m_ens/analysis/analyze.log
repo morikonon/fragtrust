@@ -1,0 +1,10 @@
+2026-12-03 08:16:10 | INFO    | cnn_m_ens: temperature 0.9533 fitted on val_a
+2026-12-03 08:16:15 | INFO    | cnn_m_ens: official_train duplicates 15,942 | accuracy all / duplicated / without 0.8010 / 0.8506 / 0.7999 | ECE (TS) 0.0098 / 0.0163 / 0.0097
+2026-12-03 08:16:15 | INFO    | cnn_m_ens: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.8010 / 0.8139 / 0.8008 | ECE (TS) 0.0098 / 0.0307 / 0.0096
+2026-12-03 08:16:16 | INFO    | cnn_m_ens: LTT 95% on val_b over 792 val_a confidence quantiles: threshold 0.4498 | accuracy of answers val_a / val_b / test 0.9520 / 0.9515 / 0.9506 | test coverage 0.7977
+2026-12-03 08:16:16 | INFO    | cnn_m_ens: LTT 99% on val_b over 792 val_a confidence quantiles: threshold 0.7617 | accuracy of answers val_a / val_b / test 0.9905 / 0.9907 / 0.9905 | test coverage 0.7073
+2026-12-03 08:16:31 | INFO    | cnn_m_ens: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3455): LTT 0.95 labels 34,393, accuracy of answers 0.8397
+2026-12-03 08:16:31 | INFO    | cnn_m_ens: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3455): LTT 0.99 labels 20,647, accuracy of answers 0.9686
+2026-12-03 08:16:33 | INFO    | cnn_m_ens: ood_aes_ctr AUROC msp 0.9345, entropy 0.9205, byte entropy 0.9113
+2026-12-03 08:16:35 | INFO    | cnn_m_ens: ood_random AUROC msp 0.9347, entropy 0.9205, byte entropy 0.9113
+2026-12-03 08:16:35 | INFO    | cnn_m_ens | ECE 0.0132 -> 0.0098 | coverage at 99% target 0.707 (accuracy 0.9905) | aps@0.95 coverage 0.9507, mean size 3.98

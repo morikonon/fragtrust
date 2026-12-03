@@ -1,2 +1,21 @@
 == build Thu Dec  3 02:15:57 +05 2026
 2026-12-03 02:17:28 | INFO    | 1528 evidence files, 302.6 MB; labels: json 262, html 200, mach-o 194, csv 134, png 129, txt 120, md 114, ttf 84, zip 34, jpg 33, gz 32, xml 27, exe 25, wav 18, gif 17, pdf 17, dll 14, bz2 14, tiff 11, mp4 5, bmp 4, elf 4, log 3, tex 3, encrypted 3, mp3 3, aiff 3, eps 2, avi 2, jar 2, rtf 2, unknown 2, dmg 2, xz 1, 7z 1, epub 1, pcap 1, ogg 1, pptx 1, flac 1, rar 1, m4a 1
+2026-12-03 02:17:53 | INFO    | 3595 fillers written, 1798 deleted; 554.2 MB free for 302.6 MB of evidence
+2026-12-03 02:23:24 | INFO    | image ready: data/case_study/images/fat32_1g/image.img (78203 evidence clusters, 332 fragmented files, 0 clusters changed by format)
+== cnn_m mps Thu Dec  3 02:23:24 +05 2026
+python3(33540) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python3(33544) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+2026-12-03 02:57:45 | INFO    | cnn_m_s0: 261,627 clusters scanned in 1850.9s (0.6 MB/s)
+== rest Thu Dec  3 02:57:50 +05 2026
+
+==> [2026-12-03 02:57:51] preflight: Docker and the fragtrust-fat-tools image
+container fragtrust-fat-tools-38287: mkfs.fat mcopy mdel mmd from fragtrust-fat-tools (mkfs.fat 4.2 (2021-01-31)); mounted: /Users/muhameddaniar/Desktop/mukha/статья/fragtrust and /private/var/folders/bh/7ry5p50j5f5b72lv6z902qt00000gn/T
+
+==> [2026-12-03 02:57:54] preflight
+image: data/case_study/images/fat32_1g | runs: results/runs/lgbm_s0 results/runs/cnn_m_s0 results/runs/transformer_s0
+
+==> [2026-12-03 02:57:57] image exists (data/case_study/images/fat32_1g/build.json), not rebuilding
+
+==> [2026-12-03 02:57:57] scanning every cluster (device: cpu)
+2026-12-03 03:24:30 | INFO    | lgbm_s0: 261,627 clusters scanned in 1578.7s (0.7 MB/s)
+2026-12-03 03:24:35 | INFO    | cnn_m_s0: scan exists, skipping

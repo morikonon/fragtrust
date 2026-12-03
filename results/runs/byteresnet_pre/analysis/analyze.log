@@ -1,0 +1,10 @@
+2026-12-02 23:20:01 | INFO    | byteresnet_pre: temperature 1.2135 fitted on val_a
+2026-12-02 23:20:05 | INFO    | byteresnet_pre: official_train duplicates 15,942 | accuracy all / duplicated / without 0.8205 / 0.8699 / 0.8195 | ECE (TS) 0.0037 / 0.0142 / 0.0039
+2026-12-02 23:20:05 | INFO    | byteresnet_pre: subset_train duplicates 7,513 | accuracy all / duplicated / without 0.8205 / 0.8129 / 0.8206 | ECE (TS) 0.0037 / 0.0249 / 0.0039
+2026-12-02 23:20:06 | INFO    | byteresnet_pre: LTT 95% on val_b over 994 val_a confidence quantiles: threshold 0.4737 | accuracy of answers val_a / val_b / test 0.9510 / 0.9512 / 0.9509 | test coverage 0.8269
+2026-12-02 23:20:06 | INFO    | byteresnet_pre: LTT 99% on val_b over 994 val_a confidence quantiles: threshold 0.7876 | accuracy of answers val_a / val_b / test 0.9905 / 0.9906 / 0.9905 | test coverage 0.7447
+2026-12-02 23:20:19 | INFO    | byteresnet_pre: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3534): LTT 0.95 labels 36,658, accuracy of answers 0.8237
+2026-12-02 23:20:19 | INFO    | byteresnet_pre: entropy >= 7.95 bits (128,974 test blocks, accuracy 0.3534): LTT 0.99 labels 22,795, accuracy of answers 0.9666
+2026-12-02 23:20:22 | INFO    | byteresnet_pre: ood_aes_ctr AUROC msp 0.9394, entropy 0.9297, energy 0.8035, byte entropy 0.9113
+2026-12-02 23:20:24 | INFO    | byteresnet_pre: ood_random AUROC msp 0.9397, entropy 0.9299, energy 0.8032, byte entropy 0.9113
+2026-12-02 23:20:24 | INFO    | byteresnet_pre | ECE 0.0171 -> 0.0037 | coverage at 99% target 0.745 (accuracy 0.9905) | aps@0.95 coverage 0.9508, mean size 3.51

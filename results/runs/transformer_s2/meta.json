@@ -1,0 +1,50 @@
+{
+  "run_id": "transformer_s2",
+  "model": "transformer",
+  "seed": 2,
+  "dataset": "fft75_4096_s1_v1",
+  "started": "2026-12-03T04:28:13+00:00",
+  "git_commit": null,
+  "hardware": {
+    "host": "6113301db229",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "AMD EPYC 7702 64-Core Processor",
+    "cpu_count": 128,
+    "cpus_available": 15,
+    "ram_gb": 503.5,
+    "cuda": "12.9",
+    "mps": false,
+    "gpus": [
+      {
+        "name": "NVIDIA RTX 4000 Ada Generation",
+        "memory_gb": 19.6
+      }
+    ],
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "torch": "2.8.0+cu129",
+      "cryptography": "51.0.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0"
+    },
+    "cudnn": 91002
+  },
+  "finished": "2026-12-03T08:15:53+00:00",
+  "wall_seconds": 13659.6,
+  "logits_kind": "logits",
+  "params": 909899,
+  "model_bytes": 3656571,
+  "train_blocks": 1500000,
+  "epoch": 30,
+  "best_epoch": 29,
+  "best_val_acc": 0.7978666666666666,
+  "bad_epochs": 1,
+  "train_seconds": 13516.750674919458
+}

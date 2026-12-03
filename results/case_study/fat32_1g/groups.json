@@ -1,0 +1,78 @@
+{
+ "note": "group = configs/data/fft75_groups.yaml; evidence clusters of FFT-75 types; argmax predictions of the transferred model",
+ "n": 78136,
+ "runs": {
+  "lgbm_s0": {
+   "type_accuracy": 0.3030997235589229,
+   "group_accuracy": 0.6940462782840177,
+   "top_confusions": {
+    "zip": {
+     "msi": 0.0857,
+     "jar": 0.0753,
+     "webm": 0.062,
+     "epub": 0.0561
+    },
+    "mach-o": {
+     "elf": 0.6024,
+     "dll": 0.234,
+     "mach-o": 0.1102,
+     "apk": 0.0063
+    },
+    "png": {
+     "apk": 0.1541,
+     "pptx": 0.1279,
+     "ogv": 0.0795,
+     "ppt": 0.077
+    }
+   }
+  },
+  "cnn_m_s0": {
+   "type_accuracy": 0.29301474352411183,
+   "group_accuracy": 0.7136531176410361,
+   "top_confusions": {
+    "zip": {
+     "epub": 0.1477,
+     "apk": 0.0903,
+     "msi": 0.0868,
+     "ai": 0.0811
+    },
+    "mach-o": {
+     "elf": 0.6831,
+     "dll": 0.1806,
+     "mach-o": 0.093,
+     "heic": 0.0045
+    },
+    "png": {
+     "doc": 0.1444,
+     "apk": 0.1384,
+     "ppt": 0.1337,
+     "pptx": 0.1317
+    }
+   }
+  },
+  "transformer_s0": {
+   "type_accuracy": 0.30853895771475376,
+   "group_accuracy": 0.7144466059178868,
+   "top_confusions": {
+    "zip": {
+     "pkg": 0.1212,
+     "msi": 0.1007,
+     "apk": 0.096,
+     "webm": 0.0546
+    },
+    "mach-o": {
+     "elf": 0.5877,
+     "mach-o": 0.1826,
+     "dll": 0.167,
+     "msi": 0.0061
+    },
+    "png": {
+     "pptx": 0.1838,
+     "apk": 0.1264,
+     "ppt": 0.1109,
+     "doc": 0.1014
+    }
+   }
+  }
+ }
+}

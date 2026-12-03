@@ -6,3 +6,55 @@
 2026-11-28 01:03:13 | INFO    | [50]	val_a's multi_logloss: 1.1994	val_a's multi_error: 0.320287
 2026-11-28 01:08:13 | INFO    | [75]	val_a's multi_logloss: 1.12172	val_a's multi_error: 0.310753
 2026-11-28 01:11:11 | INFO    | [100]	val_a's multi_logloss: 1.08299	val_a's multi_error: 0.305033
+2026-12-02 23:20:32 | INFO    | run lgbm_s1 | dataset fft75_4096_s1_v1 (75 classes) | git None
+2026-12-02 23:20:33 | INFO    | LightGBM params: {'objective': 'multiclass', 'num_class': 75, 'metric': ['multi_logloss', 'multi_error'], 'seed': 1, 'num_threads': 14, 'deterministic': True, 'force_row_wise': True, 'verbosity': -1, 'max_bin': 63, 'min_data_in_leaf': 50, 'feature_fraction': 0.8, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0, 'num_leaves': 63, 'learning_rate': 0.05}
+2026-12-02 23:22:43 | INFO    | features: train_x.npy (1,500,000 rows) in 129.6s with 14 workers
+2026-12-02 23:22:44 | INFO    | train 1,500,000 blocks x 262 features
+2026-12-02 23:22:57 | INFO    | features: val_a_x.npy (150,000 rows) in 13.4s with 14 workers
+2026-12-02 23:23:09 | INFO    | Training until validation scores don't improve for 50 rounds
+2026-12-02 23:26:23 | INFO    | [25]	val_a's multi_logloss: 1.42834	val_a's multi_error: 0.335727
+2026-12-02 23:30:02 | INFO    | [50]	val_a's multi_logloss: 1.1994	val_a's multi_error: 0.320287
+2026-12-02 23:33:50 | INFO    | [75]	val_a's multi_logloss: 1.12172	val_a's multi_error: 0.310753
+2026-12-02 23:37:48 | INFO    | [100]	val_a's multi_logloss: 1.08299	val_a's multi_error: 0.305033
+2026-12-02 23:41:46 | INFO    | [125]	val_a's multi_logloss: 1.05835	val_a's multi_error: 0.300687
+2026-12-02 23:45:48 | INFO    | [150]	val_a's multi_logloss: 1.04041	val_a's multi_error: 0.29682
+2026-12-02 23:49:45 | INFO    | [175]	val_a's multi_logloss: 1.02691	val_a's multi_error: 0.294127
+2026-12-02 23:53:43 | INFO    | [200]	val_a's multi_logloss: 1.01616	val_a's multi_error: 0.292027
+2026-12-02 23:57:31 | INFO    | [225]	val_a's multi_logloss: 1.00747	val_a's multi_error: 0.290467
+2026-12-03 00:01:22 | INFO    | [250]	val_a's multi_logloss: 1.00032	val_a's multi_error: 0.28868
+2026-12-03 00:05:11 | INFO    | [275]	val_a's multi_logloss: 0.994315	val_a's multi_error: 0.28742
+2026-12-03 00:09:01 | INFO    | [300]	val_a's multi_logloss: 0.989342	val_a's multi_error: 0.286493
+2026-12-03 00:12:53 | INFO    | [325]	val_a's multi_logloss: 0.984928	val_a's multi_error: 0.2853
+2026-12-03 00:16:39 | INFO    | [350]	val_a's multi_logloss: 0.981325	val_a's multi_error: 0.28456
+2026-12-03 00:20:21 | INFO    | [375]	val_a's multi_logloss: 0.978131	val_a's multi_error: 0.283413
+2026-12-03 00:24:02 | INFO    | [400]	val_a's multi_logloss: 0.975688	val_a's multi_error: 0.283133
+2026-12-03 00:27:43 | INFO    | [425]	val_a's multi_logloss: 0.973515	val_a's multi_error: 0.282313
+2026-12-03 00:31:26 | INFO    | [450]	val_a's multi_logloss: 0.971409	val_a's multi_error: 0.281787
+2026-12-03 00:35:10 | INFO    | [475]	val_a's multi_logloss: 0.969681	val_a's multi_error: 0.281507
+2026-12-03 00:39:09 | INFO    | [500]	val_a's multi_logloss: 0.968176	val_a's multi_error: 0.28102
+2026-12-03 00:42:56 | INFO    | [525]	val_a's multi_logloss: 0.966864	val_a's multi_error: 0.28038
+2026-12-03 00:46:35 | INFO    | [550]	val_a's multi_logloss: 0.965845	val_a's multi_error: 0.280307
+2026-12-03 00:50:09 | INFO    | [575]	val_a's multi_logloss: 0.964969	val_a's multi_error: 0.279593
+2026-12-03 00:54:11 | INFO    | [600]	val_a's multi_logloss: 0.964165	val_a's multi_error: 0.279267
+2026-12-03 00:57:49 | INFO    | [625]	val_a's multi_logloss: 0.963486	val_a's multi_error: 0.27896
+2026-12-03 01:01:58 | INFO    | [650]	val_a's multi_logloss: 0.96298	val_a's multi_error: 0.278773
+2026-12-03 01:06:09 | INFO    | [675]	val_a's multi_logloss: 0.962579	val_a's multi_error: 0.278713
+2026-12-03 01:10:23 | INFO    | [700]	val_a's multi_logloss: 0.962227	val_a's multi_error: 0.278287
+2026-12-03 01:14:35 | INFO    | [725]	val_a's multi_logloss: 0.961934	val_a's multi_error: 0.278087
+2026-12-03 01:18:45 | INFO    | [750]	val_a's multi_logloss: 0.961678	val_a's multi_error: 0.27788
+2026-12-03 01:23:00 | INFO    | [775]	val_a's multi_logloss: 0.96155	val_a's multi_error: 0.27784
+2026-12-03 01:27:16 | INFO    | [800]	val_a's multi_logloss: 0.961502	val_a's multi_error: 0.277653
+2026-12-03 01:31:34 | INFO    | [825]	val_a's multi_logloss: 0.961351	val_a's multi_error: 0.277433
+2026-12-03 01:35:49 | INFO    | [850]	val_a's multi_logloss: 0.961352	val_a's multi_error: 0.277447
+2026-12-03 01:39:57 | INFO    | [875]	val_a's multi_logloss: 0.961283	val_a's multi_error: 0.27704
+2026-12-03 01:44:14 | INFO    | [900]	val_a's multi_logloss: 0.961322	val_a's multi_error: 0.276967
+2026-12-03 01:48:33 | INFO    | [925]	val_a's multi_logloss: 0.961514	val_a's multi_error: 0.276893
+2026-12-03 01:48:53 | INFO    | Early stopping, best iteration is:
+[877]	val_a's multi_logloss: 0.961229	val_a's multi_error: 0.277087
+2026-12-03 01:48:53 | INFO    | Evaluated only: multi_logloss
+2026-12-03 02:00:45 | INFO    | features: val_b_x.npy (150,000 rows) in 14.5s with 14 workers
+2026-12-03 02:13:30 | INFO    | features: test_x.npy (768,000 rows) in 71.1s with 14 workers
+2026-12-03 03:12:12 | INFO    | features: ood_aes_ctr_x.npy (20,000 rows) in 3.3s with 14 workers
+2026-12-03 03:13:55 | INFO    | features: ood_random_x.npy (20,000 rows) in 3.5s with 14 workers
+2026-12-03 03:15:35 | INFO    | best iteration 877, 65775 trees, 146.3 min
+2026-12-03 03:15:35 | INFO    | lgbm_s1 done | test accuracy 0.7220 | macro-F1 0.7258

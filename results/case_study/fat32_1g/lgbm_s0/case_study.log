@@ -1,0 +1,2 @@
+2026-12-02 23:12:58 | INFO    | lgbm_s0: wrote results/case_study/fat32_1g/lgbm_s0/case_study.json and copied the image record to results/case_study/fat32_1g/build.json
+2026-12-02 23:12:58 | INFO    | lgbm_s0 on fat32_1g | accuracy 0.3031 | coverage@0.99 0.347 (accuracy 0.6321) | aps@0.95 coverage 0.672 | signatures: coverage 0.357

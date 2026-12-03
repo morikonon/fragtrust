@@ -1,0 +1,16 @@
+name: byteresnet
+data:
+  dir: data/processed/fft75_4096_s1_v1
+model:
+  type: byteresnet
+external:
+  pretrained: true
+  paper: 'Liu et al., Byte2Image: A Novel Approach to File Fragment Classification,
+    AICAS 2023, arXiv:2304.06983'
+  code: https://github.com/wenyang001/Byte2Image
+  licence: MIT
+  weights: checkpoints.tar.gz (Google Drive file 1e_Ou7UDajOGCLaCy-KYgmSOYcjFQnj3g),
+    4k scenario 1 ResNet, model_50
+  trained_on: official FFT-75 scenario-1 train split (4096 B), by the source authors
+  published_test_accuracy: 0.821
+  checkpoint: data/external/byteresnet/extracted/checkpoints/ResNet_4k/1/model/model_50
