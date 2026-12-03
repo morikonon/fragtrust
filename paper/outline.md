@@ -8,6 +8,26 @@ Status of inputs: no real results yet except CNN-M seed 0 training (about 77 % v
 written yet; every claim that depends on the novelty check is marked [NOVELTY]; every missing
 reference is `[CITE: ...]`.
 
+## W7 update (2026-12-03): all runs in, ByteResNet and seeds filled
+
+- Runs: lgbm/cnn_m/transformer s0–s2, cnn_m_ens (mean probabilities of the 3 CNN-M seeds),
+  byteresnet_pre (authors' checkpoint, full official train split; only post-hoc fitting on val_a/val_b).
+- Convention (Sect. 5): tables give mean ± sd over 3 seeds or seed 0 as stated; text ranges span all
+  11 runs (9 seeds, ensemble, ByteResNet) unless a model is named. Every range endpoint was re-derived
+  over the 11 runs (several endpoints moved, e.g. LAC worst-type coverage 63.1 % for rpm, ByteResNet;
+  2 LTT misses on the original split at 95 %, CNN-M s0 and s2; prior shift "at most 1 of 5";
+  sweep 110 cells, 2 slightly above δ, all CIs reach ≤ 5 %; lowest conformal coverage 89.92 %, RAPS 90 %).
+- ByteResNet in 4.1 (own paragraph, framing: stronger model, not ours, no ranking claim), Table 1 row,
+  6.1 accuracy, 6.2 ECE/LTT coverage/conformal sizes and per-type LAC, 6.3 entropy bin and AUROC;
+  not in the case study (stated in limitations). Ensemble: underconfident, ECE 0.013 -> 0.010.
+- Table 2 now `violations_s0.md` (seed 0 + ByteResNet, 12 rows) instead of `violations.md` (33 rows).
+- HTML comments removed except the TABLE/FIGURE markers that build_preview.py needs; strip them at
+  Word export. DOIs/arXiv IDs in references are flagged by `numbers` but are not results; kept.
+- Cuts: GPU model names, ciphertext-discriminator accuracy sentence (0.92–0.96, kept as a pointer to
+  [13, 14]), MimeLens surrogate-label clause, model-card parenthesis, shortfall explanation duplicate
+  in 4.3, guidance and conclusion trims; abstract trimmed to 250 words (wc; 242 alphanumeric).
+- Numbers: 224 tags, 0 errors. Preview 12 pp (p. 12: 40 lines of references).
+
 ## W6 update (2026-12-03): case study filled
 
 - RQ4 written from results/case_study/fat32_1g (lgbm_s0, cnn_m_s0, transformer_s0; groups.json;
