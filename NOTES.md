@@ -252,6 +252,17 @@ per run and target, which cannot show P(violation) ≤ δ, and several counts ha
   benchmark exists. The preview (`paper/src/build_preview.py`) prints the std on a small second line
   and lists tables wider than 122 mm; the Word pipeline should do the same. Reason: at 8 pt the
   "x ± y" cells wrapped mid-number and the selective table did not fit the text width.
+- Submission: `paper/src/build_docx.py` writes WordprocessingML directly (no python-docx, pandoc or
+  LibreOffice here). textutil's .doc -> .docx conversion loses styles, tables and page setup, so the
+  template's styles, heading/reference/list numbering, A4 page with its margins, facing-page headers,
+  hyphenation and default tab were read from the binary template.doc and transcribed one to one
+  (names, inheritance, twips). Bold run-in labels use the template's third-level heading (18 pt before);
+  tables use the template's 9 pt table text (8 pt only if 9 pt does not fit), captions above tables and
+  below figures, the figure at 122 mm. Headings are numbered by Word; the build fails if a number in the
+  draft differs. The template's "Authors' background" form follows the references with empty rows.
+  Metadata (creator, last editor, company) is blank. `docx_preview.py` renders the .docx as HTML for
+  headless Chrome; it is not Word, so its page count is an estimate. Reason: the HTML preview's own
+  spacing was more compact than the template's, and only the template's styles may be submitted.
 
 ## Engineering
 - Default thread counts follow the CPUs actually available (affinity mask and cgroup quota): on a

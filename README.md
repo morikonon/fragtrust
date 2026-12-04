@@ -177,6 +177,15 @@ python -m fragtrust.cli report
 Writes `paper/figures/` (SVG + 600-dpi PNG, 122 mm wide for LNCS), `paper/tables/` (Markdown + CSV)
 and `paper/assets.json` (which result files each asset came from).
 
+Submission file in the Springer LNCS Word template, from the rendered draft (`numbers` first):
+
+```bash
+python paper/src/build_docx.py --pdf
+```
+
+Writes `paper/submission/submission.docx` and an approximate `submission.pdf` for checking; the final
+page count comes from opening the .docx in Word.
+
 Robustness checks from the saved logits (CPU, ~5 min per run; skips runs already done, `--force` redoes):
 
 ```bash

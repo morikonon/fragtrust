@@ -8,6 +8,20 @@ Status of inputs: no real results yet except CNN-M seed 0 training (about 77 % v
 written yet; every claim that depends on the novelty check is marked [NOVELTY]; every missing
 reference is `[CITE: ...]`.
 
+## W9 update (2026-12-03): cut to 12 pp in the Springer-template docx
+- Measured with `paper/src/build_docx.py --pdf` (not preview.pdf): 14 pp -> 12 pp; references end on
+  p. 12 at y = 521 pt of 683 (~13 body lines spare), form after them on the same page.
+- Structure: 4.2 Calibration + 4.3 Selective Labelling merged into 4.2 (old 4.4–4.6 now 4.3–4.5);
+  run-in heads removed except Fragment classification / Calibration and guarantees (Sect. 2) and
+  Guidance / Limitations (Sect. 7); Leakage check, Checking validity, ByteResNet and all Sect. 6.2
+  labels became plain paragraphs or sentences.
+- Assets: Table 4 (`recalibration.md`) dropped; its key numbers (ECE, no-answer share, 95 % coverage,
+  APS coverage and size, n splits) stay tagged in Sect. 6.4. Table 3 moved before the second 6.4
+  paragraph to close a 9-line gap at the bottom of p. 9.
+- Text: entropy-bin 95 % range, png confusion, contribution-2 margin clause, caption sentences
+  (Table 1 training time, Table 2 definitions, Fig. 1 dashed line) removed; discussion,
+  limitations and conclusion shortened.
+
 ## W7 update (2026-12-03): all runs in, ByteResNet and seeds filled
 
 - Runs: lgbm/cnn_m/transformer s0–s2, cnn_m_ens (mean probabilities of the 3 CNN-M seeds),
